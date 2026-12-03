@@ -491,6 +491,8 @@ def main():
     outdir = args.out
     counts = {}
     bucket_data = {}
+    used_keys = set()
+    dropped = []
     for bucket, title in (("video", "影视仓"), ("live", "直播仓")):
         bucket_list = sorted(buckets[bucket], key=lambda x: str(x.get("name") or ""))
         live_extra = []
@@ -500,8 +502,21 @@ def main():
         site_out = []
         jars = Counter()
         for st in bucket_list:
+            api = str(st.get("api") or "")
+            if not api.startswith(("http://", "https://")):
+                dropped.append(api[:80])
+                continue
             item = {k: st[k] for k in BK if k in st}
+            item["api"] = api
             item.setdefault("searchable", True)
+            item.setdefault("quickSearch", True)
+            nm = clean_name(str(item.get("name") or "")) or "站点"
+            item["name"] = nm
+            key = str(item.get("key") or "") or hashlib.md5(api.encode("utf-8")).hexdigest()[:10]
+            while key in used_keys:
+                key += "x"
+            used_keys.add(key)
+            item["key"] = key
             if st.get("__jar"):
                 jars[st["__jar"]] += 1
             site_out.append(item)
@@ -534,12 +549,10 @@ def main():
     multi = {"urls": [
         {"name": f"{t}·{counts[b][0]}站" + (f"/{counts[b][1]}直播源" if counts[b][1] else ""),
          "url": base + f"tvbox-{b}.json"}
-        for b, t in (("video", "影视仓"), ("live", "直播仓"),
-                     ("audio", "听书音乐仓"), ("adult", "成人仓"))]}
+        for b, t in (("video", "影视仓"), ("live", "直播仓"))]}
     with open(os.path.join(outdir, "tvbox-multi-repo.json"), "w", encoding="utf-8") as f:
         json.dump(multi, f, ensure_ascii=False, indent=1)
-    print(f"[collect] wrote video={counts['video'][0]} live={counts['live']} "
-          f"audio={counts['audio'][0]} adult={counts['adult'][0]}", flush=True)
+    print(f"[collect] wrote video={counts['video'][0]} live={counts['live']}", flush=True)
 
     # ---- 5) 报告 + 状态 ----
     with open(os.path.join(outdir, "report.md"), "w", encoding="utf-8") as f:
@@ -548,8 +561,8 @@ def main():
         f.write(f"- 展开去重后站点：{len(sites)}；直播源：{len(lives)}\n")
         f.write(f"- 站点探测存活：{len(alive)}；失效：{len(api_list)-len(alive)}\n")
         f.write(f"- 直播源存活：{len(live_alive)}/{len(llist)}\n")
-        f.write(f"- 收录站点：视频 {counts['video'][0]} / 直播 {counts['live'][0]}（+直播源 {counts['live'][1]}）"
-                f" / 听书 {counts['audio'][0]} / 成人 {counts['adult'][0]}\n")
+        f.write(f"- 收录站点：影视 {counts['video'][0]} / 直播 {counts['live'][0]}"
+                f"（+直播源 {counts['live'][1]}，频道集合重复剔除 {live_dup}）\n")
         f.write(f"- 失效原因分布：{dict(dead_reason)}\n")
         f.write("- 说明：jar-local = csp 站点使用相对路径本地 jar，无法独立验证，故不收录；"
                 "jar-dead = jar 引擎地址不可达；not-http = 无可用 api。\n\n")
@@ -558,12 +571,19 @@ def main():
             for st in buckets[bucket][:300]:
                 f.write(f"- {st['name']} → {st['api']}\n")
             f.write("\n")
+    if dropped:
+        with open(os.path.join(outdir, "dropped.json"), "w", encoding="utf-8") as f:
+            json.dump(dropped, f, ensure_ascii=False, indent=1)
+        f_report = open(os.path.join(outdir, "report.md"), "a", encoding="utf-8")
+        f_report.write(f"\n## 写入前丢弃的非 http 站点（{len(dropped)}）\n\n")
+        for d0 in dropped[:50]:
+            f_report.write(f"- {d0}\n")
+        f_report.close()
     with open(os.path.join(outdir, "state.json"), "w", encoding="utf-8") as f:
         json.dump({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "entries": len(entries),
                    "sites": len(alive), "video": counts["video"][0], "live": counts["live"],
-                   "audio": counts["audio"][0], "adult": counts["adult"][0],
                    "live_sources": len(live_alive)}, f, ensure_ascii=False, indent=1)
-    print("[done] tvbox-video/live/audio/adult.json written")
+    print("[done] tvbox-video/live/all/multi-repo.json written")
 
 
 if __name__ == "__main__":
