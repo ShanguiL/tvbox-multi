@@ -1,35 +1,19 @@
 {
- "name": "直播仓·2站/13直播源",
+ "name": "直播仓·2站/11直播源",
  "sites": [],
  "lives": [
-  {
-   "name": "B站直播",
-   "url": "https://sub.ottiptv.cc/bililive.m3u",
-   "type": 0,
-   "ua": "okHttp/Mod-1.5.0.0",
-   "timeout": 10,
-   "playerType": 2
-  },
   {
    "name": "Guovin",
    "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
    "type": 0
   },
   {
-   "name": "LIVEfl",
-   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/zeee-u/lzh06/main/fl.m3u",
+   "name": "LIVE",
+   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/refs/heads/main/tv.m3u",
    "type": 0,
    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
    "logo": "https://live.fanmingming.com/tv/{name}.png",
    "playerType": 1
-  },
-  {
-   "name": "YY轮播",
-   "url": "https://sub.ottiptv.cc/yylunbo.m3u",
-   "type": 0,
-   "ua": "okHttp/Mod-1.5.0.0",
-   "timeout": 10,
-   "playerType": 2
   },
   {
    "name": "gambiarras",
@@ -67,12 +51,10 @@
    "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
-   "name": "斗鱼一起看",
-   "url": "https://sub.ottiptv.cc/douyuyqk.m3u",
+   "name": "②备用·国内加速镜像",
+   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
    "type": 0,
-   "ua": "okHttp/Mod-1.5.0.0",
-   "timeout": 10,
-   "playerType": 2
+   "playerType": 1
   },
   {
    "name": "直播M3U",
@@ -80,19 +62,18 @@
    "type": 0
   },
   {
+   "name": "自动更新",
+   "url": "https://z.szyyds.cn/iptv",
+   "type": 0,
+   "timeout": 10,
+   "playerType": 2
+  },
+  {
    "name": "自动聚合直播",
    "url": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/live.m3u",
    "type": 0,
    "epg": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/epg.xml",
    "logo": "https://live.fanmingming.com/tv/"
-  },
-  {
-   "name": "虎牙一起看",
-   "url": "https://sub.ottiptv.cc/huyayqk.m3u",
-   "type": 0,
-   "ua": "okHttp/Mod-1.5.0.0",
-   "timeout": 10,
-   "playerType": 2
   }
  ]
 }
