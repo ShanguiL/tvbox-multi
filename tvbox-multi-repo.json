@@ -1,20 +1,12 @@
 {
  "urls": [
   {
-   "name": "影视仓·186站",
+   "name": "影视仓·26站",
    "url": "https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-video.json"
   },
   {
-   "name": "直播仓·3站/89直播源",
+   "name": "直播仓·13源",
    "url": "https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-live.json"
-  },
-  {
-   "name": "听书音乐仓·2站",
-   "url": "https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-audio.json"
-  },
-  {
-   "name": "成人仓·3站",
-   "url": "https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-adult.json"
   }
  ]
 }
