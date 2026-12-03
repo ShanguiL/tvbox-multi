@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-03 06:03 UTC",
+  "generated": "2026-12-03 06:31 UTC",
   "stats": {
-    "A": 90,
-    "B": 12,
-    "C": 14
+    "A": 91,
+    "B": 13,
+    "C": 12
   },
   "full": [
     {
@@ -14,6 +14,15 @@
       "lives": 13,
       "score": 87,
       "sample": "2/4"
+    },
+    {
+      "name": "A·猫友 meow·398站/1直播",
+      "url": "https://raw.githubusercontent.com/YuanHsing/freed/master/TVBox/meow.json",
+      "grade": "A",
+      "sites": 398,
+      "lives": 1,
+      "score": 84,
+      "sample": "0/4"
     },
     {
       "name": "A·L004仓·390站/1直播",
@@ -183,7 +192,7 @@
       "grade": "A",
       "sites": 124,
       "lives": 15,
-      "score": 100,
+      "score": 94,
       "sample": "1/4"
     },
     {
@@ -309,7 +318,7 @@
       "grade": "A",
       "sites": 93,
       "lives": 12,
-      "score": 84,
+      "score": 78,
       "sample": "0/4"
     },
     {
@@ -354,7 +363,7 @@
       "grade": "A",
       "sites": 82,
       "lives": 2,
-      "score": 88,
+      "score": 94,
       "sample": "1/4"
     },
     {
@@ -412,7 +421,7 @@
       "sample": "0/0"
     },
     {
-      "name": "A·威龙影视/宝盒·77站/1直播",
+      "name": "A·寳盒拾光·77站/1直播",
       "url": "https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json",
       "grade": "A",
       "sites": 77,
@@ -619,8 +628,8 @@
       "sample": "0/0"
     },
     {
-      "name": "A·游魂主/饭太硬·49站/3直播",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/饭太硬.txt",
+      "name": "A·游魂主/盒子迷·49站/3直播",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/盒子迷.txt",
       "grade": "A",
       "sites": 49,
       "lives": 3,
@@ -691,15 +700,6 @@
       "sample": "1/4"
     },
     {
-      "name": "A·威龙影视/小米·47站/1直播",
-      "url": "https://raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json",
-      "grade": "A",
-      "sites": 47,
-      "lives": 1,
-      "score": 76,
-      "sample": "0/0"
-    },
-    {
       "name": "A·woshishiq1/本地仓库.json/非凡·46站/1直播",
       "url": "https://raw.githubusercontent.com/jigedos/1024/master/jsm.json",
       "grade": "A",
@@ -768,7 +768,7 @@
       "grade": "A",
       "sites": 36,
       "lives": 3,
-      "score": 89,
+      "score": 83,
       "sample": "3/3"
     },
     {
@@ -815,6 +815,24 @@
       "lives": 1,
       "score": 77,
       "sample": "1/4"
+    },
+    {
+      "name": "A·yangxiaoge/采集·19站/3直播",
+      "url": "http://zhangqun1818.serv00.net/zq/api.json",
+      "grade": "A",
+      "sites": 19,
+      "lives": 3,
+      "score": 75,
+      "sample": "1/1"
+    },
+    {
+      "name": "B·威龙影视/小米·47站/1直播",
+      "url": "https://raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json",
+      "grade": "B",
+      "sites": 47,
+      "lives": 1,
+      "score": 70,
+      "sample": "0/0"
     },
     {
       "name": "B·威龙影视/L佬·45站/4直播",
@@ -925,15 +943,6 @@
       "sample": "1/4"
     },
     {
-      "name": "C·猫友 meow·398站/1直播",
-      "url": "https://raw.githubusercontent.com/YuanHsing/freed/master/TVBox/meow.json",
-      "grade": "C",
-      "sites": 398,
-      "lives": 1,
-      "score": 60,
-      "sample": "0/4"
-    },
-    {
       "name": "C·lishuncai/林少·126站/13直播",
       "url": "https://raw.githubusercontent.com/xiaolinshao/linshao/main/1.json",
       "grade": "C",
@@ -1031,15 +1040,6 @@
       "lives": 0,
       "score": 56,
       "sample": "0/0"
-    },
-    {
-      "name": "C·yangxiaoge/采集·19站/3直播",
-      "url": "http://zhangqun1818.serv00.net/zq/api.json",
-      "grade": "C",
-      "sites": 19,
-      "lives": 3,
-      "score": 59,
-      "sample": "0/1"
     },
     {
       "name": "C·okay·17站/1直播",
