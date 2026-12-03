@@ -386,7 +386,8 @@ def clean_name(n):
     s = NOISE.sub(" ", s)
     s = re.sub(r"\s+", " ", s).strip(" -_·|/")
     s = re.sub(r"^\d+\s*[-—.、]\s*", "", s)
-    s = re.sub(r"(接口|专线|线路|仓库|多仓)+$", "", s).strip()
+    s = re.sub(r"\.(json|js|txt)$", "", s, flags=re.I)
+    s = re.sub(r"(接口|专线|线路|仓库|多仓|本地仓库|\.js)+$", "", s).strip()
     return s[:20] or "未命名"
 
 
