@@ -497,9 +497,10 @@ def main():
         urls.append({"name": make_label(r), "url": r.get("canonical") or r["url"],
                      "grade": r["grade"], "sites": r["sites"], "lives": r["lives"],
                      "score": r["score"], "sample": f"{r['sample_ok']}/{r['sample_total']}"})
-    json.dump({"generated": now, "count": len(urls), "urls": urls},
-              open(os.path.join(out, "tvbox-multi-repo.json"), "w", encoding="utf-8"),
-              ensure_ascii=False, indent=2)
+    payload = {"generated": now, "count": len(urls), "urls": urls}
+    for fn in ("tvbox-multi-repo.json", "index.json"):
+        json.dump(payload, open(os.path.join(out, fn), "w", encoding="utf-8"),
+                  ensure_ascii=False, indent=2)
     json.dump({"generated": now,
                "stats": {"A": sum(1 for r in kept if r["grade"] == "A"),
                          "B": sum(1 for r in kept if r["grade"] == "B"),
