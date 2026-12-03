@@ -420,6 +420,7 @@ def main():
 
     outdir = args.out
     counts = {}
+    bucket_data = {}
     for bucket, title in (("video", "影视仓"), ("live", "直播仓"), ("audio", "听书音乐仓"), ("adult", "成人仓")):
         bucket_list = sorted(buckets[bucket], key=lambda x: str(x.get("name") or ""))
         live_extra = []
@@ -443,6 +444,30 @@ def main():
         with open(os.path.join(outdir, f"tvbox-{bucket}.json"), "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
         counts[bucket] = (len(bucket_list), len(live_extra))
+        bucket_data[bucket] = data
+
+    # 4b) 合成「一个订阅全都有」：单文件全量仓 + 多仓入口
+    all_sites = []
+    for b in ("video", "audio", "adult", "live"):
+        all_sites.extend(bucket_data[b].get("sites", []))
+    all_lives = bucket_data["live"].get("lives", [])
+    merged = {"name": f"全量仓·{len(all_sites)}站/{len(all_lives)}直播源",
+              "sites": all_sites}
+    if all_lives:
+        merged["lives"] = all_lives
+    if bucket_data["live"].get("spider"):
+        merged["spider"] = bucket_data["live"]["spider"]
+    with open(os.path.join(outdir, "tvbox-all.json"), "w", encoding="utf-8") as f:
+        json.dump(merged, f, ensure_ascii=False, indent=1)
+
+    base = "https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/"
+    multi = {"urls": [
+        {"name": f"{t}·{counts[b][0]}站" + (f"/{counts[b][1]}直播源" if counts[b][1] else ""),
+         "url": base + f"tvbox-{b}.json"}
+        for b, t in (("video", "影视仓"), ("live", "直播仓"),
+                     ("audio", "听书音乐仓"), ("adult", "成人仓"))]}
+    with open(os.path.join(outdir, "tvbox-multi-repo.json"), "w", encoding="utf-8") as f:
+        json.dump(multi, f, ensure_ascii=False, indent=1)
     print(f"[collect] wrote video={counts['video'][0]} live={counts['live']} "
           f"audio={counts['audio'][0]} adult={counts['adult'][0]}", flush=True)
 
