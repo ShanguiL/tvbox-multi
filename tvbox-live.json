@@ -1,5 +1,5 @@
 {
- "name": "直播仓·2站/31直播源",
+ "name": "直播仓·2站/33直播源",
  "sites": [],
  "lives": [
   {
@@ -115,6 +115,15 @@
    "type": 0
   },
   {
+   "name": "央视频",
+   "url": "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt",
+   "type": 0,
+   "epg": "http://epg.51zmt.top:8000/e.xml",
+   "logo": "https://tb.zbds.top/logo/{name}.png",
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8066.0 Safari/537.36",
+   "timeout": 7
+  },
+  {
    "name": "斗鱼一起看",
    "url": "https://sub.ottiptv.cc/douyuyqk.m3u",
    "type": 0,
@@ -204,6 +213,13 @@
    "name": "韩国频道",
    "url": "https://fastly.jsdelivr.net/gh/fswws/tvbox-source@main/live/oversea_5.m3u",
    "type": 0
+  },
+  {
+   "name": "饭太硬┃精选频道",
+   "url": "https://nos.netease.com/ysf/3d75a78a0fc7ede372c03598d6d10367.m3u",
+   "type": 0,
+   "ua": "okhttp/3.15",
+   "playerType": 1
   }
  ]
 }
