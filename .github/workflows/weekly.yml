@@ -27,6 +27,6 @@ jobs:
         run: |
           git config user.name "ShanguiL"
           git config user.email "shanguil@users.noreply.github.com"
-          git add tvbox-video.json tvbox-live.json tvbox-audio.json tvbox-adult.json report.md state.json index.json 2>/dev/null || true
+          git add tvbox-video.json tvbox-live.json tvbox-audio.json tvbox-adult.json tvbox-all.json tvbox-multi-repo.json report.md state.json index.json 2>/dev/null || true
           git commit -m "chore: weekly collect $(date -u +%F)" || echo "nothing to commit"
           for i in 1 2 3; do git pull --rebase --autostash origin main && git push origin main && break; sleep 5; done
