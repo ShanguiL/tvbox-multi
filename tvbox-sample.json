@@ -1,0 +1,52 @@
+{
+ "name": "tvbox-multi 最小验证仓",
+ "sites": [
+  {
+   "key": "taopian",
+   "name": "淘片资源",
+   "type": 1,
+   "searchable": true,
+   "api": "https://taopianapi.com/cjapi/mc/vod/json.html"
+  },
+  {
+   "key": "wujin",
+   "name": "无尽资源",
+   "type": 1,
+   "searchable": true,
+   "api": "https://api.wujinapi.me/api.php/provide/vod/?ac=list"
+  },
+  {
+   "key": "hongniu",
+   "name": "红牛资源",
+   "type": 1,
+   "searchable": true,
+   "api": "https://www.hongniuzy2.com/api.php/provide/vod/"
+  },
+  {
+   "key": "sdzy",
+   "name": "闪电资源",
+   "type": 1,
+   "searchable": true,
+   "api": "https://sdzyapi.com/api.php/provide/vod/?ac=list"
+  },
+  {
+   "key": "ckzy",
+   "name": "ckzy",
+   "type": 1,
+   "searchable": true,
+   "api": "https://ckzy.me/api.php/provide/vod/?ac=list"
+  }
+ ],
+ "lives": [
+  {
+   "name": "mlzlzj",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/mlzlzj/TV/main/output/result.m3u"
+  },
+  {
+   "name": "guovin",
+   "type": 0,
+   "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u"
+  }
+ ]
+}
