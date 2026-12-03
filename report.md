@@ -1,143 +1,160 @@
-# TVBox 多仓报告
+# tvbox-multi 报告
 
-- 更新：2026-12-03 06:31 UTC
-- 上游 120 个（可用 114），候选 2283 条
-- 通过四层判定 116 条（A 91 / B 13 / C 12），重复剔除 47，淘汰 2167
+- 入口：138 个（多仓清单 + 直连单仓）
+- 展开去重后站点：1393；直播源：248
+- 站点探测存活：139；失效：1254
+- 直播源存活：88/248
+- 收录站点：视频 135 / 直播 0（+直播源 88） / 听书 0 / 成人 4
+- 失效原因分布：{'not-http': 869, 'URLError': 83, 'bad-json': 146, 'http401': 5, 'UnicodeEncodeError': 93, 'http404': 26, 'http502': 2, 'http500': 1, 'http567': 3, 'http410': 1, 'http403': 14, 'RemoteDisconnected': 1, 'http523': 3, 'TimeoutError': 7}
 
-## 命名规范
+## 影视仓收录站点（135）
 
-`级别·来源·N站[/M直播]`，A=优（评分≥75）、B=良（≥65）、C=可用（≥55）；score=结构40+抽样40+速度20。
+- 站点无尽资 → https://api.wujinapi.me/api.php/provide/vod/?ac=list
+- 站点红牛资 → https://www.hongniuzy2.com/api.php/provide/vod
+- 站点闪电资 → https://sdzyapi.com/api.php/provide/vod/?ac=list
+- 站点光速资 → https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8
+- 站点新浪资 → https://api.xinlangapi.com/xinlangapi.php/provide//vod
+- ckzy → https://ckzy.me/api.php/provide/vod/?ac=list
+- ikun资 → https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json
+- 站点索尼 → https://suoniapi.com/api.php/provide/vod
+- 站点金鹰 → https://jyzyapi.com/api.php/provide/vod
+- 站点暴风资 → https://bfzyapi.com/api.php/provide/vod/?ac=list
+- 站点无尽 → https://api.wujinapi.net/api.php/provide/vod
+- ikun → https://ikunzyapi.com/api.php/provide/vod
+- 站点新浪 → https://api.xinlangapi.com/xinlangapi.php/provide/vod
+- 站点优质资 → https://api.1080zyku.com/inc/api_mac10.php?ac=list
+- 站点优质 → https://api.yyzy-tv.vip/inc/apijson.php
+- 站点天堂 → https://caiji.dyttzyapi.com/api.php/provide/vod
+- 站点速播 → https://subocaiji.com/api.php/provide/vod
+- 站点樱花 → https://m3u8.apiyhzy.com/api.php/provide/vod
+- 站点非凡资 → https://cj.ffzyapi.com/api.php/provide/vod
+- 量子资源2 → https://cj.lziapi.com/api.php/provide/vod
+- 影视|极速[直连] → https://jszyapi.com/api.php/provide/vod/?ac=list
+- 站点暴風 → https://bfzyapi.com/api.php/provide/vod
+- 影视|率率[直连] → https://suoniapi.com/api.php/provide/vod/?ac=list
+- 影视|天涯 → https://tyyszy.com/api.php/provide/vod
+- 闪电资源(切) → https://sdzyapi.com/api.php/provide/vod
+- 光速资源(切) → https://api.guangsuapi.com/api.php/provide/vod
+- ┃非凡┃资 → https://ffzy1.tv/api.php/provide/vod
+- 站点虎牙 → https://www.huyaapi.com/api.php/provide/vod/from/hym3u8
+- 站点火狐 → https://hhzyapi.com/api.php/provide/vod
+- 丨爱看2k丨微广 → https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8
+- ┃量子┃资 → https://lzizy1.com/api.php/provide/vod
+- 站点 → https://360zy.com/api.php/provide/vod
+- 暴风影音 → https://app.bfzyapi.com/api.php/provide/vod
+- 影视|非凡[直连] → https://ffzy.tv/api.php/provide/vod
+- 站点创享 → https://ys.cxkjg.cn/api/provide/vod
+- 站点天堂┃ → https://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8
+- 站点艾旦 → https://www.lovedan.net/api.php/provide/vod
+- 站点md → https://91md.me/api.php/provide/vod
+- 分享纯净 → https://api.wsyzy.net/api.php/provide/vod/?ac=list
+- 分享迷你 → https://qp.69mini.com/api.php/provide/vod
+- 分享高清 → https://api.yzzy-api.com/inc/apijson.php
+- 分享最大 → https://api.zuidapi.com/api.php/provide/vod/?ac=list
+- 分享金鹰 → https://jyzyapi.com/provide/vod
+- 分享U|酷 → https://api.ukuapi88.com/api.php/provide/vod
+- 虎口拔牙 → https://www.huyaapi.com/api.php/provide/vod
+- 分享猫眼 → https://api.maoyanapi.top/api.php/provide/vod/at/json
+- 站点极速 → https://jszyapi.com/api.php/provide/vod/at/json
+- 火焰狐妖 → https://hhzyapi.com/api.php/provide/vod/?ac=list
+- 影视•尤酷[直连] → https://api.ukuapi.com/api.php/provide/vod/?ac=list
+- ┃非凡┃资 → https://ffzy5.tv/api.php/provide/vod
+- ┃天堂┃资 → https://api.dyttcj.com/api.php/provide/vod
+- 分享如意 → https://cj.rycjapi.com/api.php/provide/vod
+- 夸克┃网盘搜索 → https://so.yinpai.xyz/api.php?type=quark
+- 百度┃网盘搜索 → https://so.yinpai.xyz/api.php?type=baidu
+- UC┃网盘搜索 → https://so.yinpai.xyz/api.php?type=uc
+- 天翼┃网盘推送 → https://so.yinpai.xyz/api.php?type=tianyi
+- 阿里┃网盘搜索 → https://so.yinpai.xyz/api.php?type=aliyun
+- ┃巨量┃资 → https://api.juliang.live/api/provide/vod
+- 站点┃ → https://360zy.com/api.php/provide/vod?
+- 移动┃网盘搜索 → https://so.yinpai.xyz/api.php?type=mobile
+- ┃网盘搜索 → https://so.yinpai.xyz/api.php?type=123
+- 迅雷┃网盘搜索 → https://so.yinpai.xyz/api.php?type=xunlei
+- 站点资 → https://360zy.com/api.php/provide/vod/at/json
+- 猫眼影视 → https://api.maoyanapi.top/api.php/provide/vod/from/mym3u8/at/json
+- 站点极速┃ → https://jszyapi.com/api.php/provide/vod
+- 站点天涯资 → https://tyyszyapi.com/api.php/provide/vod/at/?ac=list
+- 茅台影视 → https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/json
+- 站点黑料 → https://www.heiliaozyapi.com/api.php/provide/vod
+- 影剧资源网 → https://caiji.maotaizy.cc/api.php/provide/vod/at/josn
+- 站点乐播资 → https://lbapi9.com/api.php/provide/vod
+- 索尼┃资 → https://suoniapi.com/api.php/provide/vod/from/snm3u8
+- 资源ZZ → https://360zyzz.com/api.php/provide/vod
+- 电影天堂 → https://caiji.dyttzyapi.com/api.php/provide/vod/?ac=list
+- 站点非凡资 → https://api.ffzyapi.com/api.php/provide/vod/?ac=list
+- 暴风资源2 → https://bf.xoxowin86cisyap.com/api.php/provide/vod
+- 索尼-闪电 → https://xsd.sdzyapi.com/api.php/provide/vod
+- 无尽CC → https://api.wujinapi.cc/api.php/provide/vod
+- 无尽ME → https://api.wujinapi.me/api.php/provide/vod
+- 天涯API → https://tyyszyapi.com/api.php/provide/vod
+- 无尽COM → https://api.wujinapi.com/api.php/provide/vod
+- 站点猫眼资 → https://api.maoyanapi.top/api.php/provide/vod
+- 站点最大资 → https://api.zuidapi.com/api.php/provide/vod
+- 站点速播资 → https://subocaiji.com/api.php/provide/vod/from/subyun/at/json
+- 站点鸭鸭资 → https://cj.yayazy.net/api.php/provide/vod/?ac=list
+- 站点新浪资 → https://api.xinlangapi.com/xinlangapi.php/provide/vod/json
+- 站点魔都资 → https://www.mdzyapi.com/api.php/provide/vod/?ac=list
+- 爱奇艺资 → https://iqiyizyapi.com/api.php/provide/vod
+- 站点爱蛋资 → https://lovedan.net/api.php/provide/vod
+- 站点非凡资 → https://cj.ffzyapi.com/api.php/provide/vod/?ac=list
+- 站点量子资 → https://cj.lziapi.com/api.php/provide/vod/?ac=list
+- 站点裤佬丨 → https://api.wsyzy.net/api.php/provide/vod
+- 金鹰┃资 → https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json
+- U酷影视 → https://api.ukuapi88.com/api.php/provide/vod/from/ukm3u8/at/json
+- 魔都┃影视 → https://www.mdzyapi.com/api.php/provide/vod
+- 量子┃影视 → https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8
+- 非凡影视 → https://ffzy5.tv/api.php/provide/vod/from/ffm3u8/at/json
+- 量子影视 → https://cj.lziapi.com/api.php/provide/vod/from/lzm3u8/at/json
+- 茅台┃影视 → https://caiji.maotaizy.cc/api.php/provide/vod
+- 暴风影视 → https://by.bfzyapi.com/api.php/provide/vod/at/json
+- 站点色猫 → https://caiji.semaozy.net/inc/apijson_vod.php
+- 站点大奶子 → https://apidanaizi.com/api.php/provide/vod
+- 站点奥斯卡 → https://aosikazy.com/api.php/provide/vod
+- 站点 → https://155api.com/api.php/provide/vod
+- 站点鸡坤 → https://jkunzyapi.com/api.php/provide/vod
+- 站点玉兔 → https://apiyutu.com/api.php/provide/vod
+- 站点精品 → https://www.jingpinx.com/api.php/provide/vod
+- 站点滴滴 → https://api.ddapi.cc/api.php/provide/vod
+- 站点森林 → https://slapibf.com/api.php/provide/vod
+- 站点沙鱼 → https://shayuapi.com/api.php/provide/vod
+- 站点辣椒 → https://apilj.com/api.php/provide/vod
+- 站点资源 → https://360zy.com/api.php/seaxml/vod
+- 站点U酷 → https://api.ukuapi88.com/api.php/provide/vod/?ac=list
+- OK资源站 → https://api.okzyw.net/api.php/provide/vod/?ac=list
+- 站点红牛资 → https://www.hongniuzy2.com/api.php/provide/vod/from/hnm3u8/at/josn
+- 站点天涯资 → https://tyyszyapi.com/api.php/provide/vod/?ac=list
+- 站点速播 → https://subocj.com/api.php/provide/vod/from/subyun/at/json
+- 站点如意资 → https://cj.rycjapi.com/api.php/provide/vod/?ac=list
+- 站点奇异资 → https://www.iqiyizyapi.com/api.php/provide/vod/?ac=list
+- 天涯影院 → https://ty.tyyszy5.com/api.php/provide/vod/?ac=list
+- 大众影视 → https://cdn.dzzyapi.com/api.php/provide/vod
+- 速播┃资 → https://subocj.com/api.php/provide/vod
+- 金鹰资源(切) → https://jinyingzy.com/provide/vod
+- 站点速博资 → https://subocaiji.com/api.php/provide/vod/?ac=list
+- 站点西瓜资 → https://xiguazy.tv/api.php/provide/vod
+- 非凡API → https://api.ffzyapi.com/api.php/provide/vod
+- 丫丫点播 → https://cj.yayazy.net/api.php/provide/vod
+- 最大点播 → https://zuidazy.me/api.php/provide/vod
+- 金鹰点播 → https://jinyingzy.com/api.php/provide/vod
+- 红牛资源3 → https://www.hongniuzy3.com/api.php/provide/vod
+- 魔都动漫 → https://caiji.moduapi.cc/api.php/provide/vod
+- 步步高资 → https://api.yparse.com/api/json
+- 站点奶香 → https://naixxzy.com/api.php/provide/vod
+- 优质资源┃刺桐 → https://api.yyzy-tv.vip/inc/api_mac10_all.php
+- 最大资源┃刺桐 → https://api.zuidapi.com/api.php/provide/vod/from/zuidam3u8
+- 茅台资源┃刺桐 → https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/josn
 
-## 可用源
+## 直播仓收录站点（0）
 
-| 名称 | 评分 | 抽样 | 耗时 |
-|---|---|---|---|
-| A·mybox/自用·435站/13直播 | 87 | 2/4 | 0.06s |
-| A·猫友 meow·398站/1直播 | 84 | 0/4 | 0.02s |
-| A·L004仓·390站/1直播 | 78 | 0/4 | 3.12s |
-| A·高天流云js·298站/2直播 | 78 | 0/0 | 0.06s |
-| A·xiongjian83·265站/8直播 | 84 | 0/4 | 0.01s |
-| A·光影聚合/老刘·234站/3直播 | 100 | 3/4 | 0.01s |
-| A·牛虎旗舰·195站/14直播 | 84 | 0/4 | 0.01s |
-| A·业余打发在线·193站/3直播 | 84 | 0/4 | 0.5s |
-| A·小微精选/你懂的·190站/2直播 | 80 | 2/4 | 0.38s |
-| A·CMS接口仓 ·代理·182站 | 100 | 4/4 | 0.01s |
-| A·多多xiaosa·182站/6直播 | 84 | 0/1 | 0.01s |
-| A·tvyuan/直播·168站/20直播 | 100 | 4/4 | 0.13s |
-| A·yangxiaoge/分享者·168站/9直播 | 84 | 0/4 | 0.02s |
-| A·Qist·165站/1直播 | 100 | 4/4 | 0.18s |
-| A·lishuncai/乐哥·156站 | 78 | 0/0 | 0.34s |
-| A·心魔在线·151站/1直播 | 100 | 3/4 | 0.05s |
-| A·高天流云·135站/5直播 | 100 | 3/4 | 0.01s |
-| A·yangxiaoge/雷蒙·133站/31直播 | 100 | 4/4 | 0.08s |
-| A·多仓影视/潇洒·127站/1直播 | 78 | 0/0 | 0.09s |
-| A·开心软件·126站/13直播 | 100 | 1/2 | 0.07s |
-| A·威龙影视/XYQ·124站/15直播 | 94 | 1/4 | 3.47s |
-| A·顺财github·123站/1直播 | 100 | 2/4 | 0.35s |
-| A·游魂主/摸鱼·109站/2直播 | 84 | 0/4 | 0.01s |
-| A·多多moyu·107站/1直播 | 78 | 0/0 | 0.01s |
-| A·tvyuan/金鹰·106站/1直播 | 100 | 3/4 | 1.31s |
-| A·qist_367·106站/1直播 | 84 | 0/4 | 0.01s |
-| A·多多pg·105站/26直播 | 100 | 1/4 | 0.01s |
-| A·威龙影视/摸鱼·104站/1直播 | 78 | 0/0 | 0.6s |
-| A·Clun在线·101站/17直播 | 100 | 3/4 | 0.07s |
-| A·私人频道·101站/1直播 | 100 | 2/4 | 0.35s |
-| A·游魂主/小马·100站/1直播 | 100 | 1/4 | 0.01s |
-| A·多仓影视/王小二·99站/2直播 | 78 | 0/0 | 0.06s |
-| A·yangxiaoge/天微·97站/2直播 | 100 | 3/4 | 0.06s |
-| A·威龙影视/神仙·94站/1直播 | 100 | 2/2 | 0.2s |
-| A·威龙影视/东篱·93站/12直播 | 78 | 0/4 | 3.58s |
-| A·多多wangerxiao·91站/1直播 | 78 | 0/0 | 0.01s |
-| A·tvyuan/软件·90站/1直播 | 84 | 0/4 | 0.78s |
-| A·https://clun.top/fun·87站/40直播 | 100 | 3/4 | 0.07s |
-| A·tvyuan/大嗷呜·84站/7直播 | 78 | 0/0 | 0.53s |
-| A·顺财gitee·82站/2直播 | 94 | 1/4 | 3.61s |
-| A·1280283789/余生·80站/12直播 | 84 | 0/4 | 1.08s |
-| A·多多nanfeng·80站/6直播 | 78 | 0/0 | 0.01s |
-| A·游魂主/月光·79站/12直播 | 84 | 0/4 | 0.02s |
-| A·多多OK·79站/11直播 | 84 | 0/1 | 0.02s |
-| A·多多wangpan·78站/10直播 | 100 | 3/3 | 0.06s |
-| A·yangxiaoge/南风·78站/6直播 | 78 | 0/0 | 0.07s |
-| A·寳盒拾光·77站/1直播 | 100 | 3/4 | 0.01s |
-| A·tvbox-master-aggrega/PG·74站/29直播 | 100 | 1/4 | 1.29s |
-| A·爽翻天主用·73站/3直播 | 100 | 2/4 | 1.51s |
-| A·游魂主/放牛·72站/7直播 | 100 | 2/2 | 0.01s |
-| A·科技长青·72站 | 84 | 0/4 | 0.56s |
-| A·apple·71站/6直播 | 100 | 1/4 | 0.01s |
-| A·云星日记·68站/4直播 | 84 | 0/4 | 0.01s |
-| A·荷城茶秀 心动·68站 | 78 | 0/0 | 0.01s |
-| A·00000·67站/9直播 | 84 | 0/4 | 0.35s |
-| A·多多miaoyingshi·66站/1直播 | 100 | 3/3 | 0.01s |
-| A·99188·64站/4直播 | 100 | 4/4 | 0.22s |
-| A·mybox/网站·64站/22直播 | 100 | 3/4 | 0.01s |
-| A·御制 -加速·63站/4直播 | 78 | 0/0 | 1.67s |
-| A·光影聚合/小马·62站/10直播 | 100 | 3/4 | 1.57s |
-| A·游魂主/南风·61站/1直播 | 84 | 0/4 | 0.01s |
-| A·月儿弯弯心动·61站/1直播 | 84 | 0/4 | 0.19s |
-| A·q309972108/duocang1./影迷·61站/1直播 | 84 | 0/4 | 0.34s |
-| A·多多xiangyaqing·58站/4直播 | 84 | 0/1 | 0.01s |
-| A·tvyuan/5·56站/1直播 | 100 | 3/4 | 0.06s |
-| A·yangxiaoge/小盒子·54站/1直播 | 84 | 0/4 | 0.32s |
-| A·游魂主/OK·53站/7直播 | 84 | 0/4 | 0.01s |
-| A·多仓影视/饭太硬·50站/6直播 | 84 | 0/3 | 0.05s |
-| A·tvyuan/饭太硬·50站/5直播 | 78 | 0/0 | 0.07s |
-| A·游魂主/盒子迷·49站/3直播 | 83 | 0/4 | 0.02s |
-| A·https://www.ls660.co·49站/1直播 | 83 | 0/4 | 1.49s |
-| A·libinghui123/本地仓库.js/军碟·49站/1直播 | 83 | 0/2 | 1.09s |
-| A·高天流云 XYQ·49站/2直播 | 77 | 0/0 | 0.06s |
-| A·多多fty·49站/4直播 | 77 | 0/0 | 0.01s |
-| A·dxawi0·48站/4直播 | 98 | 2/4 | 0.02s |
-| A·影视仓官方/香雅情·48站/3直播 | 82 | 0/1 | 0.06s |
-| A·xiaolong69·47站/1直播 | 98 | 1/4 | 0.01s |
-| A·woshishiq1/本地仓库.json/非凡·46站/1直播 | 97 | 3/4 | 0.06s |
-| A·tvyuan/我的·44站/1直播 | 82 | 2/4 | 0.03s |
-| A·Nostr·43站 | 94 | 3/4 | 0.73s |
-| A·yangxiaoge/胜寒·43站/1直播 | 78 | 0/4 | 0.38s |
-| A·威龙影视/骚零·37站/2直播 | 90 | 1/3 | 0.09s |
-| A·多仓影视/影视仓·37站/3直播 | 90 | 2/2 | 0.07s |
-| A·tvyuan/荐片·36站/8直播 | 89 | 2/4 | 0.05s |
-| A·tvbox-master-aggrega/1·36站/3直播 | 83 | 3/3 | 2.76s |
-| A·FongMI·33站 | 86 | 2/4 | 0.08s |
-| A·游魂主/小米·32站/2直播 | 86 | 1/4 | 0.01s |
-| A·夏夜免扫少量4k·31站/1直播 | 85 | 3/4 | 0.27s |
-| A·tvyuan/123·24站/3直播 | 79 | 4/4 | 0.51s |
-| A·tvyuan/嘎嘎好·21站/1直播 | 77 | 1/4 | 0.02s |
-| A·yangxiaoge/采集·19站/3直播 | 75 | 1/1 | 0.46s |
-| B·威龙影视/小米·47站/1直播 | 70 | 0/0 | 2.77s |
-| B·威龙影视/L佬·45站/4直播 | 68 | 0/0 | 2.29s |
-| B·挺好专享·41站/1直播 | 73 | 1/4 | 0.27s |
-| B·乐哥短剧·41站/1直播 | 71 | 0/0 | 0.01s |
-| B·Lightconer多仓订阅/肥猫·40站/1直播 | 70 | 0/0 | 0.15s |
-| B·游魂主/D佬·37站/1直播 | 74 | 0/4 | 0.01s |
-| B·多多Dlao·35站/3直播 | 72 | 0/4 | 0.01s |
-| B·yangxiaoge/短剧·35站 | 66 | 0/0 | 0.06s |
-| B·最新 高清 高速接口地址·27站/1直播 | 66 | 0/1 | 0.52s |
-| B·TvBox 单仓·16站/1直播 | 73 | 4/4 | 0.05s |
-| B·wangshui898_2·15站 | 72 | 4/4 | 0.1s |
-| B·HG介面·10站/1直播 | 68 | 1/4 | 0.27s |
-| B·fswws 聚合·9站/24直播 | 67 | 1/4 | 0.01s |
-| C·lishuncai/林少·126站/13直播 | 60 | 0/4 | 0.37s |
-| C·bizhangjie2·113站/1直播 | 60 | 0/4 | 0.01s |
-| C·mybox/电视·89站/1直播 | 60 | 0/4 | 0.02s |
-| C·威龙影视/裤佬·85站/10直播 | 60 | 0/4 | 0.1s |
-| C·小盒子精品/盒子迷·29站/5直播 | 61 | 0/0 | 0.49s |
-| C·游魂主/巧技·29站/1直播 | 61 | 0/0 | 0.01s |
-| C·威龙影视/动漫1·27站 | 60 | 0/0 | 1.88s |
-| C·多多laohu·25站/1直播 | 58 | 0/0 | 0.01s |
-| C·俊佬在线·24站/2直播 | 63 | 0/2 | 1.06s |
-| C·Twnf精简·24站/1直播 | 63 | 0/4 | 0.4s |
-| C·多多duanju·22站 | 56 | 0/0 | 0.01s |
-| C·okay·17站/1直播 | 58 | 0/4 | 0.01s |
 
-## 淘汰原因分布
+## 听书音乐仓收录站点（0）
 
-- upstream list, not a single config: 776
-- HTTPError: 582
-- URLError: 400
-- ValueError: 233
-- valid_sites=0: 47
-- not a config object: 43
-- 评分不足: 21
-- TimeoutError: 7
-- valid_sites=2: 3
-- RemoteDisconnected: 3
+
+## 成人仓收录站点（4）
+
+- 站点番号资 → https://fhapi9.com/api.php/provide/vod
+- souav → https://api.souavzy.vip/api.php/provide/vod/?ac=list
+- 站点AV → https://api.souavzy.vip/api.php/provide/vod/at/json
+- 番号资源(卡切) → https://fhapi9.com/api.php/provide/vod/at/json
+

@@ -1,0 +1,38 @@
+{
+ "name": "成人仓·4站",
+ "sites": [
+  {
+   "key": "souav",
+   "name": "souav",
+   "type": 1,
+   "api": "https://api.souavzy.vip/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "番号资源",
+   "name": "番号资源(卡切)",
+   "type": 1,
+   "api": "https://fhapi9.com/api.php/provide/vod/at/json",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "AV资源",
+   "name": "站点AV",
+   "type": 1,
+   "api": "https://api.souavzy.vip/api.php/provide/vod/at/json",
+   "searchable": 1
+  },
+  {
+   "key": "*番号资源",
+   "name": "站点番号资",
+   "type": 1,
+   "api": "https://fhapi9.com/api.php/provide/vod",
+   "searchable": 0,
+   "quickSearch": 0,
+   "filterable": 0
+  }
+ ]
+}
