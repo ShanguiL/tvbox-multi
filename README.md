@@ -2,19 +2,36 @@
 
 自建 TVBox 订阅源仓库：**把多仓/单仓全部拆到「站点链接」级别逐个验证，只有全部生效的站点才收录**，再按内容分类成独立仓。
 
-## 一、订阅地址（jsDelivr 稳定镜像，raw 同路径备选）
+## 一、订阅地址（填一个就全都有）
+
+**主入口（推荐）——多仓格式，一个订阅 = 影视 + 直播 + 听书 + 成人四仓：**
+
+```
+https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-multi-repo.json
+```
+
+**备选——单文件全量仓（壳不支持多仓格式时用，站点和直播源都在同一个配置里，194 站 + 89 直播源）：**
+
+```
+https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-all.json
+```
+
+raw 直连备用：把 `cdn.jsdelivr.net/gh` 换成 `raw.githubusercontent.com`，路径不变。
+
+单个分类仓（想分开订阅时用）：
 
 | 仓 | 地址 | 内容 |
 |---|---|---|
-| 影视仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-video.json | 影视类站点（`sites`） |
-| 直播仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-live.json | 直播站点 + **88 条直播源（`lives`，导入后自动出现在直播页）** |
-| 听书音乐仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-audio.json | 听书/音频/音乐站点 |
-| 成人仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-adult.json | 成人内容站点（单独一个仓） |
+| 影视仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-video.json | 186 个影视站点（`sites`） |
+| 直播仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-live.json | 3 个直播站点 + **89 条直播源（`lives`，导入后自动出现在直播页）** |
+| 听书音乐仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-audio.json | 2 个听书/音频站点 |
+| 成人仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-adult.json | 3 个成人站点 |
 
-备用（raw 直连）：把 `cdn.jsdelivr.net/gh` 换成 `raw.githubusercontent.com`，路径不变。
 报告：https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/report.md
 
-**导入方式**：在 App 里把这四个地址分别作为「配置/订阅」添加；影视、听书、成人三个都是标准 TVBox 配置（含 `sites`），导入即生效；直播仓额外带 `lives`，订阅后直播源自动配置。
+**怎么选**：壳支持「多仓 / urls 订阅」的，填第一条，四仓自动展开；不支持的，填第二条单文件全量仓。
+直播源已写进 `lives` 字段，订阅后直播分类自动出现，不需要额外配置。
+jsDelivr 有缓存，更新后想立刻看到新内容可在地址前加 `?t=时间戳`，或用 raw 直连。
 
 ## 二、采集与判定流程
 
