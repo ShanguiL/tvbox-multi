@@ -52,7 +52,7 @@ https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-full-configs.json
 - `urls`: `[{"name": "...", "url": "https://..."}]` —— 影视仓/FongMi 多仓格式
 - `storeHouse`: `[{"sourceName": "...", "sourceUrl": "https://..."}]` —— 部分影视仓的仓库格式
 
-首轮全量：约 700 条候选 → 验证通过并去重 123 条 → 写入 `tvbox-multi-repo.json`（具体数字以 `report.md` 为准，每轮刷新）。
+最近一轮：711 条候选 → 验证通过并去重 **125 条**（平均 103 站/条，114 条带直播）→ 全部写入 `tvbox-multi-repo.json`；实时数字见 `report.md`。
 
 ### 怎么加/减上游
 编辑 `upstreams.json`，往 `upstreams` 数组里加一行即可，然后本地跑一次 `python3 collect.py --out .` 验证；CI 下一次周更会自动生效：
