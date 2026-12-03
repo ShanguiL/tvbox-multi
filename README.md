@@ -1,129 +1,57 @@
-# tvbox-multi · TVBox 多仓聚合源（自建）
+# tvbox-multi · 站点级多仓
 
-> 一个自动化的 TVBox 多仓订阅聚合器：每周自动从公开多仓清单采集子源 → 逐条探活 → 去重 → 输出可直接导入影视仓 / TVBox 的订阅文件，并通过 jsDelivr 稳定镜像分发。
+自建 TVBox 订阅源仓库：**把多仓/单仓全部拆到「站点链接」级别逐个验证，只有全部生效的站点才收录**，再按内容分类成独立仓。
 
-本仓库只提供**订阅源文件**，不做 App 内置；使用者在自己软件里粘贴下面的地址即可。
+## 一、订阅地址（jsDelivr 稳定镜像，raw 同路径备选）
 
----
-
-## 一、怎么用（订阅地址）
-
-### 1.1 影视仓 / FongMi / 猫棒等支持「多仓(urls)」格式的壳
-把下面任意一条当成「配置地址 / 订阅地址」粘贴进去：
-
-```
-https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-multi-repo.json
-```
-
-别名（内容相同）：
-```
-https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/index.json
-```
-
-raw 备份（jsDelivr 不可用时）：
-```
-https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-multi-repo.json
-```
-
-### 1.2 普通 TVBox / OK影视（单仓 `sites` 格式）
-这些壳不支持 `urls` 多仓格式，请打开下面的列表文件，挑选其中的单仓链接逐条导入：
-
-```
-https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-full-configs.json
-```
-
-列表里每条包含：`name` / `url` / `mirror_url` / `jsdelivr_url` / `sites`（点播站点数）/ `lives`（直播数）/ `from`（来自哪个上游）。
-挑源建议：优先选 `sites` ≥ 50 且 `lives` ≥ 1 的；`url` 是 GitHub raw 的优先用 `jsdelivr_url` 字段。
-
-### 1.3 排查
-- 想知道某个链接是否活着：看 https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/report.md
-- 想看完整探测记录（含失效原因）：https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/state.json
-- jsDelivr 有 CDN 缓存，一般 12~24 小时刷新一次；需要立刻看新结果就看 raw 链接。
-
----
-
-## 二、采集源从哪里来（上游清单）
-
-采集器从 `upstreams.json` 里列出的 **57 个公开多仓清单 + 18 个直连单仓**取候选。
-
-**关键点：上游多仓只是「发现池」。** 每个上游会被展开成一条条单仓，逐条探活（HTTP 200 + JSON 可解析 + `sites` ≥ 5），再按 URL 与内容指纹去重；**只有全部通过的才会写进本仓库的 `tvbox-multi-repo.json`**。因此本仓库本身就是一个“全部验证过、无重复”的多仓，而不是把别人的多仓清单转手一遍。
-
-上游完整清单与增删方法见 [UPSTREAMS.md](./UPSTREAMS.md)。支持两种格式，采集器都能识别：
-- `urls`: `[{"name": "...", "url": "https://..."}]` —— 影视仓/FongMi 多仓格式
-- `storeHouse`: `[{"sourceName": "...", "sourceUrl": "https://..."}]` —— 部分影视仓的仓库格式
-
-最近一轮：2283 条候选 → 四层判定+三层去重后 **116 条**（A 91 / B 13 / C 12）→ 全部写入 `tvbox-multi-repo.json`；实时数字见 `report.md`。
-
-### 怎么加/减上游
-编辑 `upstreams.json`，往 `upstreams` 数组里加一行即可，然后本地跑一次 `python3 collect.py --out .` 验证；CI 下一次周更会自动生效：
-
-```json
-{ "name": "我的多仓", "url": "https://example.com/dc.json" }
-```
-
----
-
-## 三、镜像加速策略
-
-| 用途 | 镜像 |
-|---|---|
-| 消费端取本仓库产物（主） | `https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/<文件>` |
-| 消费端备用 | `https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/<文件>` |
-| 采集上游 GitHub raw 失败时 | 自动尝试 `cdn.jsdelivr.net/gh/...`、`gh-proxy.org/...`、`gh-proxy.com/...` |
-
-采集器会把被 `gh-proxy`、`ghfast.top`、`g.blfrp.cn` 等代理包裹的 GitHub raw 链接**还原**成原始 raw 地址，再自动换镜像重试，因此代理挂掉不影响存活判定。
-
----
-
-## 四、判定标准（四层，全过才收录）
-
-| 层 | 判定 | 说明 |
+| 仓 | 地址 | 内容 |
 |---|---|---|
-| L1 可达 | HTTP 200 且 ≥300B，连续 2 次都成功 | 防抖，过滤时好时坏 |
-| L2 结构 | JSON/JSONC 可解析；带 `key/name` + `api/type` 的站点 ≥ 5 且占 60% | 过滤空壳、坏 JSON |
-| L3 实活 | 抽 4 个 http 型站点接口请求 `?ac=list`，三态判定 ok/bad/unknown | 403、反爬、超时记为 unknown，不误杀 |
-| L4 评分 | 结构 40 + 抽样 40 + 速度 20，≥55 收录 | ≥75 = A，≥65 = B，其余 C |
+| 影视仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-video.json | 影视类站点（`sites`） |
+| 直播仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-live.json | 直播站点 + **88 条直播源（`lives`，导入后自动出现在直播页）** |
+| 听书音乐仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-audio.json | 听书/音频/音乐站点 |
+| 成人仓 | https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-adult.json | 成人内容站点（单独一个仓） |
 
-补充规则：`sites ≥ 80` 的大配置即使抽样被反爬拦下也保留（记 C 级），避免误杀猫友这类大仓。
+备用（raw 直连）：把 `cdn.jsdelivr.net/gh` 换成 `raw.githubusercontent.com`，路径不变。
+报告：https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/report.md
 
-**去重三层**：URL 规范化（解百分号编码、剥代理前缀、main/master 归一）→ 内容指纹（sites.key 集合 MD5）→ 相似度（站点 key 交集 ≥90% 视为同一份）。
+**导入方式**：在 App 里把这四个地址分别作为「配置/订阅」添加；影视、听书、成人三个都是标准 TVBox 配置（含 `sites`），导入即生效；直播仓额外带 `lives`，订阅后直播源自动配置。
 
-**命名规范**：`级别·来源·N站[/M直播]`，例如 `A·心魔在线·151站/1直播`。来源名会去掉 emoji、序号前缀、末尾的“接口/线路/仓库/多仓”等噪声词。
+## 二、采集与判定流程
 
-## 五、自动更新
+```
+入口（57 个多仓清单 + 18 个直连单仓）
+   ↓ 展开：多仓 urls/storeHouse → 逐仓打开；单仓直接打开
+站点清单（api 全局去重，本轮 1393 个站点 + 248 条直播源）
+   ↓ 逐个打开站点接口：api?ac=list 必须 200 且返回列表
+存活站点（本轮 194 个）→ 按内容分类 → 输出四仓
+```
 
-| 机制 | 说明 |
-|---|---|
-| GitHub Actions | `.github/workflows/weekly.yml`，cron `0 3 * * 1`（周一 03:00 UTC = 北京时间 11:00），自动采集→提交→刷新 `index.json`；也可在 Actions 页手动 `workflow_dispatch` |
-| 本地兜底 | 手机端 Minis 定时任务「TVBox多仓周更」每周一 10:00 执行 `/var/minis/shared/scripts/tvbox-multi-update.sh`（CI 异常时也能把最新结果推上 GitHub） |
+判定细节：
+- HTTP 类站点：`api?ac=list` 返回 200 且解析出列表才算生效。
+- csp/jar 类站点：jar 引擎地址可达才算生效；相对路径本地 jar 无法独立验证 → 不收录。
+- 直播源：`lives` 里的频道地址单独探测，不可达的不收。
+- 失效站点会在 `report.md` 里按原因分类列出（bad-json / 404 / 403 / jar-dead / jar-local …）。
 
----
+## 三、自动更新
 
-## 六、目录结构
+- GitHub Actions：`.github/workflows/weekly.yml`，每周一 03:00 UTC（北京时间 11:00）自动采集 → 提交四仓产物。
+- 每周先跑 `discover_new.py`：用 GitHub Code Search 找新冒出来的多仓/单仓并合入 `upstreams.json`（失败不影响主流程）。
+- 手机本地兜底：`/var/minis/shared/scripts/tvbox-multi-update.sh`（minis-scheduled 每周一 10:00）。
+
+## 四、目录结构
 
 | 文件 | 说明 |
 |---|---|
-| `tvbox-multi-repo.json` | **主订阅文件**，`urls` 多仓格式，影视仓/FongMi 直接导入 |
-| `index.json` | 与主订阅文件同内容的别名，方便记忆 |
-| `tvbox-full-configs.json` | 单仓完整配置列表（含 sites/lives/镜像地址），供普通 TVBox 壳挑选 |
-| `report.md` | 每轮采集报告：上游状态、可用源、失效原因 |
-| `state.json` | 完整探测结果（含每个源的错误信息），供二次分析 |
-| `upstreams.json` | 上游多仓清单 + 镜像/探活参数配置 |
-| `collect.py` | 采集器（纯 Python 标准库，可本地/CI 运行） |
-| `.github/workflows/weekly.yml` | 每周自动采集工作流 |
+| `tvbox-video.json` / `tvbox-live.json` / `tvbox-audio.json` / `tvbox-adult.json` | 四个仓（订阅用） |
+| `collect.py` | 采集器：展开 → 探测 → 分类 → 输出 |
+| `discover_new.py` | 自动发现新上游/新单仓 |
+| `upstreams.json` | 上游清单（`upstreams` 多仓入口 + `directs` 直连单仓） |
+| `report.md` | 每轮统计与失效清单 |
+| `state.json` | 本轮状态快照 |
 
-本地运行：
+## 五、常见问题
 
-```bash
-git clone https://github.com/ShanguiL/tvbox-multi.git
-cd tvbox-multi
-python3 collect.py --out .
-```
-
----
-
-## 七、常见问题
-
-- **导入后没有内容**：先确认壳支持哪种格式（`urls` 多仓 vs `sites` 单仓），再对照 `report.md` 确认该链接在本轮是否存活。
-- **某个源时好时坏**：本仓库只做「本轮可访问」判定，不保证长期稳定；失效源会在下一轮周更自动剔除。
-- **想扩充**：编辑 `upstreams.json` 加上游，本地跑一次验证后提交，CI 会继续维护。
+- **某个站突然失效**：源站自己会挂，周更会自动剔除，不用手动处理。
+- **想加源**：在 `upstreams.json` 的 `upstreams`（多仓清单）或 `directs`（单仓直链）里加一行即可，下轮自动纳入并验证。
+- **成人仓要不要**：默认保留，按需不订阅即可。
+- **直播源没出现**：确认订阅的是 `tvbox-live.json`（带 `lives` 字段），影视仓不带直播源。
