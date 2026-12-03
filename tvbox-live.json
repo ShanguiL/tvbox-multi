@@ -1,6 +1,434 @@
 {
- "name": "直播仓·0站/88直播源",
- "sites": [],
+ "name": "直播仓·54站/89直播源",
+ "sites": [
+  {
+   "key": "bookan_book_open",
+   "name": "Bookan[cat]",
+   "type": 3,
+   "api": "./cat/MyCatBookan.js",
+   "searchable": true
+  },
+  {
+   "key": "csp_Wofox",
+   "name": "K┃Fox",
+   "type": 3,
+   "api": "csp_Wofox",
+   "searchable": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_Xxzn",
+   "name": "K┃指南",
+   "type": 3,
+   "api": "csp_Xxzn",
+   "searchable": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_PgDouban",
+   "name": "PG┃豆瓣",
+   "type": 3,
+   "api": "csp_PgDouban",
+   "searchable": 1
+  },
+  {
+   "key": "玩偶聚合",
+   "name": "Webhome丨玩偶聚合",
+   "type": 3,
+   "api": "csp_Nostr",
+   "searchable": true
+  },
+  {
+   "key": "Star2",
+   "name": "┃剧透┃4K",
+   "type": 3,
+   "api": "csp_Star2",
+   "searchable": 1,
+   "filterable": 0
+  },
+  {
+   "key": "4kcz",
+   "name": "┃厂长┃秒播",
+   "type": 3,
+   "api": "csp_Cz4k",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0
+  },
+  {
+   "key": "DyXia",
+   "name": "┃影侠┃影视",
+   "type": 3,
+   "api": "csp_DyXia",
+   "searchable": 1,
+   "filterable": 0
+  },
+  {
+   "key": "Dubk",
+   "name": "┃杜北┃秒播",
+   "type": 3,
+   "api": "csp_Dubk",
+   "searchable": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_Wogg",
+   "name": "┃玩偶┃4K",
+   "type": 3,
+   "api": "csp_WoggSite",
+   "quickSearch": 1,
+   "filterable": 1,
+   "searchable": true
+  },
+  {
+   "key": "JianSou",
+   "name": "┃简搜┃4K",
+   "type": 3,
+   "api": "csp_JianSou",
+   "searchable": 1,
+   "filterable": 0
+  },
+  {
+   "key": "ZhiZhenPanCms",
+   "name": "┃至臻┃4K",
+   "type": 3,
+   "api": "csp_PanCms",
+   "searchable": 1,
+   "filterable": 1
+  },
+  {
+   "key": "hjzhencai",
+   "name": "┃花卷┃4K",
+   "type": 3,
+   "api": "csp_HjZhenCai",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0
+  },
+  {
+   "key": "JinPai",
+   "name": "┃金牌┃秒播",
+   "type": 3,
+   "api": "csp_JinPai",
+   "searchable": 1,
+   "filterable": 1
+  },
+  {
+   "key": "世界听书",
+   "name": "世界｜听书资源",
+   "type": 3,
+   "api": "csp_TingShijie",
+   "searchable": true
+  },
+  {
+   "key": "人人",
+   "name": "人人｜4K弹幕",
+   "type": 3,
+   "api": "csp_RenRen",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "UC",
+   "name": "优汐(网盘搜索)",
+   "type": 3,
+   "api": "csp_UuSs",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "兄弟",
+   "name": "兄弟｜网盘搜索",
+   "type": 3,
+   "api": "csp_XiongdiPan",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
+   "key": "光鸭社区",
+   "name": "光鸭｜社区搜索",
+   "type": 3,
+   "api": "./py/光鸭社区.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0
+  },
+  {
+   "key": "tuxiaobei_open",
+   "name": "兔小贝[cat]",
+   "type": 3,
+   "api": "./cat/tuxiaobei_open.js",
+   "searchable": true
+  },
+  {
+   "key": "csp_TgDouban",
+   "name": "公众号┃宝盒资源",
+   "type": 3,
+   "api": "csp_TgDouban",
+   "searchable": 1
+  },
+  {
+   "key": "双子星",
+   "name": "双子星丨动漫秒播",
+   "type": 3,
+   "api": "csp_lzxwApp",
+   "searchable": true
+  },
+  {
+   "key": "咖啡",
+   "name": "咖啡丨体育直播",
+   "type": 3,
+   "api": "csp_KafeiTY",
+   "searchable": true
+  },
+  {
+   "key": "围观短剧",
+   "name": "围观｜短剧合集",
+   "type": 3,
+   "api": "csp_WeiguanDJ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_xpath_大师兄",
+   "name": "大师兄(XPF)",
+   "type": 3,
+   "api": "csp_XPathFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "大马猴",
+   "name": "大马猴丨弹幕",
+   "type": 3,
+   "api": "csp_AppMH",
+   "searchable": true
+  },
+  {
+   "key": "天翼",
+   "name": "天翼｜网盘搜索",
+   "type": 3,
+   "api": "csp_TianYiSo",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
+   "key": "cntv",
+   "name": "央视[cat]",
+   "type": 3,
+   "api": "./cat/cntv_open.js",
+   "searchable": true
+  },
+  {
+   "key": "好看短剧",
+   "name": "好看｜短剧合集",
+   "type": 3,
+   "api": "csp_HKDJ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "山楂",
+   "name": "山楂丨免扫",
+   "type": 3,
+   "api": "csp_PianKu8",
+   "searchable": true
+  },
+  {
+   "key": "drpy_js_荐片",
+   "name": "影视|荐片[js]",
+   "type": 3,
+   "api": "./ext/drpy2.min.js",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "csp_BixBiy",
+   "name": "彼心┃网盘",
+   "type": 3,
+   "api": "csp_BixBiy",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "csp_PanShare",
+   "name": "我的┃网盘",
+   "type": 3,
+   "api": "csp_PanShare",
+   "searchable": 0
+  },
+  {
+   "key": "csp_ShuaiJiao",
+   "name": "摔跤┃体育",
+   "type": 3,
+   "api": "csp_ShuaiJiao",
+   "searchable": 0
+  },
+  {
+   "key": "森林视频",
+   "name": "森林┃App",
+   "type": 3,
+   "api": "csp_Hmys",
+   "searchable": true
+  },
+  {
+   "key": "csp_YHDM",
+   "name": "樱花┃动漫",
+   "type": 3,
+   "api": "csp_YHDM",
+   "searchable": 0
+  },
+  {
+   "key": "河马短剧",
+   "name": "河马｜短剧合集",
+   "type": 3,
+   "api": "csp_HemaDJ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "漫国动漫",
+   "name": "漫国丨动漫资源",
+   "type": 3,
+   "api": "csp_AppSy",
+   "searchable": 1
+  },
+  {
+   "key": "甜圈短剧",
+   "name": "甜圈｜短剧合集",
+   "type": 3,
+   "api": "./py/甜圈短剧.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_Panta91",
+   "name": "盘Ta┃YD",
+   "type": 3,
+   "api": "csp_Panta91",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "短剧AI",
+   "name": "短剧┃AI",
+   "type": 3,
+   "api": "csp_DuanJuCen",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "csp_DuanJu",
+   "name": "短剧┃日更",
+   "type": 3,
+   "api": "csp_DuanJu",
+   "searchable": 1
+  },
+  {
+   "key": "盘它",
+   "name": "移动｜4K弹幕",
+   "type": 3,
+   "api": "csp_PanWebSharePT",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
+   "key": "csp_短剧网",
+   "name": "站点短剧网",
+   "type": 3,
+   "api": "csp_Duanjuw",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "boosj_open",
+   "name": "童趣[cat]",
+   "type": 3,
+   "api": "./cat/boosj_open.js",
+   "searchable": true
+  },
+  {
+   "key": "米搜",
+   "name": "米搜｜网盘搜索",
+   "type": 3,
+   "api": "csp_MiSou",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
+   "key": "ubestkid_open",
+   "name": "贝乐虎[cat]",
+   "type": 3,
+   "api": "./cat/ubestkid_open.js",
+   "searchable": true
+  },
+  {
+   "key": "轮回DJ",
+   "name": "轮回｜DJ音乐",
+   "type": 3,
+   "api": "csp_Djlh",
+   "searchable": true
+  },
+  {
+   "key": "金牌影院",
+   "name": "金牌┃APP",
+   "type": 3,
+   "api": "csp_AppMuou",
+   "searchable": 1
+  },
+  {
+   "key": "csp_Leijing",
+   "name": "雷鲸┃网盘",
+   "type": 3,
+   "api": "csp_Leijing",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "音海",
+   "name": "音海丨网盘搜索",
+   "type": 3,
+   "api": "csp_JuheSo",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
+   "key": "飞娱",
+   "name": "飞鱼丨免扫",
+   "type": 3,
+   "api": "csp_Feiyu",
+   "searchable": true
+  },
+  {
+   "key": "鬼鬼",
+   "name": "鬼鬼｜网盘搜索",
+   "type": 3,
+   "api": "csp_GuiGui",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
+   "key": "919体育",
+   "name": "｜体育直播",
+   "type": 3,
+   "api": "csp_919TY",
+   "searchable": true
+  }
+ ],
+ "spider": "https://gitee.com/fuleishu/fulei/raw/master/json/t3.jar",
  "lives": [
   {
    "name": "24live",
@@ -43,9 +471,9 @@
    "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
-   "name": "Gather.网络直播",
+   "name": "Gather.电视直播",
    "type": 0,
-   "url": "https://tv.iill.top/m3u/Live",
+   "url": "https://tv.iill.top/m3u/Gather",
    "ua": "okhttp/3.15",
    "epg": "http://127.0.0.1:10079/p/0/proxy/http://epg.112114.xyz/?ch={name}&date={date}",
    "logo": "http://127.0.0.1:10079/p/0/proxy/https://epg.112114.xyz/logo/{name}.png"
@@ -210,6 +638,12 @@
    "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
+   "name": "zwrt",
+   "url": "https://github.com/zwrt/IPTV/blob/Files/Adult.m3u",
+   "type": 0,
+   "ua": "okhttp/3.15"
+  },
+  {
    "name": "① 家里电视·移动内网极速",
    "type": 0,
    "url": "https://anbola.github.io/tvbox/lives/main.m3u",
@@ -369,19 +803,19 @@
   },
   {
    "name": "直播",
-   "type": "0",
-   "pass": true,
-   "url": "https://ghfast.top/https://raw.githubusercontent.com/Wirili/IPTV/main/live.txt",
-   "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },
-  {
-   "name": "直播",
    "type": 0,
    "playerType": 1,
    "url": "https://gh-proxy.org/https://raw.github.com/tly824/tly-iptv/main/2026-8.14.txt",
    "epg": "https://epg.zsdc.eu.org/t.xml",
    "logo": "https://ghfast.top/https://raw.githubusercontent.com/Jarrey/iptv_logo/main/tv/{name}.png"
+  },
+  {
+   "name": "直播",
+   "type": "0",
+   "pass": true,
+   "url": "https://ghfast.top/https://raw.githubusercontent.com/Wirili/IPTV/main/live.txt",
+   "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
+   "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
    "name": "直播",
