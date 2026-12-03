@@ -1,5 +1,5 @@
 {
- "name": "全量仓·54站/11直播源",
+ "name": "全量仓·53站/11直播源",
  "sites": [
   {
    "key": "csp_xml_ckzy",
@@ -73,13 +73,13 @@
    "filterable": 1
   },
   {
-   "key": "最大资源",
-   "name": "分享最大",
-   "type": 1,
-   "api": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
+   "key": "spider_2097848347502055424",
+   "name": "分享天堂",
+   "type": 4,
+   "api": "https://banyeomni.780420.xyz:17777/api/tvbox/source/2097848347502055424?token=banye666",
    "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
+   "filterable": 0,
+   "quickSearch": true
   },
   {
    "key": "spider_2097848346373787648",
@@ -133,6 +133,14 @@
    "quickSearch": 1
   },
   {
+   "key": "影剧资源网",
+   "name": "影剧资源网",
+   "type": 1,
+   "api": "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
    "key": "天涯采集",
    "name": "影视|天涯",
    "type": 1,
@@ -177,6 +185,14 @@
    "filterable": 1
   },
   {
+   "key": "最大资源",
+   "name": "最大资源",
+   "type": 1,
+   "api": "https://api.zuidapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
    "key": "bubugao",
    "name": "步步高资源",
    "type": 1,
@@ -203,6 +219,14 @@
    "filterable": 0
   },
   {
+   "key": "索尼",
+   "name": "站点0a7e",
+   "type": 1,
+   "api": "https://suoniapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
    "key": "大奶子",
    "name": "站点0d15",
    "type": 1,
@@ -215,6 +239,14 @@
    "name": "站点2a9a",
    "type": 1,
    "api": "https://jkunzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "金鹰",
+   "name": "站点2ad9",
+   "type": 1,
+   "api": "https://jyzyapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -244,9 +276,9 @@
   },
   {
    "key": "360",
-   "name": "站点681a",
+   "name": "站点68e8",
    "type": 1,
-   "api": "https://360zy.com/api.php/provide/vod",
+   "api": "https://360zy.com/api.php/provide/vod?",
    "searchable": 1,
    "quickSearch": true
   },
@@ -388,44 +420,10 @@
    "quickSearch": 1
   },
   {
-   "key": "索尼资源",
-   "name": "索尼┃资源",
-   "type": 1,
-   "api": "https://suoniapi.com/api.php/provide/vod/from/snm3u8",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "csp_xml_红牛",
-   "name": "红牛资源",
-   "type": 1,
-   "api": "https://www.hongniuzy2.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "茅台影视",
-   "name": "茅台影视",
-   "type": 1,
-   "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/json",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "西瓜资源",
    "name": "西瓜资源",
    "type": 1,
    "api": "https://xiguazy.tv/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "360资源ZZ",
-   "name": "资源ZZ",
-   "type": 1,
-   "api": "https://360zyzz.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -454,14 +452,6 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
-  },
-  {
-   "key": "魔都资源",
-   "name": "魔都资源",
-   "type": 1,
-   "api": "https://www.mdzyapi.com/api.php/provide/vod/?ac=list",
-   "searchable": 1,
-   "quickSearch": 1
   }
  ],
  "lives": [
@@ -514,8 +504,8 @@
    "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
-   "name": "②备用·国内加速镜像",
-   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
+   "name": "①家里电视·移动内网极速",
+   "url": "https://anbola.github.io/tvbox/lives/main.m3u",
    "type": 0,
    "playerType": 1
   },
