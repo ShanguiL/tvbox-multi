@@ -12,7 +12,7 @@ import json, os, re, sys, urllib.parse, urllib.request
 ROOT = os.path.dirname(os.path.abspath(__file__))
 TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN") or ""
 sys.path.insert(0, ROOT)
-from collect import fetch_with_mirrors, parse_json, extract_entries, norm_url  # noqa: E402
+from collect import fetch_cfg, parse_json, extract_entries, norm_url  # noqa: E402
 
 CFG_PATH = os.path.join(ROOT, "upstreams.json")
 MIRROR = {"github_raw_to_jsdelivr": "https://cdn.jsdelivr.net/gh/",
@@ -92,7 +92,7 @@ def main():
                 if norm_url(u) in known:
                     break
                 try:
-                    raw, used = fetch_with_mirrors(u, MIRROR, timeout=12, retries=0)
+                    raw, used, _ = fetch_cfg(u, MIRROR, timeout=12, retries=0)
                     obj = parse_json(raw)
                 except Exception:
                     continue
