@@ -44,28 +44,15 @@ https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-full-configs.json
 
 ## 二、采集源从哪里来（上游清单）
 
-采集器从 `upstreams.json` 里列出的**公开多仓清单**取数据，每个清单本身就是一个「仓集合」，展开后得到具体子源。
+采集器从 `upstreams.json` 里列出的 **57 个公开多仓清单 + 18 个直连单仓**取候选。
 
-| 上游 | 条目数 | 地址 |
-|---|---|---|
-| 影视仓官方多仓 | 15 | https://gitlab.com/noimank/tvbox/-/raw/main/tvboxmuti.json |
-| 影视仓官方多仓(GitHub镜像) | 15 | https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json |
-| 光影聚合多仓 | 32 | https://ztha.top/TVBox/GYCK.json |
-| 威龙影视多仓 | 28 | http://tv.weidonglong.com/ysc5.json |
-| 云星聚合多仓 | 19 | https://fastly.jsdelivr.net/gh/tv189ymail/ku2023@main/A1/ck.json |
-| 拾光精选多仓 | 56 | https://raw.githubusercontent.com/xmbjm/xmbjm.github.io/main/ck.json |
-| 小微精选多仓 | 16 | https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/xwck.json |
-| 小盒子精品多仓 | 12 | http://xhztv.top/DC.txt |
-| 刘备综合多仓 | 11 | https://raw.liucn.cc/box/dm.txt |
-| Kstore精选多仓 | 3 | https://12586.kstore.space/123.json |
-| 新微精选多仓 | 3 | https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json |
-| 牛虎自用仓库 | 22 | https://raw.githubusercontent.com/niubihu1/tvbox/main/tv8.json |
+**关键点：上游多仓只是「发现池」。** 每个上游会被展开成一条条单仓，逐条探活（HTTP 200 + JSON 可解析 + `sites` ≥ 5），再按 URL 与内容指纹去重；**只有全部通过的才会写进本仓库的 `tvbox-multi-repo.json`**。因此本仓库本身就是一个“全部验证过、无重复”的多仓，而不是把别人的多仓清单转手一遍。
 
-上游清单支持两种格式，采集器都会识别：
+上游完整清单与增删方法见 [UPSTREAMS.md](./UPSTREAMS.md)。支持两种格式，采集器都能识别：
 - `urls`: `[{"name": "...", "url": "https://..."}]` —— 影视仓/FongMi 多仓格式
 - `storeHouse`: `[{"sourceName": "...", "sourceUrl": "https://..."}]` —— 部分影视仓的仓库格式
 
-**首轮实测结果**：12 个上游全部可达 → 展开 175 条子源候选 → 探活通过 50 条 → URL/内容重复剔除 8 条 → 失效 117 条（报告里逐条列出原因）。
+首轮全量：约 700 条候选 → 验证通过并去重 123 条 → 写入 `tvbox-multi-repo.json`（具体数字以 `report.md` 为准，每轮刷新）。
 
 ### 怎么加/减上游
 编辑 `upstreams.json`，往 `upstreams` 数组里加一行即可，然后本地跑一次 `python3 collect.py --out .` 验证；CI 下一次周更会自动生效：
@@ -91,14 +78,19 @@ https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-full-configs.json
 ## 四、采集与去重逻辑（collect.py）
 
 1. **拉上游**：解析 JSONC（容忍 `//`、`#` 注释和尾逗号），失败自动换镜像重试。
-2. **展开子源**：从 `urls` / `storeHouse` 取出每一条候选（去重前共 175 条）。
-3. **探活**：HTTP 200 + JSON 可解析；统计 `sites`（点播站点）/ `api`（仓内子源）/ `lives`（直播）；分类为 `full`（完整单仓）、`multi`（多仓清单）、`empty`（无内容）、失效。
+2. **展开子源**：从 `urls` / `storeHouse` / `directs` 取出每一条候选（去重前约 700 条）。
+3. **探活**：HTTP 200 + JSON 可解析 + `sites` ≥ 5；统计 `sites`（点播站点）/ `api`（仓内子源）/ `lives`（直播）；分类为 `full`（完整单仓）、`multi`（多仓清单）、`empty`（无内容）、失效。
    - 中文域名自动 IDNA 编码，路径/查询自动 percent-encode。
-   - GitHub raw 链接依次尝试：原始 raw → jsDelivr → gh-proxy.org → gh-proxy.com。
+   - GitHub raw 链接依次尝试：原始 raw → jsDelivr → gh-proxy.org → gh-proxy.com，并自动做 main/master 分支互换。
 4. **去重**：
    - URL 规范化：去协议、去 `gh-proxy.*` 等代理前缀、去 `www.`、统一小写、去掉尾部斜杠与查询串。
    - 内容指纹：把单仓的 `sites.key` 集合排序后取 MD5，相同即视为同一份配置（防同一源换皮改名）。
-5. **输出**：`tvbox-multi-repo.json`（urls 格式，可直接导入）、`tvbox-full-configs.json`（单仓元数据）、`report.md`（人读报告）、`state.json`（完整探测结果）。
+5. **输出**：
+   - `tvbox-multi-repo.json`：只包含**本轮验证通过且去重后的单仓**（urls 格式，可直接当多仓订阅导入）；
+   - `tvbox-full-configs.json`：这些单仓的元数据（sites/lives/镜像地址）；
+   - `report.md`：人读报告（上游状态、可用/失效列表及原因）；
+   - `state.json`：完整探测记录。
+6. **不含上游多仓本身**：上游清单不会出现在输出里，避免把一堆死源转手。
 
 ---
 
