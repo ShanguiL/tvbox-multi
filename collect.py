@@ -166,36 +166,101 @@ def check_jar(jar, timeout=10):
 
 
 def check_site(api, timeout=8):
-    """站点级探测：api?ac=list 必须 200 且返回列表"""
-    url = site_api_url(api)
-    if not url:
-        return False, "not-http"
+    """站点级探测：尝试多个 query 变体，任一返回真实列表即存活。
+    返回 (ok, why, titles)。"""
+    global SITE_INFO
+    base = (api or "").strip()
+    if not base.startswith(("http://", "https://")):
+        return False, "not-http", []
+    variants = []
+    sep = "&" if "?" in base else "?"
+    if "ac=" not in base:
+        variants += [base + sep + "ac=list", base + sep + "ac=videolist", base + sep + "ac=detail&pg=1"]
+    else:
+        variants.append(base)
+    for url in variants:
+        try:
+            req = urllib.request.Request(enc_url(url), headers={
+                "User-Agent": UA, "Accept": "application/json,text/plain,*/*",
+                "Referer": "https://www.google.com/"})
+            with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
+                if r.status != 200:
+                    continue
+                raw = r.read(120000)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                continue
+            return False, "http%d" % e.code, []
+        except Exception as e:
+            return False, type(e).__name__, []
+        try:
+            txt = raw.decode("utf-8", "ignore")
+            try:
+                obj = json.loads(txt)
+            except Exception:
+                obj = json.loads(strip_jsonc(txt))
+            rows = obj.get("list") if isinstance(obj, dict) else obj
+            if isinstance(rows, dict):
+                rows = rows.get("list") or rows.get("data")
+            if isinstance(rows, list) and rows:
+                titles = [str(x.get("name") or x.get("title") or x.get("vod_name") or "")
+                          for x in rows[:60] if isinstance(x, dict)]
+                titles = [t for t in titles if t]
+                SITE_INFO[api] = titles
+                return True, "ok", titles
+        except Exception:
+            continue
+    return False, "bad-json", []
+
+
+def check_live(url, timeout=8):
+    """直播源探测：必须返回频道列表（m3u #EXTINF 或频道数组）且频道 >= 20，
+    且包含 >= 8 个「电视类」频道（CCTV/央视/卫视/新闻/综合/地方台/频道）。
+    返回 (ok, names)。"""
+    if not url.startswith(("http://", "https://")):
+        return False, []
     try:
-        req = urllib.request.Request(enc_url(url), headers={
-            "User-Agent": UA, "Accept": "application/json,text/plain,*/*",
-            "Referer": "https://www.google.com/"})
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
             if r.status != 200:
-                return False, "http%d" % r.status
-            raw = r.read(60000)
-    except urllib.error.HTTPError as e:
-        return False, "http%d" % e.code
-    except Exception as e:
-        return False, type(e).__name__
-    try:
-        txt = raw.decode("utf-8", "ignore")
-        try:
-            obj = json.loads(txt)
-        except Exception:
-            obj = json.loads(strip_jsonc(txt))
-        rows = obj.get("list") if isinstance(obj, dict) else obj
-        if isinstance(rows, list) and rows:
-            return True, "ok"
-        if isinstance(obj, dict) and isinstance(obj.get("list"), list):
-            return True, "ok"
+                return False, []
+            raw = r.read(2_000_000)
     except Exception:
-        pass
-    return False, "bad-json"
+        return False, []
+    body = raw.decode("utf-8", "ignore")
+    if b"404" in raw[:200] or b"Not Found" in raw[:200]:
+        return False, []
+    names = []
+    if "#EXTINF" in body:
+        for line in body.splitlines():
+            if not line.startswith("#EXTINF"):
+                continue
+            seg = line.split(",")
+            nm = seg[-1].strip() if len(seg) > 1 else ""
+            m = re.search(r'tvg-name="([^"]+)"', line)
+            if m and m.group(1):
+                nm = m.group(1)
+            if nm:
+                names.append(nm)
+    else:
+        obj = None
+        try:
+            obj = json.loads(strip_jsonc(body))
+        except Exception:
+            obj = None
+        arr = obj if isinstance(obj, list) else (
+            obj.get("list") or obj.get("data") or obj.get("lives")
+            if isinstance(obj, dict) else [])
+        if isinstance(arr, list):
+            for it in arr:
+                if isinstance(it, dict):
+                    nm = str(it.get("name") or it.get("title") or "").strip()
+                    if nm:
+                        names.append(nm)
+    if len(names) < 20:
+        return False, []
+    tv = sum(1 for n in names if re.search(r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰", n, re.I))
+    return (tv >= 8), names
 
 
 def check_live(url, timeout=8):
@@ -262,6 +327,9 @@ def clean_live_fields(e):
         if k in ("epg", "logo", "pic") and not str(out[k]).startswith("http"):
             out.pop(k)
     return out
+
+
+SITE_INFO = {}
 
 
 def jaccard(a, b):
@@ -418,7 +486,8 @@ def main():
     def probe_one(a):
         st = sites[a]
         if a.startswith("http"):
-            return check_site(a, args.timeout)
+            ok, why, titles = check_site(a, args.timeout)
+            return ok, why
         jar = st.get("__jar")
         if jar and jar.startswith(("http://", "https://")):
             if jar not in jar_cache:
@@ -448,6 +517,37 @@ def main():
         print(f"  probed {done}/{len(api_list)} alive={len(alive)}", flush=True)
     print(f"[collect] alive={len(alive)} dead={len(api_list)-len(alive)} {dict(dead_reason)}", flush=True)
 
+    # ---- 2b) 站点级去重：名称重复 + 内容重复 ----
+    dup_name, dup_content = 0, 0
+    seen_name, seen_sig = {}, []
+    dedup = OrderedDict()
+    order = sorted(alive.keys(), key=lambda a: -len(SITE_INFO.get(a, [])))
+    for a in order:
+        nm = clean_name(str(sites[a].get("name") or sites[a].get("key") or ""))
+        keyname = (nm or "").lower()
+        if keyname and keyname in seen_name:
+            # 同名：若内容也相似算重复，否则改名保留
+            other = seen_name[keyname]
+            if SITE_INFO.get(a) and SITE_INFO.get(other):
+                if jaccard(SITE_INFO[a], SITE_INFO[other]) >= 0.6:
+                    dup_name += 1
+                    continue
+            nm = nm + "2"
+            seen_name[nm.lower()] = a
+            sites[a] = dict(sites[a]); sites[a]["name"] = nm
+        else:
+            if keyname:
+                seen_name[keyname] = a
+        sig = SITE_INFO.get(a)
+        if sig:
+            if any(jaccard(sig, x) >= 0.7 for x in seen_sig):
+                dup_content += 1
+                continue
+            seen_sig.append(sig)
+        dedup[a] = sites[a]
+    alive = dedup
+    print(f"[collect] 去重后 alive={len(alive)} (名称重复 {dup_name} / 内容重复 {dup_content})", flush=True)
+
     # ---- 3) 直播源探测 ----
     live_alive = []
     llist = list(lives.keys())
@@ -468,7 +568,7 @@ def main():
     cands.sort(key=lambda x: -len(x.get("_n") or []))
     kept_sig = []
     for ent in cands:
-        if any(jaccard(ent["_n"], s) >= 0.6 for s in kept_sig):
+        if any(jaccard(ent["_n"], s) >= 0.8 for s in kept_sig):
             continue
         kept_sig.append(ent["_n"])
         live_alive.append(ent)
@@ -560,9 +660,10 @@ def main():
         f.write(f"- 入口：{len(entries)} 个（多仓清单 + 直连单仓）\n")
         f.write(f"- 展开去重后站点：{len(sites)}；直播源：{len(lives)}\n")
         f.write(f"- 站点探测存活：{len(alive)}；失效：{len(api_list)-len(alive)}\n")
-        f.write(f"- 直播源存活：{len(live_alive)}/{len(llist)}\n")
+        f.write(f"- 直播源存活：{len(live_alive)}/{len(llist)}（需含≥8个电视类频道）\n")
         f.write(f"- 收录站点：影视 {counts['video'][0]} / 直播 {counts['live'][0]}"
-                f"（+直播源 {counts['live'][1]}，频道集合重复剔除 {live_dup}）\n")
+                f"（+直播源 {counts['live'][1]}）\n")
+        f.write(f"- 站点去重：名称重复 {dup_name} / 内容重复 {dup_content}；直播源频道集合重复 {live_dup}\n")
         f.write(f"- 失效原因分布：{dict(dead_reason)}\n")
         f.write("- 说明：jar-local = csp 站点使用相对路径本地 jar，无法独立验证，故不收录；"
                 "jar-dead = jar 引擎地址不可达；not-http = 无可用 api。\n\n")
