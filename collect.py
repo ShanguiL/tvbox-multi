@@ -42,7 +42,8 @@ ADULT_TOKENS = ["成人", "黄色", "18禁", "十八岁", "AV女优", "福利姬
 LIVE_TOKENS = ["直播", "频道", "电视台", "电视", "iptv", "IPTV", "Live台", "直播源", "电台",
                "卫星", "海外电视", "央卫", "卫视", "凤凰", "央视", "地方台"]
 AUDIO_TOKENS = ["听书", "听小说", "小说", "音频", "音乐", "radio", "Radio", "播客",
-                "相声", "评书", "有声", "畅听", "歌词", "mv", "歌曲", "歌单"]
+                "相声", "评书", "有声", "畅听", "歌词", "mv", "歌曲", "歌单",
+                "喜马拉雅", "蜻蜓", "追书", "阅读", "漫听", " audiobook", "Audiobook"]
 GENERIC = {"自用", "直播", "电视", "影视", "接口", "线路", "综合", "影院", "采集", "源", "影视仓"}
 
 
@@ -218,9 +219,7 @@ def classify(site, live=False):
     blob = " ".join(str(site.get(k) or "") for k in ("key", "name", "title"))
     if any(t in blob for t in ADULT_TOKENS):
         return "adult"
-    t = site.get("type")
-    t = str(t) if t is not None else ""
-    if t == "3" or live or any(x in blob for x in LIVE_TOKENS):
+    if live or any(x in blob for x in LIVE_TOKENS):
         return "live"
     if any(x in blob for x in AUDIO_TOKENS):
         return "audio"
@@ -456,7 +455,9 @@ def main():
         f.write(f"- 直播源存活：{len(live_alive)}/{len(llist)}\n")
         f.write(f"- 收录站点：视频 {counts['video'][0]} / 直播 {counts['live'][0]}（+直播源 {counts['live'][1]}）"
                 f" / 听书 {counts['audio'][0]} / 成人 {counts['adult'][0]}\n")
-        f.write(f"- 失效原因分布：{dict(dead_reason)}\n\n")
+        f.write(f"- 失效原因分布：{dict(dead_reason)}\n")
+        f.write("- 说明：jar-local = csp 站点使用相对路径本地 jar，无法独立验证，故不收录；"
+                "jar-dead = jar 引擎地址不可达；not-http = 无可用 api。\n\n")
         for bucket, title in (("video", "影视仓"), ("live", "直播仓"), ("audio", "听书音乐仓"), ("adult", "成人仓")):
             f.write(f"## {title}收录站点（{len(buckets[bucket])}）\n\n")
             for st in buckets[bucket][:300]:
