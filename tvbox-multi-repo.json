@@ -1,566 +1,1059 @@
 {
+  "generated": "2026-12-03 05:32 UTC",
+  "count": 117,
   "urls": [
     {
-      "name": "蜘蛛仓(csp)·代理｜3111站",
-      "url": "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/stores/csp.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/hebijunge/tvbox-config/main/stores/csp.json"
-    },
-    {
-      "name": "自用｜435站",
-      "url": "https://raw.githubusercontent.com/iuse63/mybox/main/自用.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/iuse63/mybox/main/自用.json"
-    },
-    {
-      "name": "猫友 meow｜398站",
-      "url": "https://raw.githubusercontent.com/YuanHsing/freed/master/TVBox/meow.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/YuanHsing/freed/master/TVBox/meow.json"
-    },
-    {
-      "name": "🚀10-高天流云js｜298站",
-      "url": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/js.json"
-    },
-    {
-      "name": "🚀老刘线路｜234站",
-      "url": "https://raw.githubusercontent.com/liu673cn/box/main/m.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/liu673cn/box/main/m.json"
-    },
-    {
-      "name": "老刘备｜226站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/老刘备.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/老刘备.txt"
-    },
-    {
-      "name": "牛虎旗舰｜195站",
-      "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/1.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/niubihu1/tvbox/main/1.json"
-    },
-    {
-      "name": "你懂的｜190站",
-      "url": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/20260103.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/yigedashu/xwck/refs/heads/main/20260103.json"
-    },
-    {
-      "name": "CMS接口仓(按速度排序)·代理｜182站",
-      "url": "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/stores/cms.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/hebijunge/tvbox-config/main/stores/cms.json"
-    },
-    {
-      "name": "分享者｜168站",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/001.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/maoystv/6/main/001.json"
-    },
-    {
-      "name": "[476ms] 直播｜168站",
-      "url": "https://mpimg.cn/text.php?hash=aeada10283cf466c508e6b05b5a11719"
-    },
-    {
-      "name": "Qist｜166站",
-      "url": "https://raw.githubusercontent.com/qist/tvbox/master/dianshi.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/qist/tvbox/master/dianshi.json"
-    },
-    {
-      "name": "分享者0｜165站",
-      "url": "https://raw.githubusercontent.com/maoystv/6/main/000.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/maoystv/6/main/000.json"
-    },
-    {
-      "name": "[69ms] vv｜165站",
-      "url": "https://qist.wyfc.qzz.io/jsm.json"
-    },
-    {
-      "name": "💥乐哥专线💥｜156站",
-      "url": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/azzj.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/lege0001/TVbox/main/TV/azzj.json"
-    },
-    {
-      "name": "🚀1-心魔在线｜151站",
-      "url": "https://gh-proxy.com/raw.githubusercontent.com/yw88075/tvbox/main/yw.json"
-    },
-    {
-      "name": "🌐高天流云🌐｜135站",
-      "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/0825.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/gaotianliuyun/gao/master/0825.json"
-    },
-    {
-      "name": "雷蒙｜133站",
-      "url": "https://gh-proxy.com/raw.githubusercontent.com/n3rddd/N3RD/master/JN/lempg.json"
-    },
-    {
-      "name": "🇺🇸潇洒[1030更新]🇺🇸｜127站",
-      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/潇洒/潇洒.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/huangxinyueus/dby/refs/heads/main/DG/潇洒/潇洒.json"
-    },
-    {
-      "name": "开心软件｜126站",
-      "url": "https://play.iptv365.org/天天开心/api.json"
-    },
-    {
-      "name": "🌐林少🌐｜126站",
+      "name": "C·林少·126站/13直播",
       "url": "https://raw.githubusercontent.com/xiaolinshao/linshao/main/1.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/xiaolinshao/linshao/main/1.json"
+      "grade": "C",
+      "sites": 126,
+      "lives": 13,
+      "score": 60,
+      "sample": "0/4"
     },
     {
-      "name": "XYQ 接口【apkck.top】｜124站",
-      "url": "https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/debaters6/XYQ/master/0821.json"
+      "name": "C·bizhangjie2·113站/1直播",
+      "url": "https://cdn.jsdelivr.net/gh/bizhangjie/CatVodSpider/json/index18.json",
+      "grade": "C",
+      "sites": 113,
+      "lives": 1,
+      "score": 60,
+      "sample": "0/4"
     },
     {
-      "name": "♻️顺财github💕｜123站",
-      "url": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/顺财.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/lishuncai8881/TVBox/main/顺财.json"
-    },
-    {
-      "name": "潇洒｜117站",
-      "url": "https://gh-proxy.com/raw.githubusercontent.com/qist/tvbox/refs/heads/master/xiaosa/api.json"
-    },
-    {
-      "name": "摸鱼｜109站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/摸鱼.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/摸鱼.txt"
-    },
-    {
-      "name": "[2478ms] 金鹰｜106站",
-      "url": "http://550.3vcn.work/wdjyys.json"
-    },
-    {
-      "name": "qist_367｜106站",
-      "url": "https://raw.githubusercontent.com/qist/tvbox/main/367.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/qist/tvbox/main/367.json"
-    },
-    {
-      "name": "摸鱼接口【apkck.top】｜104站",
-      "url": "https://6800.kstore.vip/fish.json"
-    },
-    {
-      "name": "🚀5-Clun在线｜101站",
-      "url": "https://clun.top/box.json"
-    },
-    {
-      "name": "💥私人频道💥｜101站",
-      "url": "https://raw.githubusercontent.com/tvbw/wuliao18/main/私人频道",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/tvbw/wuliao18/main/私人频道"
-    },
-    {
-      "name": "小马｜100站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/小马.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/小马.txt"
-    },
-    {
-      "name": "🇺🇸王小二[1030更新]🇺🇸｜99站",
-      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/王小二/王小二.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/huangxinyueus/dby/refs/heads/main/DG/王小二/王小二.json"
-    },
-    {
-      "name": "PG｜98站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/PG.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/PG.txt"
-    },
-    {
-      "name": "天微｜97站",
-      "url": "https://play.iptv365.org/天微/api.json"
-    },
-    {
-      "name": "[6967ms] 2｜97站",
-      "url": "https://gitee.com/fuleishu/fulei/raw/master/fuleixyx.json"
-    },
-    {
-      "name": "王二小｜95站",
-      "url": "https://9280.kstore.vip/newwex.json"
-    },
-    {
-      "name": "神仙接口【apkck.top】｜94站",
-      "url": "http://xhztv.top/dc/神仙/api.json"
-    },
-    {
-      "name": "东篱接口【apkck.top】｜93站",
-      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/api.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/chitue/dongliTV/main/api.json"
-    },
-    {
-      "name": "[969ms] 软件｜90站",
-      "url": "http://47.96.82.41:5188/api.json"
-    },
-    {
-      "name": "电视｜89站",
+      "name": "C·电视·89站/1直播",
       "url": "https://raw.githubusercontent.com/iuse63/mybox/main/电视.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/iuse63/mybox/main/电视.json"
-    },
-    {
-      "name": "[106ms] https://clun.top/fun.json｜87站",
-      "url": "https://clun.top/fun.json"
-    },
-    {
-      "name": "裤佬接口【apkck.top】｜85站",
-      "url": "https://pastecode.dev/raw/7tvw3n7c/kuzis.json"
-    },
-    {
-      "name": "[598ms] 大嗷呜｜84站",
-      "url": "https://9763.kstore.vip/aowu.json"
-    },
-    {
-      "name": "♻️顺财gitee🌐｜82站",
-      "url": "https://gitee.com/lsc800416/TV/raw/master/%E9%A1%BA%E8%B4%A2.json"
-    },
-    {
-      "name": "PG线路｜82站",
-      "url": "https://raw.githubusercontent.com/1280283789/TVBOX/main/pg/jsm.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/1280283789/TVBOX/main/pg/jsm.json"
-    },
-    {
-      "name": "余生线路｜80站",
-      "url": "https://ysys.lic10.cn/ys/ysys.json"
-    },
-    {
-      "name": "月光｜79站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/月光.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/月光.txt"
-    },
-    {
-      "name": "南风｜78站",
-      "url": "https://play.iptv365.org/南风/api.json"
-    },
-    {
-      "name": "宝盒接口【apkck.top】｜77站",
-      "url": "https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/guot55/yg/main/pg/bh.json"
-    },
-    {
-      "name": "月光📚拾光仓库｜77站",
-      "url": "https://raw.githubusercontent.com/guot55/yg/main/max.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/guot55/yg/main/max.json"
-    },
-    {
-      "name": "PG｜74站",
-      "url": "https://www.252035.xyz/p/jsm.json"
-    },
-    {
-      "name": "科技长青｜72站",
-      "url": "https://13413.kstore.space/tv/changqing.json"
-    },
-    {
-      "name": "放牛｜72站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/放牛.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/放牛.txt"
-    },
-    {
-      "name": "[93ms] apple｜71站",
-      "url": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/catcr.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/supermeguo/BoxRes/main/Myuse/catcr.json"
-    },
-    {
-      "name": "云星日记｜68站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/云星日记.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/云星日记.txt"
-    },
-    {
-      "name": "荷城茶秀｜68站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/荷城茶秀.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/荷城茶秀.txt"
-    },
-    {
-      "name": "[399ms] 00000｜67站",
-      "url": "https://d.kstore.dev/download/14782/%E5%BD%B1%E8%A7%86%E4%BB%93.json"
-    },
-    {
-      "name": "🚀15-健康家用｜64站",
-      "url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvbox1.json"
-    },
-    {
-      "name": "♻️99188｜64站",
-      "url": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/99188.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/qist/tvbox/refs/heads/master/99188.json"
-    },
-    {
-      "name": "网站｜64站",
-      "url": "https://raw.githubusercontent.com/iuse63/mybox/main/网站.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/iuse63/mybox/main/网站.json"
-    },
-    {
-      "name": "[1988ms] 御制(无采集)-加速｜63站",
-      "url": "https://yqx.imgos.cn/yqx/tv/yqx2.json"
-    },
-    {
-      "name": "🚀小马线路｜62站",
-      "url": "https://szyyds.cn/tv/x.json"
-    },
-    {
-      "name": "jav｜62站",
-      "url": "https://raw.githubusercontent.com/iuse63/otherbox/main/jav.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/iuse63/otherbox/main/jav.json"
-    },
-    {
-      "name": "南风｜61站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/南风.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/南风.txt"
-    },
-    {
-      "name": "小伟｜59站",
-      "url": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/lrzy/api.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/yigedashu/xwck/refs/heads/main/lrzy/api.json"
-    },
-    {
-      "name": "[1120ms] tvbox放飞｜59站",
-      "url": "https://jinenge.us.kg/app/tvbox/tvbox.json"
-    },
-    {
-      "name": "[300ms] 5｜56站",
-      "url": "https://gh-proxy.org/https://raw.github.com/tly824/TM-TY/main/8.10.json"
-    },
-    {
-      "name": "香雅情｜55站",
-      "url": "https://play.iptv365.org/香雅情/api.json"
-    },
-    {
-      "name": "小盒子｜54站",
-      "url": "http://xhztv.top/xhz"
-    },
-    {
-      "name": "4K小盒子｜53站",
-      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/4k.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/Lightconer/tvbox-ysc-config/main/output/4k.json"
-    },
-    {
-      "name": "OK｜53站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/OK.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/OK.txt"
-    },
-    {
-      "name": "肥猫｜53站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/肥猫.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/肥猫.txt"
-    },
-    {
-      "name": "[746ms] 1｜51站",
-      "url": "http://8.138.7.223/tv.txt"
-    },
-    {
-      "name": "🇺🇸饭太硬[1030更新]🇺🇸｜50站",
-      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/饭太硬/饭太硬.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/huangxinyueus/dby/refs/heads/main/DG/饭太硬/饭太硬.json"
-    },
-    {
-      "name": "[364ms] 饭太硬｜50站",
-      "url": "https://qist.wyfc.qzz.io/fty.json"
-    },
-    {
-      "name": "🚀11-高天流云 XYQ｜49站",
-      "url": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/XYQ.json"
-    },
-    {
-      "name": "饭太硬｜49站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/饭太硬.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/饭太硬.txt"
-    },
-    {
-      "name": "[920ms] https://www.ls660.com/TV/feimao.json｜49站",
-      "url": "https://www.ls660.com/TV/feimao.json"
-    },
-    {
-      "name": "🚀7-香雅情｜48站",
-      "url": "https://gh-proxy.org/https:/raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json"
-    },
-    {
-      "name": "📛挺好分享｜48站",
-      "url": "https://ztha.top/TVBox/thdjk.json"
-    },
-    {
-      "name": "🚀dxawi0线路｜48站",
-      "url": "http://dxawi.github.io/0/0.json"
-    },
-    {
-      "name": "小米接口【apkck.top】｜47站",
-      "url": "https://raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json"
-    },
-    {
-      "name": "xiaolong69｜47站",
-      "url": "https://raw.githubusercontent.com/xiaolong69/tv/main/1.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/xiaolong69/tv/main/1.json"
-    },
-    {
-      "name": "🇺🇸挺好[1030更新]🇺🇸｜46站",
-      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/挺好/挺好.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/huangxinyueus/dby/refs/heads/main/DG/挺好/挺好.json"
-    },
-    {
-      "name": "L佬 接口【apkck.top】｜45站",
-      "url": "https://android.lushunming.qzz.io/json/index.json"
-    },
-    {
-      "name": "[335ms] 我的｜44站",
-      "url": "https://gh-proxy.org/raw.githubusercontent.com/bin1site1/bin1site1.github.io/refs/heads/main/OS.json"
-    },
-    {
-      "name": "Nostr接口【apkck.top】｜43站",
-      "url": "https://www.252035.xyz/z/FongMi.json"
-    },
-    {
-      "name": "胜寒｜43站",
-      "url": "https://raw.bgithub.xyz/hanhan8127/TVBox/main/hanXC.json"
-    },
-    {
-      "name": "乐哥短剧｜41站",
-      "url": "https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/dj.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/lege0001/TVbox/refs/heads/main/TV/dj.json"
-    },
-    {
-      "name": "♻️挺好专享｜41站",
-      "url": "https://raw.githubusercontent.com/ZTHA000/tvbox/main/thzx1.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/ZTHA000/tvbox/main/thzx1.json"
-    },
-    {
-      "name": "肥猫｜40站",
-      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/feimao.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/Lightconer/tvbox-ysc-config/main/output/feimao.json"
-    },
-    {
-      "name": "🇺🇸肥猫[1030更新]🇺🇸｜39站",
-      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/肥猫/肥猫.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/huangxinyueus/dby/refs/heads/main/DG/肥猫/肥猫.json"
-    },
-    {
-      "name": "骚零接口【apkck.top】｜37站",
-      "url": "https://play.iptv365.org/骚零/api.json"
-    },
-    {
-      "name": "🇺🇸影视仓[1030更新]🇺🇸｜37站",
-      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/影视仓/影视仓.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/huangxinyueus/dby/refs/heads/main/DG/影视仓/影视仓.json"
-    },
-    {
-      "name": "D佬｜37站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/D佬.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/D佬.txt"
-    },
-    {
-      "name": "[97ms] 荐片｜36站",
-      "url": "https://tv.203511.xyz/0821.json"
-    },
-    {
-      "name": "1｜36站",
-      "url": "https://700sjro44343.vicp.fun/vip/vip/tv.json"
-    },
-    {
-      "name": "短剧仓库｜35站",
-      "url": "https://play.iptv365.org/短剧频道/api.json"
-    },
-    {
-      "name": "[2047ms] 二月红接口｜34站",
-      "url": "https://700sjro44343.vicp.fun/eggp/0211/tv.json"
-    },
-    {
-      "name": "🚀6-FongMI线路｜33站",
-      "url": "https://gh-proxy.com/raw.githubusercontent.com//gaotianliuyun/gao/master/0827.json"
-    },
-    {
-      "name": "茄子接口【apkck.top】｜33站",
-      "url": "https://700sjro44343.vicp.fun/eggp/qzku/tv.json"
-    },
-    {
-      "name": "小米｜32站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/小米.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/小米.txt"
-    },
-    {
-      "name": "夏夜免扫少量4k（裙1016555099）｜31站",
-      "url": "https://11405.kstore.space/xiaye/1080.json"
-    },
-    {
-      "name": "盒子迷｜29站",
-      "url": "https://盒子迷.top/禁止贩卖"
-    },
-    {
-      "name": "巧技｜29站",
+      "grade": "C",
+      "sites": 89,
+      "lives": 1,
+      "score": 60,
+      "sample": "0/4"
+    },
+    {
+      "name": "C·裤佬·85站/10直播",
+      "url": "https://pastecode.dev/raw/7tvw3n7c/kuzis.json",
+      "grade": "C",
+      "sites": 85,
+      "lives": 10,
+      "score": 60,
+      "sample": "0/4"
+    },
+    {
+      "name": "C·盒子迷·29站/5直播",
+      "url": "https://盒子迷.top/禁止贩卖",
+      "grade": "C",
+      "sites": 29,
+      "lives": 5,
+      "score": 61,
+      "sample": "0/0"
+    },
+    {
+      "name": "C·巧技·29站/1直播",
       "url": "https://raw.githubusercontent.com/fish2018/ol/main/巧技.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/巧技.txt"
+      "grade": "C",
+      "sites": 29,
+      "lives": 1,
+      "score": 61,
+      "sample": "0/0"
     },
     {
-      "name": "动漫1接口【apkck.top】｜27站",
-      "url": "https://www.yingm.cc/dm/dm.json"
+      "name": "C·动漫1·27站",
+      "url": "https://www.yingm.cc/dm/dm.json",
+      "grade": "C",
+      "sites": 27,
+      "lives": 0,
+      "score": 60,
+      "sample": "0/0"
     },
     {
-      "name": "🇺🇸茄子库[1030更新]🇺🇸｜27站",
-      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/茄子库/茄子库.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/huangxinyueus/dby/refs/heads/main/DG/茄子库/茄子库.json"
+      "name": "C·多多laohu·25站/1直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/laohu/laohu.json",
+      "grade": "C",
+      "sites": 25,
+      "lives": 1,
+      "score": 58,
+      "sample": "0/0"
     },
     {
-      "name": "[499ms] 【8月8日】最新【影视仓】高清【1080P】高速接口地址【支持弹幕】｜27站",
-      "url": "http://124.223.214.31:16/8888"
+      "name": "C·俊佬在线·24站/2直播",
+      "url": "http://home.jundie.top:81/top98.json",
+      "grade": "C",
+      "sites": 24,
+      "lives": 2,
+      "score": 63,
+      "sample": "0/2"
     },
     {
-      "name": "🚀俊佬在线｜24站",
-      "url": "http://home.jundie.top:81/top98.json"
+      "name": "C·Twnf精简·24站/1直播",
+      "url": "https://raw.githubusercontent.com/twnf/999/main/精简路线.json",
+      "grade": "C",
+      "sites": 24,
+      "lives": 1,
+      "score": 63,
+      "sample": "0/4"
     },
     {
-      "name": "[498ms] 123｜24站",
-      "url": "http://47.96.82.41:5188/rose/18/xgg.json"
+      "name": "C·多多duanju·22站",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/duanju/duanju.json",
+      "grade": "C",
+      "sites": 22,
+      "lives": 0,
+      "score": 56,
+      "sample": "0/0"
     },
     {
-      "name": "俊佬｜23站",
-      "url": "https://raw.githubusercontent.com/fish2018/ol/main/俊佬.txt",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fish2018/ol/main/俊佬.txt"
+      "name": "C·采集·19站/3直播",
+      "url": "http://zhangqun1818.serv00.net/zq/api.json",
+      "grade": "C",
+      "sites": 19,
+      "lives": 3,
+      "score": 59,
+      "sample": "0/1"
     },
     {
-      "name": "[616ms] 嘎嘎好｜21站",
-      "url": "https://pastebin.com/raw/gtbKvnE1"
-    },
-    {
-      "name": "刺刺音乐｜20站",
-      "url": "https://d.kstore.dev/download/4684/hgrc.json"
-    },
-    {
-      "name": "动漫2接口【apkck.top】｜19站",
-      "url": "http://xhztv.top/dc/动漫频道/api.json"
-    },
-    {
-      "name": "采集｜19站",
-      "url": "http://zhangqun1818.serv00.net/zq/api.json"
-    },
-    {
-      "name": "苍蓝｜17站",
-      "url": "https://13537.kstore.vip/tvbox/test.json"
-    },
-    {
-      "name": "okay｜17站",
+      "name": "C·okay·17站/1直播",
       "url": "https://raw.githubusercontent.com/songlees355-wq/okay/main/tvbox.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/songlees355-wq/okay/main/tvbox.json"
+      "grade": "C",
+      "sites": 17,
+      "lives": 1,
+      "score": 58,
+      "sample": "0/4"
     },
     {
-      "name": "[158ms] TvBox 单仓｜16站",
+      "name": "B·L佬·45站/4直播",
+      "url": "https://android.lushunming.qzz.io/json/index.json",
+      "grade": "B",
+      "sites": 45,
+      "lives": 4,
+      "score": 68,
+      "sample": "0/0"
+    },
+    {
+      "name": "B·挺好专享·41站/1直播",
+      "url": "https://raw.githubusercontent.com/ZTHA000/tvbox/main/thzx1.json",
+      "grade": "B",
+      "sites": 41,
+      "lives": 1,
+      "score": 73,
+      "sample": "1/4"
+    },
+    {
+      "name": "B·乐哥短剧·41站/1直播",
+      "url": "https://raw.githubusercontent.com/lege0001/TVbox/refs/heads/main/TV/dj.json",
+      "grade": "B",
+      "sites": 41,
+      "lives": 1,
+      "score": 71,
+      "sample": "0/0"
+    },
+    {
+      "name": "B·肥猫·40站/1直播",
+      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/feimao.json",
+      "grade": "B",
+      "sites": 40,
+      "lives": 1,
+      "score": 70,
+      "sample": "0/0"
+    },
+    {
+      "name": "B·D佬·37站/1直播",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/D佬.txt",
+      "grade": "B",
+      "sites": 37,
+      "lives": 1,
+      "score": 74,
+      "sample": "0/4"
+    },
+    {
+      "name": "B·多多Dlao·35站/3直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/Dlao/Dlao.json",
+      "grade": "B",
+      "sites": 35,
+      "lives": 3,
+      "score": 72,
+      "sample": "0/4"
+    },
+    {
+      "name": "B·短剧·35站",
+      "url": "https://play.iptv365.org/短剧频道/api.json",
+      "grade": "B",
+      "sites": 35,
+      "lives": 0,
+      "score": 66,
+      "sample": "0/0"
+    },
+    {
+      "name": "B·最新 高清 高速接口地址·27站/1直播",
+      "url": "http://124.223.214.31:16/8888",
+      "grade": "B",
+      "sites": 27,
+      "lives": 1,
+      "score": 66,
+      "sample": "0/1"
+    },
+    {
+      "name": "B·TvBox 单仓·16站/1直播",
       "url": "https://raw.githubusercontent.com/1771245847/TvBox/master/tvbox.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/1771245847/TvBox/master/tvbox.json"
+      "grade": "B",
+      "sites": 16,
+      "lives": 1,
+      "score": 73,
+      "sample": "4/4"
     },
     {
-      "name": "讴歌｜12站",
-      "url": "https://raw.githubusercontent.com/Lightconer/tvbox-ysc-config/main/output/ouge.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/Lightconer/tvbox-ysc-config/main/output/ouge.json"
+      "name": "B·wangshui898_2·15站",
+      "url": "https://fastly.jsdelivr.net/gh/wangshui898/YSZY@main/tvbox-yszy.json",
+      "grade": "B",
+      "sites": 15,
+      "lives": 0,
+      "score": 72,
+      "sample": "4/4"
     },
     {
-      "name": "[73ms] 111｜12站",
-      "url": "https://raw.githubusercontent.com/wwb521/live/refs/heads/main/video.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/wwb521/live/refs/heads/main/video.json"
+      "name": "B·HG介面·10站/1直播",
+      "url": "https://api.hgyx.vip/hgyx.json",
+      "grade": "B",
+      "sites": 10,
+      "lives": 1,
+      "score": 68,
+      "sample": "1/4"
     },
     {
-      "name": "未知｜10站",
-      "url": "https://play.iptv365.org/戏曲音乐/api.json"
-    },
-    {
-      "name": "HG介面｜10站",
-      "url": "https://api.hgyx.vip/hgyx.json"
-    },
-    {
-      "name": "白嫖｜9站",
-      "url": "https://play.iptv365.org/白嫖/api.json"
-    },
-    {
-      "name": "fswws 聚合｜9站",
+      "name": "B·fswws 聚合·9站/24直播",
       "url": "https://raw.githubusercontent.com/fswws/tvbox-source/main/tvbox.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/fswws/tvbox-source/main/tvbox.json"
+      "grade": "B",
+      "sites": 9,
+      "lives": 24,
+      "score": 67,
+      "sample": "1/4"
     },
     {
-      "name": "king4107 白菜｜5站",
-      "url": "https://raw.githubusercontent.com/king4107/suju/main/baicai/tvbox_config.json",
-      "url_mirror": "https://cdn.jsdelivr.net/gh/king4107/suju/main/baicai/tvbox_config.json"
+      "name": "A·自用·435站/13直播",
+      "url": "https://raw.githubusercontent.com/iuse63/mybox/main/自用.json",
+      "grade": "A",
+      "sites": 435,
+      "lives": 13,
+      "score": 87,
+      "sample": "2/4"
+    },
+    {
+      "name": "A·猫友 meow·398站/1直播",
+      "url": "https://raw.githubusercontent.com/YuanHsing/freed/master/TVBox/meow.json",
+      "grade": "A",
+      "sites": 398,
+      "lives": 1,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·L004仓·390站/1直播",
+      "url": "https://files.cnblogs.com/files/johnjackson/tvbox.json",
+      "grade": "A",
+      "sites": 390,
+      "lives": 1,
+      "score": 78,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·高天流云js·298站/2直播",
+      "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/js.json",
+      "grade": "A",
+      "sites": 298,
+      "lives": 2,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·xiongjian83·265站/8直播",
+      "url": "https://raw.githubusercontent.com/xiongjian83/TvBox/main/19.json",
+      "grade": "A",
+      "sites": 265,
+      "lives": 8,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·老刘·234站/3直播",
+      "url": "https://raw.githubusercontent.com/liu673cn/box/main/m.json",
+      "grade": "A",
+      "sites": 234,
+      "lives": 3,
+      "score": 100,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·牛虎旗舰·195站/14直播",
+      "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/1.json",
+      "grade": "A",
+      "sites": 195,
+      "lives": 14,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·业余打发在线·193站/3直播",
+      "url": "https://raw.githubusercontent.com/yydfys/yydf/main/yydf/yydfjk.json",
+      "grade": "A",
+      "sites": 193,
+      "lives": 3,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·你懂的·190站/2直播",
+      "url": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/20260103.json",
+      "grade": "A",
+      "sites": 190,
+      "lives": 2,
+      "score": 80,
+      "sample": "2/4"
+    },
+    {
+      "name": "A·CMS接口仓 ·代理·182站",
+      "url": "https://raw.githubusercontent.com/hebijunge/tvbox-config/main/stores/cms.json",
+      "grade": "A",
+      "sites": 182,
+      "lives": 0,
+      "score": 100,
+      "sample": "4/4"
+    },
+    {
+      "name": "A·多多xiaosa·182站/6直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/xiaosa/xiaosa.json",
+      "grade": "A",
+      "sites": 182,
+      "lives": 6,
+      "score": 84,
+      "sample": "0/1"
+    },
+    {
+      "name": "A·直播·168站/20直播",
+      "url": "https://mpimg.cn/text.php?hash=aeada10283cf466c508e6b05b5a11719",
+      "grade": "A",
+      "sites": 168,
+      "lives": 20,
+      "score": 100,
+      "sample": "4/4"
+    },
+    {
+      "name": "A·分享者·168站/9直播",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/001.json",
+      "grade": "A",
+      "sites": 168,
+      "lives": 9,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·Qist·166站/1直播",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/master/dianshi.json",
+      "grade": "A",
+      "sites": 166,
+      "lives": 1,
+      "score": 100,
+      "sample": "4/4"
+    },
+    {
+      "name": "A·分享者0·165站/10直播",
+      "url": "https://raw.githubusercontent.com/maoystv/6/main/000.json",
+      "grade": "A",
+      "sites": 165,
+      "lives": 10,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·乐哥·156站",
+      "url": "https://raw.githubusercontent.com/lege0001/TVbox/main/TV/azzj.json",
+      "grade": "A",
+      "sites": 156,
+      "lives": 0,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·心魔在线·151站/1直播",
+      "url": "https://raw.githubusercontent.com/yw88075/tvbox/main/yw.json",
+      "grade": "A",
+      "sites": 151,
+      "lives": 1,
+      "score": 100,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·高天流云·135站/5直播",
+      "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/0825.json",
+      "grade": "A",
+      "sites": 135,
+      "lives": 5,
+      "score": 100,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·雷蒙·133站/31直播",
+      "url": "https://raw.githubusercontent.com/n3rddd/N3RD/master/JN/lempg.json",
+      "grade": "A",
+      "sites": 133,
+      "lives": 31,
+      "score": 100,
+      "sample": "4/4"
+    },
+    {
+      "name": "A·潇洒·127站/1直播",
+      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/潇洒/潇洒.json",
+      "grade": "A",
+      "sites": 127,
+      "lives": 1,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·开心软件·126站/13直播",
+      "url": "https://play.iptv365.org/天天开心/api.json",
+      "grade": "A",
+      "sites": 126,
+      "lives": 13,
+      "score": 100,
+      "sample": "1/2"
+    },
+    {
+      "name": "A·XYQ·124站/15直播",
+      "url": "https://raw.githubusercontent.com/debaters6/XYQ/master/0821.json",
+      "grade": "A",
+      "sites": 124,
+      "lives": 15,
+      "score": 100,
+      "sample": "1/4"
+    },
+    {
+      "name": "A·顺财github·123站/1直播",
+      "url": "https://raw.githubusercontent.com/lishuncai8881/TVBox/main/顺财.json",
+      "grade": "A",
+      "sites": 123,
+      "lives": 1,
+      "score": 100,
+      "sample": "2/4"
+    },
+    {
+      "name": "A·摸鱼·109站/2直播",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/摸鱼.txt",
+      "grade": "A",
+      "sites": 109,
+      "lives": 2,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·多多moyu·107站/1直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/moyu/moyu.json",
+      "grade": "A",
+      "sites": 107,
+      "lives": 1,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·金鹰·106站/1直播",
+      "url": "http://550.3vcn.work/wdjyys.json",
+      "grade": "A",
+      "sites": 106,
+      "lives": 1,
+      "score": 100,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·qist_367·106站/1直播",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/main/367.json",
+      "grade": "A",
+      "sites": 106,
+      "lives": 1,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·多多pg·105站/26直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/pg/pg.json",
+      "grade": "A",
+      "sites": 105,
+      "lives": 26,
+      "score": 100,
+      "sample": "1/4"
+    },
+    {
+      "name": "A·摸鱼·104站/1直播",
+      "url": "https://6800.kstore.vip/fish.json",
+      "grade": "A",
+      "sites": 104,
+      "lives": 1,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·Clun在线·101站/17直播",
+      "url": "https://clun.top/box.json",
+      "grade": "A",
+      "sites": 101,
+      "lives": 17,
+      "score": 100,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·私人频道·101站/1直播",
+      "url": "https://raw.githubusercontent.com/tvbw/wuliao18/main/私人频道",
+      "grade": "A",
+      "sites": 101,
+      "lives": 1,
+      "score": 100,
+      "sample": "2/4"
+    },
+    {
+      "name": "A·小马·100站/1直播",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/小马.txt",
+      "grade": "A",
+      "sites": 100,
+      "lives": 1,
+      "score": 100,
+      "sample": "1/4"
+    },
+    {
+      "name": "A·王小二·99站/2直播",
+      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/王小二/王小二.json",
+      "grade": "A",
+      "sites": 99,
+      "lives": 2,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·天微·97站/2直播",
+      "url": "https://play.iptv365.org/天微/api.json",
+      "grade": "A",
+      "sites": 97,
+      "lives": 2,
+      "score": 100,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·神仙·94站/1直播",
+      "url": "http://xhztv.top/dc/神仙/api.json",
+      "grade": "A",
+      "sites": 94,
+      "lives": 1,
+      "score": 100,
+      "sample": "2/2"
+    },
+    {
+      "name": "A·东篱·93站/12直播",
+      "url": "https://raw.githubusercontent.com/chitue/dongliTV/main/api.json",
+      "grade": "A",
+      "sites": 93,
+      "lives": 12,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·多多wangerxiao·91站/1直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/wangerxiao/wangerxiao.json",
+      "grade": "A",
+      "sites": 91,
+      "lives": 1,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·软件·90站/1直播",
+      "url": "http://47.96.82.41:5188/api.json",
+      "grade": "A",
+      "sites": 90,
+      "lives": 1,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·https://clun.top/fun·87站/40直播",
+      "url": "https://clun.top/fun.json",
+      "grade": "A",
+      "sites": 87,
+      "lives": 40,
+      "score": 100,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·大嗷呜·84站/7直播",
+      "url": "https://9763.kstore.vip/aowu.json",
+      "grade": "A",
+      "sites": 84,
+      "lives": 7,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·顺财gitee·82站/2直播",
+      "url": "https://gitee.com/lsc800416/TV/raw/master/%E9%A1%BA%E8%B4%A2.json",
+      "grade": "A",
+      "sites": 82,
+      "lives": 2,
+      "score": 88,
+      "sample": "1/4"
+    },
+    {
+      "name": "A·余生·80站/12直播",
+      "url": "https://ysys.lic10.cn/ys/ysys.json",
+      "grade": "A",
+      "sites": 80,
+      "lives": 12,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·多多nanfeng·80站/6直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/nanfeng/nanfeng.json",
+      "grade": "A",
+      "sites": 80,
+      "lives": 6,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·月光·79站/12直播",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/月光.txt",
+      "grade": "A",
+      "sites": 79,
+      "lives": 12,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·多多OK·79站/11直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/OK/OK.json",
+      "grade": "A",
+      "sites": 79,
+      "lives": 11,
+      "score": 84,
+      "sample": "0/1"
+    },
+    {
+      "name": "A·多多wangpan·78站/10直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/wangpan/wangpan.json",
+      "grade": "A",
+      "sites": 78,
+      "lives": 10,
+      "score": 100,
+      "sample": "3/3"
+    },
+    {
+      "name": "A·南风·78站/6直播",
+      "url": "https://play.iptv365.org/南风/api.json",
+      "grade": "A",
+      "sites": 78,
+      "lives": 6,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·宝盒·77站/1直播",
+      "url": "https://raw.githubusercontent.com/guot55/yg/main/pg/bh.json",
+      "grade": "A",
+      "sites": 77,
+      "lives": 1,
+      "score": 100,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·PG·74站/29直播",
+      "url": "https://www.252035.xyz/p/jsm.json",
+      "grade": "A",
+      "sites": 74,
+      "lives": 29,
+      "score": 88,
+      "sample": "1/4"
+    },
+    {
+      "name": "A·爽翻天主用·73站/3直播",
+      "url": "https://chuxinya.top/f/yPAJSL/sft%20cx.txt",
+      "grade": "A",
+      "sites": 73,
+      "lives": 3,
+      "score": 100,
+      "sample": "2/4"
+    },
+    {
+      "name": "A·放牛·72站/7直播",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/放牛.txt",
+      "grade": "A",
+      "sites": 72,
+      "lives": 7,
+      "score": 100,
+      "sample": "2/2"
+    },
+    {
+      "name": "A·科技长青·72站",
+      "url": "https://13413.kstore.space/tv/changqing.json",
+      "grade": "A",
+      "sites": 72,
+      "lives": 0,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·apple·71站/6直播",
+      "url": "https://raw.githubusercontent.com/supermeguo/BoxRes/main/Myuse/catcr.json",
+      "grade": "A",
+      "sites": 71,
+      "lives": 6,
+      "score": 100,
+      "sample": "1/4"
+    },
+    {
+      "name": "A·云星日记·68站/4直播",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/云星日记.txt",
+      "grade": "A",
+      "sites": 68,
+      "lives": 4,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·荷城茶秀 心动·68站",
+      "url": "https://raw.githubusercontent.com/HeChengChaXiu/tvbox/main/hccx.json",
+      "grade": "A",
+      "sites": 68,
+      "lives": 0,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·00000·67站/9直播",
+      "url": "https://d.kstore.dev/download/14782/%E5%BD%B1%E8%A7%86%E4%BB%93.json",
+      "grade": "A",
+      "sites": 67,
+      "lives": 9,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·多多miaoyingshi·66站/1直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/miaoyingshi/miaoyingshi.json",
+      "grade": "A",
+      "sites": 66,
+      "lives": 1,
+      "score": 100,
+      "sample": "3/3"
+    },
+    {
+      "name": "A·99188·64站/4直播",
+      "url": "https://raw.githubusercontent.com/qist/tvbox/refs/heads/master/99188.json",
+      "grade": "A",
+      "sites": 64,
+      "lives": 4,
+      "score": 100,
+      "sample": "4/4"
+    },
+    {
+      "name": "A·网站·64站/22直播",
+      "url": "https://raw.githubusercontent.com/iuse63/mybox/main/网站.json",
+      "grade": "A",
+      "sites": 64,
+      "lives": 22,
+      "score": 100,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·御制 -加速·63站/4直播",
+      "url": "https://yqx.imgos.cn/yqx/tv/yqx2.json",
+      "grade": "A",
+      "sites": 63,
+      "lives": 4,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·小马·62站/10直播",
+      "url": "https://szyyds.cn/tv/x.json",
+      "grade": "A",
+      "sites": 62,
+      "lives": 10,
+      "score": 100,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·南风·61站/1直播",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/南风.txt",
+      "grade": "A",
+      "sites": 61,
+      "lives": 1,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·月儿弯弯心动·61站/1直播",
+      "url": "https://jihulab.com/yueer/yueera/-/raw/main/11.17/yueer.json",
+      "grade": "A",
+      "sites": 61,
+      "lives": 1,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·影迷·61站/1直播",
+      "url": "https://jihulab.com/clear1/yingmi/-/raw/main/xh.txt",
+      "grade": "A",
+      "sites": 61,
+      "lives": 1,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·多多xiangyaqing·58站/4直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/xiangyaqing/xiangyaqing.json",
+      "grade": "A",
+      "sites": 58,
+      "lives": 4,
+      "score": 84,
+      "sample": "0/1"
+    },
+    {
+      "name": "A·5·56站/1直播",
+      "url": "https://gh-proxy.org/https://raw.github.com/tly824/TM-TY/main/8.10.json",
+      "grade": "A",
+      "sites": 56,
+      "lives": 1,
+      "score": 100,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·小盒子·54站/1直播",
+      "url": "http://xhztv.top/xhz",
+      "grade": "A",
+      "sites": 54,
+      "lives": 1,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·OK·53站/7直播",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/OK.txt",
+      "grade": "A",
+      "sites": 53,
+      "lives": 7,
+      "score": 84,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·饭太硬·50站/6直播",
+      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/饭太硬/饭太硬.json",
+      "grade": "A",
+      "sites": 50,
+      "lives": 6,
+      "score": 84,
+      "sample": "0/3"
+    },
+    {
+      "name": "A·饭太硬·50站/5直播",
+      "url": "https://qist.wyfc.qzz.io/fty.json",
+      "grade": "A",
+      "sites": 50,
+      "lives": 5,
+      "score": 78,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·饭太硬·49站/3直播",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/饭太硬.txt",
+      "grade": "A",
+      "sites": 49,
+      "lives": 3,
+      "score": 83,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·https://www.ls660.co·49站/1直播",
+      "url": "https://www.ls660.com/TV/feimao.json",
+      "grade": "A",
+      "sites": 49,
+      "lives": 1,
+      "score": 83,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·军碟·49站/1直播",
+      "url": "http://home.jundie.top:81/TVBox/yosakoi.json",
+      "grade": "A",
+      "sites": 49,
+      "lives": 1,
+      "score": 83,
+      "sample": "0/2"
+    },
+    {
+      "name": "A·高天流云 XYQ·49站/2直播",
+      "url": "https://raw.githubusercontent.com/gaotianliuyun/gao/master/XYQ.json",
+      "grade": "A",
+      "sites": 49,
+      "lives": 2,
+      "score": 77,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·多多fty·49站/4直播",
+      "url": "https://raw.githubusercontent.com/clover168/ysjk/refs/heads/main/多多/tvbox/fty/fty.json",
+      "grade": "A",
+      "sites": 49,
+      "lives": 4,
+      "score": 77,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·dxawi0·48站/4直播",
+      "url": "http://dxawi.github.io/0/0.json",
+      "grade": "A",
+      "sites": 48,
+      "lives": 4,
+      "score": 98,
+      "sample": "2/4"
+    },
+    {
+      "name": "A·香雅情·48站/3直播",
+      "url": "https://raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
+      "grade": "A",
+      "sites": 48,
+      "lives": 3,
+      "score": 82,
+      "sample": "0/1"
+    },
+    {
+      "name": "A·xiaolong69·47站/1直播",
+      "url": "https://raw.githubusercontent.com/xiaolong69/tv/main/1.json",
+      "grade": "A",
+      "sites": 47,
+      "lives": 1,
+      "score": 98,
+      "sample": "1/4"
+    },
+    {
+      "name": "A·小米·47站/1直播",
+      "url": "https://raw.githubusercontent.com/ggrrttyyiii/CatVodSpider/refs/heads/main/json/demo.json",
+      "grade": "A",
+      "sites": 47,
+      "lives": 1,
+      "score": 76,
+      "sample": "0/0"
+    },
+    {
+      "name": "A·非凡·46站/1直播",
+      "url": "https://raw.githubusercontent.com/jigedos/1024/master/jsm.json",
+      "grade": "A",
+      "sites": 46,
+      "lives": 1,
+      "score": 97,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·我的·44站/1直播",
+      "url": "https://raw.githubusercontent.com/bin1site1/bin1site1.github.io/refs/heads/main/OS.json",
+      "grade": "A",
+      "sites": 44,
+      "lives": 1,
+      "score": 82,
+      "sample": "2/4"
+    },
+    {
+      "name": "A·Nostr·43站",
+      "url": "https://www.252035.xyz/z/FongMi.json",
+      "grade": "A",
+      "sites": 43,
+      "lives": 0,
+      "score": 94,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·胜寒·43站/1直播",
+      "url": "https://raw.bgithub.xyz/hanhan8127/TVBox/main/hanXC.json",
+      "grade": "A",
+      "sites": 43,
+      "lives": 1,
+      "score": 78,
+      "sample": "0/4"
+    },
+    {
+      "name": "A·骚零·37站/2直播",
+      "url": "https://play.iptv365.org/骚零/api.json",
+      "grade": "A",
+      "sites": 37,
+      "lives": 2,
+      "score": 90,
+      "sample": "1/3"
+    },
+    {
+      "name": "A·影视仓·37站/3直播",
+      "url": "https://raw.githubusercontent.com/huangxinyueus/dby/refs/heads/main/DG/影视仓/影视仓.json",
+      "grade": "A",
+      "sites": 37,
+      "lives": 3,
+      "score": 90,
+      "sample": "2/2"
+    },
+    {
+      "name": "A·荐片·36站/8直播",
+      "url": "https://tv.203511.xyz/0821.json",
+      "grade": "A",
+      "sites": 36,
+      "lives": 8,
+      "score": 89,
+      "sample": "2/4"
+    },
+    {
+      "name": "A·1·36站/3直播",
+      "url": "https://700sjro44343.vicp.fun/vip/vip/tv.json",
+      "grade": "A",
+      "sites": 36,
+      "lives": 3,
+      "score": 89,
+      "sample": "3/3"
+    },
+    {
+      "name": "A·FongMI·33站",
+      "url": "https://raw.githubusercontent.com//gaotianliuyun/gao/master/0827.json",
+      "grade": "A",
+      "sites": 33,
+      "lives": 0,
+      "score": 86,
+      "sample": "2/4"
+    },
+    {
+      "name": "A·小米·32站/2直播",
+      "url": "https://raw.githubusercontent.com/fish2018/ol/main/小米.txt",
+      "grade": "A",
+      "sites": 32,
+      "lives": 2,
+      "score": 86,
+      "sample": "1/4"
+    },
+    {
+      "name": "A·夏夜免扫少量4k·31站/1直播",
+      "url": "https://11405.kstore.space/xiaye/1080.json",
+      "grade": "A",
+      "sites": 31,
+      "lives": 1,
+      "score": 85,
+      "sample": "3/4"
+    },
+    {
+      "name": "A·123·24站/3直播",
+      "url": "http://47.96.82.41:5188/rose/18/xgg.json",
+      "grade": "A",
+      "sites": 24,
+      "lives": 3,
+      "score": 79,
+      "sample": "4/4"
+    },
+    {
+      "name": "A·嘎嘎好·21站/1直播",
+      "url": "https://pastebin.com/raw/gtbKvnE1",
+      "grade": "A",
+      "sites": 21,
+      "lives": 1,
+      "score": 77,
+      "sample": "1/4"
     }
   ]
 }
