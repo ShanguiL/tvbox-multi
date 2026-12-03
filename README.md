@@ -75,24 +75,20 @@ https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-full-configs.json
 
 ---
 
-## 四、采集与去重逻辑（collect.py）
+## 四、判定标准（四层，全过才收录）
 
-1. **拉上游**：解析 JSONC（容忍 `//`、`#` 注释和尾逗号），失败自动换镜像重试。
-2. **展开子源**：从 `urls` / `storeHouse` / `directs` 取出每一条候选（去重前约 700 条）。
-3. **探活**：HTTP 200 + JSON 可解析 + `sites` ≥ 5；统计 `sites`（点播站点）/ `api`（仓内子源）/ `lives`（直播）；分类为 `full`（完整单仓）、`multi`（多仓清单）、`empty`（无内容）、失效。
-   - 中文域名自动 IDNA 编码，路径/查询自动 percent-encode。
-   - GitHub raw 链接依次尝试：原始 raw → jsDelivr → gh-proxy.org → gh-proxy.com，并自动做 main/master 分支互换。
-4. **去重**：
-   - URL 规范化：去协议、去 `gh-proxy.*` 等代理前缀、去 `www.`、统一小写、去掉尾部斜杠与查询串。
-   - 内容指纹：把单仓的 `sites.key` 集合排序后取 MD5，相同即视为同一份配置（防同一源换皮改名）。
-5. **输出**：
-   - `tvbox-multi-repo.json`：只包含**本轮验证通过且去重后的单仓**（urls 格式，可直接当多仓订阅导入）；
-   - `tvbox-full-configs.json`：这些单仓的元数据（sites/lives/镜像地址）；
-   - `report.md`：人读报告（上游状态、可用/失效列表及原因）；
-   - `state.json`：完整探测记录。
-6. **不含上游多仓本身**：上游清单不会出现在输出里，避免把一堆死源转手。
+| 层 | 判定 | 说明 |
+|---|---|---|
+| L1 可达 | HTTP 200 且 ≥300B，连续 2 次都成功 | 防抖，过滤时好时坏 |
+| L2 结构 | JSON/JSONC 可解析；带 `key/name` + `api/type` 的站点 ≥ 5 且占 60% | 过滤空壳、坏 JSON |
+| L3 实活 | 抽 4 个 http 型站点接口请求 `?ac=list`，三态判定 ok/bad/unknown | 403、反爬、超时记为 unknown，不误杀 |
+| L4 评分 | 结构 40 + 抽样 40 + 速度 20，≥55 收录 | ≥75 = A，≥65 = B，其余 C |
 
----
+补充规则：`sites ≥ 80` 的大配置即使抽样被反爬拦下也保留（记 C 级），避免误杀猫友这类大仓。
+
+**去重三层**：URL 规范化（解百分号编码、剥代理前缀、main/master 归一）→ 内容指纹（sites.key 集合 MD5）→ 相似度（站点 key 交集 ≥90% 视为同一份）。
+
+**命名规范**：`级别·来源·N站[/M直播]`，例如 `A·心魔在线·151站/1直播`。来源名会去掉 emoji、序号前缀、末尾的“接口/线路/仓库/多仓”等噪声词。
 
 ## 五、自动更新
 
