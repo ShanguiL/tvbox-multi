@@ -1,0 +1,29 @@
+{
+  "upstreams": [
+    {"name": "影视仓官方多仓", "url": "https://gitlab.com/noimank/tvbox/-/raw/main/tvboxmuti.json"},
+    {"name": "影视仓官方多仓(GitHub镜像)", "url": "https://raw.githubusercontent.com/noimank/tvbox/master/tvboxmuti.json"},
+    {"name": "光影聚合多仓", "url": "https://ztha.top/TVBox/GYCK.json"},
+    {"name": "威龙影视多仓", "url": "http://tv.weidonglong.com/ysc5.json"},
+    {"name": "云星聚合多仓", "url": "https://fastly.jsdelivr.net/gh/tv189ymail/ku2023@main/A1/ck.json"},
+    {"name": "拾光精选多仓", "url": "https://raw.githubusercontent.com/xmbjm/xmbjm.github.io/main/ck.json"},
+    {"name": "小微精选多仓", "url": "https://raw.githubusercontent.com/yigedashu/xwck/refs/heads/main/xwck.json"},
+    {"name": "小盒子精品多仓", "url": "http://xhztv.top/DC.txt"},
+    {"name": "刘备综合多仓", "url": "https://raw.liucn.cc/box/dm.txt"},
+    {"name": "Kstore精选多仓", "url": "https://12586.kstore.space/123.json"},
+    {"name": "新微精选多仓", "url": "https://raw.githubusercontent.com/wxrjck/-YSC-/refs/heads/main/wx.json"},
+    {"name": "牛虎自用仓库", "url": "https://raw.githubusercontent.com/niubihu1/tvbox/main/tv8.json"}
+  ],
+  "mirror": {
+    "github_raw_prefix": "https://raw.githubusercontent.com/",
+    "github_raw_to_jsdelivr": "https://cdn.jsdelivr.net/gh/",
+    "fallback_proxies": [
+      "https://gh-proxy.org/{raw}",
+      "https://gh-proxy.com/{raw}"
+    ]
+  },
+  "probe": {
+    "timeout": 20,
+    "workers": 12,
+    "retries": 2
+  }
+}
