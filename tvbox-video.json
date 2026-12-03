@@ -1,5 +1,5 @@
 {
- "name": "影视仓·95站",
+ "name": "影视仓·99站",
  "sites": [
   {
    "key": "csp_xml_ckzy",
@@ -132,6 +132,22 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "极速资源",
+   "name": "影视|极速[直连]",
+   "type": 1,
+   "api": "https://jszyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": true
+  },
+  {
+   "key": "率率",
+   "name": "影视|率率[直连]",
+   "type": 1,
+   "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "csp_xml_新浪",
@@ -322,10 +338,10 @@
    "quickSearch": true
   },
   {
-   "key": "艾旦",
-   "name": "站点艾旦",
+   "key": "索尼",
+   "name": "站点索尼",
    "type": 1,
-   "api": "https://www.lovedan.net/api.php/provide/vod",
+   "api": "https://suoniapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -336,6 +352,15 @@
    "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
    "searchable": 1,
    "quickSearch": 1
+  },
+  {
+   "key": "360资源",
+   "name": "站点资源",
+   "type": 1,
+   "api": "https://360zy.com/api.php/provide/vod/at/json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "辣椒",
@@ -363,6 +388,15 @@
    "quickSearch": 0
   },
   {
+   "key": "csp_xml_红牛",
+   "name": "红牛资源",
+   "type": 1,
+   "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "茅台影视",
    "name": "茅台影视",
    "type": 1,
@@ -388,10 +422,10 @@
    "quickSearch": 1
   },
   {
-   "key": "金鹰资源",
-   "name": "金鹰┃资源",
+   "key": "量子资源",
+   "name": "量子资源2",
    "type": 1,
-   "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
+   "api": "https://cj.lziapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },

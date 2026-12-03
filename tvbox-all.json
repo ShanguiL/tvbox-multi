@@ -1,5 +1,5 @@
 {
- "name": "全量仓·49站/33直播源",
+ "name": "全量仓·53站/13直播源",
  "sites": [
   {
    "key": "csp_xml_ckzy",
@@ -132,6 +132,22 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "极速资源",
+   "name": "影视|极速[直连]",
+   "type": 1,
+   "api": "https://jszyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": true
+  },
+  {
+   "key": "率率",
+   "name": "影视|率率[直连]",
+   "type": 1,
+   "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "csp_xml_新浪",
@@ -322,10 +338,10 @@
    "quickSearch": true
   },
   {
-   "key": "艾旦",
-   "name": "站点艾旦",
+   "key": "索尼",
+   "name": "站点索尼",
    "type": 1,
-   "api": "https://www.lovedan.net/api.php/provide/vod",
+   "api": "https://suoniapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -336,6 +352,15 @@
    "api": "https://www.huyaapi.com/api.php/provide/vod/from/hym3u8",
    "searchable": 1,
    "quickSearch": 1
+  },
+  {
+   "key": "360资源",
+   "name": "站点资源",
+   "type": 1,
+   "api": "https://360zy.com/api.php/provide/vod/at/json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "辣椒",
@@ -363,6 +388,15 @@
    "quickSearch": 0
   },
   {
+   "key": "csp_xml_红牛",
+   "name": "红牛资源",
+   "type": 1,
+   "api": "https://www.hongniuzy2.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "茅台影视",
    "name": "茅台影视",
    "type": 1,
@@ -388,10 +422,10 @@
    "quickSearch": 1
   },
   {
-   "key": "金鹰资源",
-   "name": "金鹰┃资源",
+   "key": "量子资源",
+   "name": "量子资源2",
    "type": 1,
-   "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
+   "api": "https://cj.lziapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -437,20 +471,6 @@
    "type": 0
   },
   {
-   "name": "Kimentanm",
-   "url": "https://raw.githubusercontent.com/Kimentanm/aptv/master/m3u/iptv.m3u",
-   "type": 0,
-   "playerType": 2
-  },
-  {
-   "name": "LIVE",
-   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/refs/heads/main/tv.m3u",
-   "type": 0,
-   "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
-   "logo": "https://live.fanmingming.com/tv/{name}.png",
-   "playerType": 1
-  },
-  {
    "name": "LIVEfl",
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/zeee-u/lzh06/main/fl.m3u",
    "type": 0,
@@ -467,25 +487,8 @@
    "playerType": 2
   },
   {
-   "name": "YanG",
-   "url": "https://gh-proxy.org/https://raw.githubusercontent.com/YanG-1989/m3u/main/Gather.m3u",
-   "type": 0,
-   "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
-  },
-  {
-   "name": "YueChanIPTV",
-   "url": "https://raw.githubusercontent.com/YueChan/Live/main/IPTV.m3u",
-   "type": 0
-  },
-  {
    "name": "gambiarras",
    "url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u",
-   "type": 0
-  },
-  {
-   "name": "iptv-org·中国频道",
-   "url": "https://fastly.jsdelivr.net/gh/fswws/tvbox-source@main/live/dom_5.m3u",
    "type": 0
   },
   {
@@ -519,64 +522,10 @@
    "logo": "https://epg.112114.xyz/logo/{name}.png"
   },
   {
-   "name": "①家里电视·移动内网极速",
-   "url": "https://anbola.github.io/tvbox/lives/main.m3u",
-   "type": 0,
-   "playerType": 1
-  },
-  {
-   "name": "③手机/外网·公网通用",
-   "url": "https://anbola.github.io/tvbox/lives/public.m3u",
-   "type": 0,
-   "playerType": 1
-  },
-  {
-   "name": "国外电视台2026",
-   "url": "https://fastly.jsdelivr.net/gh/fswws/tvbox-source@main/live/oversea_1.txt",
-   "type": 0
-  },
-  {
-   "name": "央视频",
-   "url": "https://mpimg.cn/down.php/caac7a6dae8f835257a11e7a11291bf2.txt",
-   "type": 0,
-   "epg": "http://epg.51zmt.top:8000/e.xml",
-   "logo": "https://tb.zbds.top/logo/{name}.png",
-   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8066.0 Safari/537.36",
-   "timeout": 7
-  },
-  {
    "name": "斗鱼一起看",
    "url": "https://sub.ottiptv.cc/douyuyqk.m3u",
    "type": 0,
    "ua": "okHttp/Mod-1.5.0.0",
-   "timeout": 10,
-   "playerType": 2
-  },
-  {
-   "name": "日本频道",
-   "url": "https://fastly.jsdelivr.net/gh/fswws/tvbox-source@main/live/oversea_4.m3u",
-   "type": 0
-  },
-  {
-   "name": "有效期27年7月",
-   "url": "http://m.szyyds.cn/api.php?token=8664f352657e8b13585bcf0f84fc3512",
-   "type": 0,
-   "timeout": 10,
-   "playerType": 2
-  },
-  {
-   "name": "歌手直播",
-   "url": "https://mgtv.ottiptv.cc/mglist.m3u",
-   "type": 0,
-   "ua": "okhttp/3.15"
-  },
-  {
-   "name": "江苏移动",
-   "url": "https://gitee.com/fuleishu/fulei/raw/master/zhiboceshi/ceshi1.txt",
-   "type": 0,
-   "epg": "https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz",
-   "logo": "https://gitee.com/mytv-android/myTVlogo/raw/main/img/{name}.png",
-   "ua": "okhttp/3.15,AptvPlayer/1.4.1,Mozilla/5.0",
    "timeout": 10,
    "playerType": 2
   },
@@ -586,41 +535,11 @@
    "type": 0
   },
   {
-   "name": "美国频道",
-   "url": "https://fastly.jsdelivr.net/gh/fswws/tvbox-source@main/live/oversea_2.m3u",
-   "type": 0
-  },
-  {
-   "name": "自动更新",
-   "url": "https://z.szyyds.cn/iptv",
-   "type": 0,
-   "timeout": 10,
-   "playerType": 2
-  },
-  {
    "name": "自动聚合直播",
    "url": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/live.m3u",
    "type": 0,
    "epg": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/epg.xml",
    "logo": "https://live.fanmingming.com/tv/"
-  },
-  {
-   "name": "英国频道",
-   "url": "https://fastly.jsdelivr.net/gh/fswws/tvbox-source@main/live/oversea_3.m3u",
-   "type": 0
-  },
-  {
-   "name": "范明明·IPv6直播",
-   "url": "https://fastly.jsdelivr.net/gh/fswws/tvbox-source@main/live/dom_4.m3u",
-   "type": 0
-  },
-  {
-   "name": "范明明•ipv6",
-   "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
-   "type": 0,
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png",
-   "playerType": 2
   },
   {
    "name": "虎牙一起看",
@@ -629,18 +548,6 @@
    "ua": "okHttp/Mod-1.5.0.0",
    "timeout": 10,
    "playerType": 2
-  },
-  {
-   "name": "韩国频道",
-   "url": "https://fastly.jsdelivr.net/gh/fswws/tvbox-source@main/live/oversea_5.m3u",
-   "type": 0
-  },
-  {
-   "name": "饭太硬┃精选频道",
-   "url": "https://nos.netease.com/ysf/3d75a78a0fc7ede372c03598d6d10367.m3u",
-   "type": 0,
-   "ua": "okhttp/3.15",
-   "playerType": 1
   }
  ]
 }
