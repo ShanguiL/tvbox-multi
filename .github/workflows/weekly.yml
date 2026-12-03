@@ -30,3 +30,13 @@ jobs:
           git add tvbox-video.json tvbox-live.json tvbox-all.json tvbox-multi-repo.json report.md || true
           git commit -m "chore: weekly collect $(date -u +%F)" || echo "nothing to commit"
           for i in 1 2 3; do git pull --rebase --autostash origin main && git push origin main && break; sleep 5; done
+      - name: 刷新 jsDelivr 缓存（失败不影响主流程）
+        continue-on-error: true
+        run: |
+          for f in tvbox-video tvbox-live tvbox-all tvbox-multi-repo tvbox-sample; do
+            for i in 1 2 3; do
+              curl -s --max-time 60 "https://purge.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/$f.json" && break
+              sleep 5
+            done
+            sleep 8
+          done
