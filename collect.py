@@ -35,11 +35,11 @@ SSL_CTX = ssl.create_default_context()
 SSL_CTX.check_hostname = False
 SSL_CTX.verify_mode = ssl.CERT_NONE
 
-ADULT_TOKENS = ["成人", "黄色", "18禁", "十八岁", "av", "AV", "AV女优", "福利姬", "福利视频",
+ADULT_TOKENS = ["成人", "黄色", "18禁", "十八岁", "AV女优", "福利姬", "福利视频", "AV资源", "av资源",
                 "糖心", "麻豆", "番号", "伦理", "三级", "操逼", "黄片", "色情", "porn",
                 "Porn", "PORNO", "sex", "Sex", "SEX", "jav", "Jav", "JAV", "Hentai",
                 "萝莉", "missav", "MissAV", "不良", "花臂", "传媒"]
-LIVE_TOKENS = ["直播", "频道", "电视台", "电视", "iptv", "IPTV", "live", "Live", "电台",
+LIVE_TOKENS = ["直播", "频道", "电视台", "电视", "iptv", "IPTV", "Live台", "直播源", "电台",
                "卫星", "海外电视", "央卫", "卫视", "凤凰", "央视", "地方台"]
 AUDIO_TOKENS = ["听书", "听小说", "小说", "音频", "音乐", "radio", "Radio", "播客",
                 "相声", "评书", "有声", "畅听", "歌词", "mv", "歌曲", "歌单"]
@@ -122,6 +122,23 @@ def parse_json(raw):
         return json.loads(strip_jsonc(txt))
 
 
+def enc_url(url):
+    """对 URL 的 path/query 做 UTF-8 percent-encoding，修中文路径请求报错"""
+    try:
+        sp = urllib.parse.urlsplit(url)
+        host = sp.hostname or ""
+        try:
+            host = host.encode("idna").decode()
+        except Exception:
+            pass
+        netloc = host + (":" + str(sp.port) if sp.port else "")
+        path = urllib.parse.quote(sp.path, safe="/%:@!$&'()*+,;=~-._")
+        query = urllib.parse.quote(sp.query, safe="/%:@!$&'()*+,;=~-._?")
+        return urllib.parse.urlunsplit((sp.scheme, netloc, path, query, sp.fragment))
+    except Exception:
+        return url
+
+
 def site_api_url(api):
     api = (api or "").strip()
     if not api.startswith(("http://", "https://")):
@@ -132,13 +149,28 @@ def site_api_url(api):
     return api + sep + "ac=list"
 
 
+def check_jar(jar, timeout=10):
+    """jar 引擎可达性（csp_ 站点靠它解析）"""
+    if not jar or not jar.startswith(("http://", "https://")):
+        return False
+    try:
+        req = urllib.request.Request(enc_url(jar), headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
+            if r.status != 200:
+                return False
+            head = r.read(2048)
+            return b"PK" in head[:4] or len(head) > 100
+    except Exception:
+        return False
+
+
 def check_site(api, timeout=8):
     """站点级探测：api?ac=list 必须 200 且返回列表"""
     url = site_api_url(api)
     if not url:
         return False, "not-http"
     try:
-        req = urllib.request.Request(url, headers={
+        req = urllib.request.Request(enc_url(url), headers={
             "User-Agent": UA, "Accept": "application/json,text/plain,*/*",
             "Referer": "https://www.google.com/"})
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
@@ -186,9 +218,11 @@ def classify(site, live=False):
     blob = " ".join(str(site.get(k) or "") for k in ("key", "name", "title"))
     if any(t in blob for t in ADULT_TOKENS):
         return "adult"
-    if live or any(t in blob for t in LIVE_TOKENS) or site.get("type") == "直播":
+    t = site.get("type")
+    t = str(t) if t is not None else ""
+    if t == "3" or live or any(x in blob for x in LIVE_TOKENS):
         return "live"
-    if any(t in blob for t in AUDIO_TOKENS):
+    if any(x in blob for x in AUDIO_TOKENS):
         return "audio"
     return "video"
 
@@ -197,7 +231,7 @@ def clean_name(name):
     n = (name or "").strip()
     n = re.sub(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]+", "", n)
     n = re.sub(r"^\d+[\.\-_、\s]*", "", n)
-    n = re.sub(r"\s*(接口|线路|源|仓库|多仓|多线路|采集|接口源)\s*$", "", n)
+    n = re.sub(r"\s*(接口|线路|仓库|多仓|多线路|采集|接口源)\s*$", "", n)
     n = re.sub(r"\.(json|js|txt)$", "", n, flags=re.I)
     n = re.sub(r"\s+", "", n)
     return n.strip(" -_·|")
@@ -238,6 +272,7 @@ def main():
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--timeout", type=float, default=8)
     ap.add_argument("--limit", type=int, default=0, help="只处理前 N 个站点（小样本）")
+    ap.add_argument("--entries-limit", type=int, default=0, help="只处理前 N 个入口")
     args = ap.parse_args()
 
     with open(args.config, encoding="utf-8") as f:
@@ -245,6 +280,8 @@ def main():
     entries = []
     for it in cfg_all.get("upstreams", []) + cfg_all.get("directs", []):
         entries.append((clean_name(str(it.get("name") or "源")), normalize_url(it["url"])))
+    if args.entries_limit:
+        entries = entries[:args.entries_limit]
     print(f"[collect] entries={len(entries)}", flush=True)
 
     # ---- 1) 展开到站点级 + 直播源收集（全局去重，并发）----
@@ -286,12 +323,15 @@ def main():
                             for l in sub["lives"]:
                                 if isinstance(l, dict) and l.get("url"):
                                     lives[normalize_url(str(l["url"]))] = dict(l)
+                    jar = str(sub.get("spider") or "") if isinstance(sub, dict) else ""
                     for s in extract_sites(sub):
                         api = normalize_url(str(s.get("api") or ""))
                         if api and api not in sites:
                             s = dict(s)
                             if not s.get("key"):
                                 s["key"] = hashlib.md5(api.encode()).hexdigest()[:8]
+                            if not api.startswith("http") and jar:
+                                s["__jar"] = jar
                             sites[api] = s
             else:
                 try:
@@ -302,12 +342,15 @@ def main():
                     for l in cfg["lives"]:
                         if isinstance(l, dict) and l.get("url"):
                             lives[normalize_url(str(l["url"]))] = dict(l)
+                jar = str(cfg.get("spider") or "") if isinstance(cfg, dict) else ""
                 for s in extract_sites(cfg):
                     api = normalize_url(str(s.get("api") or ""))
                     if api and api not in sites:
                         s = dict(s)
                         if not s.get("key"):
                             s["key"] = hashlib.md5(api.encode()).hexdigest()[:8]
+                        if not api.startswith("http") and jar:
+                            s["__jar"] = jar
                         sites[api] = s
     if args.limit:
         sites = dict(list(sites.items())[:args.limit])
@@ -316,22 +359,39 @@ def main():
     # ---- 2) 站点级探测 ----
     api_list = list(sites.keys())
     alive, dead_reason = {}, Counter()
-    with cf.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
-        futs = {ex.submit(check_site, a, args.timeout): a for a in api_list}
-        done = 0
-        for fut in cf.as_completed(futs):
-            a = futs[fut]
-            try:
-                ok, why = fut.result()
-            except Exception as e:
-                ok, why = False, type(e).__name__
-            if ok:
-                alive[a] = sites[a]
-            else:
-                dead_reason[why] += 1
-            done += 1
-            if done % 500 == 0:
-                print(f"  probed {done}/{len(api_list)} alive={len(alive)}", flush=True)
+    jar_cache = {}
+
+    def probe_one(a):
+        st = sites[a]
+        if a.startswith("http"):
+            return check_site(a, args.timeout)
+        jar = st.get("__jar")
+        if jar and jar.startswith(("http://", "https://")):
+            if jar not in jar_cache:
+                jar_cache[jar] = check_jar(jar, max(10, args.timeout))
+            return (True, "ok-jar") if jar_cache[jar] else (False, "jar-dead")
+        if jar:
+            return False, "jar-local"     # 相对路径 jar，无法独立验证
+        return False, "not-http"
+
+    done = 0
+    BATCH = 300
+    for i in range(0, len(api_list), BATCH):
+        batch = api_list[i:i + BATCH]
+        with cf.ThreadPoolExecutor(max_workers=max(1, args.workers)) as ex:
+            futs = {ex.submit(probe_one, a): a for a in batch}
+            for fut in cf.as_completed(futs):
+                a = futs[fut]
+                try:
+                    ok, why = fut.result()
+                except Exception as e:
+                    ok, why = False, type(e).__name__
+                if ok:
+                    alive[a] = sites[a]
+                else:
+                    dead_reason[why] += 1
+                done += 1
+        print(f"  probed {done}/{len(api_list)} alive={len(alive)}", flush=True)
     print(f"[collect] alive={len(alive)} dead={len(api_list)-len(alive)} {dict(dead_reason)}", flush=True)
 
     # ---- 3) 直播源探测 ----
@@ -367,8 +427,17 @@ def main():
         if bucket == "live":
             live_extra = sorted(live_alive, key=lambda l: str(l.get("name") or ""))
         data = {"name": f"{title}·{len(bucket_list)}站" + (f"/{len(live_extra)}直播源" if live_extra else "")}
-        body = {"sites": [{k: st[k] for k in BK if k in st} | {"searchable": st.get("searchable", True)}
-                          for st in bucket_list]}
+        site_out = []
+        jars = Counter()
+        for st in bucket_list:
+            item = {k: st[k] for k in BK if k in st}
+            item.setdefault("searchable", True)
+            if st.get("__jar"):
+                jars[st["__jar"]] += 1
+            site_out.append(item)
+        body = {"sites": site_out}
+        if jars:
+            body["spider"] = jars.most_common(1)[0][0]
         if live_extra:
             body["lives"] = live_extra
         data.update(body)
