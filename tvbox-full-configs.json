@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-03 03:18 UTC",
+  "generated": "2026-12-03 03:26 UTC",
   "full": [
     {
       "name": "🚀10-高天流云js",
@@ -155,15 +155,6 @@
       "from": "影视仓官方多仓"
     },
     {
-      "name": "📛挺好分享",
-      "url": "https://ztha.top/TVBox/thdjk.json",
-      "mirror_url": "https://ztha.top/TVBox/thdjk.json",
-      "jsdelivr_url": "",
-      "sites": 48,
-      "lives": 7,
-      "from": "光影聚合多仓"
-    },
-    {
       "name": "🚀7-香雅情",
       "url": "https://gh-proxy.org/https:/raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
       "mirror_url": "https://gh-proxy.org/https:/raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json",
@@ -171,6 +162,15 @@
       "sites": 48,
       "lives": 3,
       "from": "影视仓官方多仓"
+    },
+    {
+      "name": "📛挺好分享",
+      "url": "https://ztha.top/TVBox/thdjk.json",
+      "mirror_url": "https://ztha.top/TVBox/thdjk.json",
+      "jsdelivr_url": "",
+      "sites": 48,
+      "lives": 7,
+      "from": "光影聚合多仓"
     },
     {
       "name": "小米接口【apkck.top】",
@@ -322,12 +322,6 @@
       "sub": 0
     },
     {
-      "name": "💜光影聚合多仓🍭",
-      "url": "https://ztha.top/TVBox/GYCK.json",
-      "from": "牛虎自用仓库",
-      "sub": 0
-    },
-    {
       "name": "🧡EasyTV精选多仓🍭",
       "url": "https://easyzz.dpdns.org/easydc.jpg",
       "from": "牛虎自用仓库",
@@ -340,8 +334,8 @@
       "sub": 0
     },
     {
-      "name": "💙威龙影视多仓🍭",
-      "url": "http://tv.weidonglong.com/ysc5.json",
+      "name": "💜光影聚合多仓🍭",
+      "url": "https://ztha.top/TVBox/GYCK.json",
       "from": "牛虎自用仓库",
       "sub": 0
     },
@@ -364,8 +358,8 @@
       "sub": 0
     },
     {
-      "name": "💜Kstore精选多仓🍭",
-      "url": "https://12586.kstore.space/123.json",
+      "name": "💙威龙影视多仓🍭",
+      "url": "http://tv.weidonglong.com/ysc5.json",
       "from": "牛虎自用仓库",
       "sub": 0
     },
@@ -378,6 +372,12 @@
     {
       "name": "🚀niuber_tvbox_源 [在线]",
       "url": "https://raw.githubusercontent.com/niuber/niuber/refs/heads/main/niuber.json",
+      "from": "牛虎自用仓库",
+      "sub": 0
+    },
+    {
+      "name": "💜Kstore精选多仓🍭",
+      "url": "https://12586.kstore.space/123.json",
       "from": "牛虎自用仓库",
       "sub": 0
     },

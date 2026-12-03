@@ -69,12 +69,12 @@
       "url": "https://gh-proxy.com/raw.githubusercontent.com/gaotianliuyun/gao/master/XYQ.json"
     },
     {
-      "name": "📛挺好分享",
-      "url": "https://ztha.top/TVBox/thdjk.json"
-    },
-    {
       "name": "🚀7-香雅情",
       "url": "https://gh-proxy.org/https:/raw.githubusercontent.com/xyq254245/xyqonlinerule/main/XYQTVBox.json"
+    },
+    {
+      "name": "📛挺好分享",
+      "url": "https://ztha.top/TVBox/thdjk.json"
     },
     {
       "name": "小米接口【apkck.top】",
@@ -153,10 +153,6 @@
       "url": "http://xhztv.top/dc"
     },
     {
-      "name": "💜光影聚合多仓🍭",
-      "url": "https://ztha.top/TVBox/GYCK.json"
-    },
-    {
       "name": "🧡EasyTV精选多仓🍭",
       "url": "https://easyzz.dpdns.org/easydc.jpg"
     },
@@ -165,8 +161,8 @@
       "url": "https://gh-proxy.org/https://raw.githubusercontent.com/xmbjm/xmbjm.github.io/main/ck.json"
     },
     {
-      "name": "💙威龙影视多仓🍭",
-      "url": "http://tv.weidonglong.com/ysc5.json"
+      "name": "💜光影聚合多仓🍭",
+      "url": "https://ztha.top/TVBox/GYCK.json"
     },
     {
       "name": "💜云星聚合多仓🍭",
@@ -181,8 +177,8 @@
       "url": "https://raw.liucn.cc/box/dm.txt"
     },
     {
-      "name": "💜Kstore精选多仓🍭",
-      "url": "https://12586.kstore.space/123.json"
+      "name": "💙威龙影视多仓🍭",
+      "url": "http://tv.weidonglong.com/ysc5.json"
     },
     {
       "name": "💙新微精选多仓🍭",
@@ -192,6 +188,10 @@
       "name": "🚀niuber_tvbox_源 [在线]",
       "url": "https://raw.githubusercontent.com/niuber/niuber/refs/heads/main/niuber.json",
       "url_mirror": "https://cdn.jsdelivr.net/gh/niuber/niuber/refs/heads/main/niuber.json"
+    },
+    {
+      "name": "💜Kstore精选多仓🍭",
+      "url": "https://12586.kstore.space/123.json"
     },
     {
       "name": "🚀小盒子多仓（备） [在线]",
