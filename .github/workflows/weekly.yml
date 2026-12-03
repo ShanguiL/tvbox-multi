@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: tvbox-multi-collect
+  cancel-in-progress: false
+
 jobs:
   collect:
     runs-on: ubuntu-latest
@@ -20,6 +24,7 @@ jobs:
           python-version: '3.11'
 
       - name: 自动发现新上游/新单仓
+        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python3 discover_new.py
@@ -29,18 +34,16 @@ jobs:
 
       - name: 提交更新
         run: |
+          set -e
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add upstreams.json tvbox-multi-repo.json tvbox-full-configs.json report.md state.json
+          git add upstreams.json tvbox-multi-repo.json tvbox-full-configs.json index.json report.md state.json
           if git diff --staged --quiet; then
             echo "无变化，跳过提交"
-          else
-            git commit -m "chore: weekly collect $(date -u +%Y-%m-%d)"
-            git push
+            exit 0
           fi
-
-      - name: 刷新 index.json 别名
-        run: |
-          cp tvbox-multi-repo.json index.json
-          git add index.json
-          git diff --staged --quiet || (git commit -m "chore: update index.json" && git push)
+          git commit -m "chore: weekly collect $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main || true
+            git push && break || sleep 5
+          done
