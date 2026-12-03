@@ -565,8 +565,13 @@ def main():
                 if ent:
                     ent["_n"] = names
                     cands.append(ent)
-    cands.sort(key=lambda x: -len(x.get("_n") or []))
+    for ent in cands:
+        ent["_tv"] = sum(1 for n in ent.get("_n") or [] if re.search(
+            r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰|TV", n, re.I))
+    cands.sort(key=lambda x: -x.get("_tv", 0))
     cands = cands[:15]
+    for ent in cands:
+        ent.pop("_tv", None)
     kept_sig = []
     for ent in cands:
         if any(jaccard(ent["_n"], s) >= 0.8 for s in kept_sig):
@@ -585,7 +590,7 @@ def main():
         st["api"] = api
         nm = clean_name(str(s.get("name") or s.get("key") or "站"))
         if len(nm) <= 3 or nm in GENERIC:
-            nm = "站点" + nm
+            nm = "站点" + hashlib.md5(api.encode()).hexdigest()[:4]
         st["name"] = nm
         buckets[classify(st, live=False)].append(st)
 
