@@ -1,4 +1,20 @@
 {
- "name": "听书音乐仓·0站",
- "sites": []
+ "name": "听书音乐仓·2站",
+ "sites": [
+  {
+   "key": "世界听书",
+   "name": "世界｜听书资源",
+   "type": 3,
+   "api": "csp_TingShijie",
+   "searchable": true
+  },
+  {
+   "key": "轮回DJ",
+   "name": "轮回｜DJ音乐",
+   "type": 3,
+   "api": "csp_Djlh",
+   "searchable": true
+  }
+ ],
+ "spider": "https://gitee.com/fuleishu/fulei/raw/master/json/t3.jar"
 }

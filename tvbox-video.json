@@ -1,6 +1,38 @@
 {
- "name": "影视仓·138站",
+ "name": "影视仓·186站",
  "sites": [
+  {
+   "key": "bookan_book_open",
+   "name": "Bookan[cat]",
+   "type": 3,
+   "api": "./cat/MyCatBookan.js",
+   "searchable": true
+  },
+  {
+   "key": "csp_Wofox",
+   "name": "K┃Fox",
+   "type": 3,
+   "api": "csp_Wofox",
+   "searchable": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_Xxzn",
+   "name": "K┃指南",
+   "type": 3,
+   "api": "csp_Xxzn",
+   "searchable": 1,
+   "filterable": 1
+  },
+  {
+   "key": "OK影视",
+   "name": "OK影视",
+   "type": 1,
+   "api": "https://api.okzyw.net/api.php/provide/vod/from/okm3u8/at/json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
   {
    "key": "okm3u8",
    "name": "OK资源站",
@@ -9,6 +41,13 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "csp_PgDouban",
+   "name": "PG┃豆瓣",
+   "type": 3,
+   "api": "csp_PgDouban",
+   "searchable": 1
   },
   {
    "key": "UC推送",
@@ -25,6 +64,13 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "玩偶聚合",
+   "name": "Webhome丨玩偶聚合",
+   "type": 3,
+   "api": "csp_Nostr",
+   "searchable": true
   },
   {
    "key": "csp_xml_ckzy",
@@ -61,6 +107,23 @@
    "filterable": 1
   },
   {
+   "key": "Star2",
+   "name": "┃剧透┃4K",
+   "type": 3,
+   "api": "csp_Star2",
+   "searchable": 1,
+   "filterable": 0
+  },
+  {
+   "key": "4kcz",
+   "name": "┃厂长┃秒播",
+   "type": 3,
+   "api": "csp_Cz4k",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0
+  },
+  {
    "key": "tiantang",
    "name": "┃天堂┃资源",
    "type": 1,
@@ -79,11 +142,61 @@
    "filterable": 1
   },
   {
+   "key": "DyXia",
+   "name": "┃影侠┃影视",
+   "type": 3,
+   "api": "csp_DyXia",
+   "searchable": 1,
+   "filterable": 0
+  },
+  {
+   "key": "Dubk",
+   "name": "┃杜北┃秒播",
+   "type": 3,
+   "api": "csp_Dubk",
+   "searchable": 1,
+   "filterable": 1
+  },
+  {
+   "key": "csp_Wogg",
+   "name": "┃玩偶┃4K",
+   "type": 3,
+   "api": "csp_WoggSite",
+   "quickSearch": 1,
+   "filterable": 1,
+   "searchable": true
+  },
+  {
+   "key": "JianSou",
+   "name": "┃简搜┃4K",
+   "type": 3,
+   "api": "csp_JianSou",
+   "searchable": 1,
+   "filterable": 0
+  },
+  {
    "key": "123推送",
    "name": "┃网盘搜索",
    "type": 4,
    "api": "https://so.yinpai.xyz/api.php?type=123",
    "searchable": true
+  },
+  {
+   "key": "ZhiZhenPanCms",
+   "name": "┃至臻┃4K",
+   "type": 3,
+   "api": "csp_PanCms",
+   "searchable": 1,
+   "filterable": 1
+  },
+  {
+   "key": "hjzhencai",
+   "name": "┃花卷┃4K",
+   "type": 3,
+   "api": "csp_HjZhenCai",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0
   },
   {
    "key": "量子资源",
@@ -95,12 +208,11 @@
    "filterable": 0
   },
   {
-   "key": "csp_非凡资源",
-   "name": "┃非凡┃资源",
-   "type": 1,
-   "api": "https://ffzy1.tv/api.php/provide/vod",
+   "key": "JinPai",
+   "name": "┃金牌┃秒播",
+   "type": 3,
+   "api": "csp_JinPai",
    "searchable": 1,
-   "quickSearch": 1,
    "filterable": 1
   },
   {
@@ -139,6 +251,23 @@
    "filterable": 0
   },
   {
+   "key": "人人",
+   "name": "人人｜4K弹幕",
+   "type": 3,
+   "api": "csp_RenRen",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "UC",
+   "name": "优汐(网盘搜索)",
+   "type": 3,
+   "api": "csp_UuSs",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
    "key": "csp_xml_优质",
    "name": "优质资源",
    "type": 1,
@@ -156,6 +285,15 @@
    "quickSearch": 1
   },
   {
+   "key": "兄弟",
+   "name": "兄弟｜网盘搜索",
+   "type": 3,
+   "api": "csp_XiongdiPan",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
    "key": "csp_xml_光速",
    "name": "光速资源",
    "type": 1,
@@ -171,6 +309,29 @@
    "api": "https://api.guangsuapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
+  },
+  {
+   "key": "光鸭社区",
+   "name": "光鸭｜社区搜索",
+   "type": 3,
+   "api": "./py/光鸭社区.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0
+  },
+  {
+   "key": "tuxiaobei_open",
+   "name": "兔小贝[cat]",
+   "type": 3,
+   "api": "./cat/tuxiaobei_open.js",
+   "searchable": true
+  },
+  {
+   "key": "csp_TgDouban",
+   "name": "公众号┃宝盒资源",
+   "type": 3,
+   "api": "csp_TgDouban",
+   "searchable": 1
   },
   {
    "key": "U酷资源",
@@ -239,12 +400,44 @@
    "quickSearch": 1
   },
   {
+   "key": "双子星",
+   "name": "双子星丨动漫秒播",
+   "type": 3,
+   "api": "csp_lzxwApp",
+   "searchable": true
+  },
+  {
+   "key": "围观短剧",
+   "name": "围观｜短剧合集",
+   "type": 3,
+   "api": "csp_WeiguanDJ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "大众影视",
    "name": "大众影视",
    "type": 1,
    "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
+  },
+  {
+   "key": "csp_xpath_大师兄",
+   "name": "大师兄(XPF)",
+   "type": 3,
+   "api": "csp_XPathFilter",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "大马猴",
+   "name": "大马猴丨弹幕",
+   "type": 3,
+   "api": "csp_AppMH",
+   "searchable": true
   },
   {
    "key": "天涯API",
@@ -288,6 +481,15 @@
    "searchable": true
   },
   {
+   "key": "天翼",
+   "name": "天翼｜网盘搜索",
+   "type": 3,
+   "api": "csp_TianYiSo",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
    "key": "夸克推送",
    "name": "夸克┃网盘搜索",
    "type": 4,
@@ -304,6 +506,15 @@
    "filterable": 1
   },
   {
+   "key": "好看短剧",
+   "name": "好看｜短剧合集",
+   "type": 3,
+   "api": "csp_HKDJ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "rym3u8",
    "name": "如意资源",
    "type": 1,
@@ -311,6 +522,13 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "山楂",
+   "name": "山楂丨免扫",
+   "type": 3,
+   "api": "csp_PianKu8",
+   "searchable": true
   },
   {
    "key": "影剧资源网",
@@ -345,11 +563,12 @@
    "quickSearch": 1
   },
   {
-   "key": "非凡",
-   "name": "影视|非凡[直连]",
-   "type": 1,
-   "api": "https://ffzy.tv/api.php/provide/vod",
-   "searchable": 1
+   "key": "drpy_js_荐片",
+   "name": "影视|荐片[js]",
+   "type": 3,
+   "api": "./ext/drpy2.min.js",
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "U酷资源風",
@@ -357,6 +576,28 @@
    "type": 1,
    "api": "https://api.ukuapi.com/api.php/provide/vod/?ac=list",
    "searchable": 1
+  },
+  {
+   "key": "csp_BixBiy",
+   "name": "彼心┃网盘",
+   "type": 3,
+   "api": "csp_BixBiy",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "csp_PanShare",
+   "name": "我的┃网盘",
+   "type": 3,
+   "api": "csp_PanShare",
+   "searchable": 0
+  },
+  {
+   "key": "csp_ShuaiJiao",
+   "name": "摔跤┃体育",
+   "type": 3,
+   "api": "csp_ShuaiJiao",
+   "searchable": 0
   },
   {
    "key": "csp_xml_新浪",
@@ -467,6 +708,20 @@
    "quickSearch": 1
   },
   {
+   "key": "森林视频",
+   "name": "森林┃App",
+   "type": 3,
+   "api": "csp_Hmys",
+   "searchable": true
+  },
+  {
+   "key": "csp_YHDM",
+   "name": "樱花┃动漫",
+   "type": 3,
+   "api": "csp_YHDM",
+   "searchable": 0
+  },
+  {
    "key": "bubugao",
    "name": "步步高资源",
    "type": 1,
@@ -474,6 +729,22 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "河马短剧",
+   "name": "河马｜短剧合集",
+   "type": 3,
+   "api": "csp_HemaDJ",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "漫国动漫",
+   "name": "漫国丨动漫资源",
+   "type": 3,
+   "api": "csp_AppSy",
+   "searchable": 1
   },
   {
    "key": "火狐",
@@ -518,6 +789,15 @@
    "quickSearch": 1
   },
   {
+   "key": "甜圈短剧",
+   "name": "甜圈｜短剧合集",
+   "type": 3,
+   "api": "./py/甜圈短剧.py",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "电影天堂",
    "name": "电影天堂",
    "type": 1,
@@ -533,11 +813,43 @@
    "searchable": true
   },
   {
+   "key": "csp_Panta91",
+   "name": "盘Ta┃YD",
+   "type": 3,
+   "api": "csp_Panta91",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "短剧AI",
+   "name": "短剧┃AI",
+   "type": 3,
+   "api": "csp_DuanJuCen",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
+   "key": "csp_DuanJu",
+   "name": "短剧┃日更",
+   "type": 3,
+   "api": "csp_DuanJu",
+   "searchable": 1
+  },
+  {
    "key": "移动推送",
    "name": "移动┃网盘搜索",
    "type": 4,
    "api": "https://so.yinpai.xyz/api.php?type=mobile",
    "searchable": true
+  },
+  {
+   "key": "盘它",
+   "name": "移动｜4K弹幕",
+   "type": 3,
+   "api": "csp_PanWebSharePT",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
   },
   {
    "key": "360",
@@ -744,6 +1056,15 @@
    "filterable": 1
   },
   {
+   "key": "csp_短剧网",
+   "name": "站点短剧网",
+   "type": 3,
+   "api": "csp_Duanjuw",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "精品资源站",
    "name": "站点精品",
    "type": 1,
@@ -857,6 +1178,22 @@
    "quickSearch": 0
   },
   {
+   "key": "boosj_open",
+   "name": "童趣[cat]",
+   "type": 3,
+   "api": "./cat/boosj_open.js",
+   "searchable": true
+  },
+  {
+   "key": "米搜",
+   "name": "米搜｜网盘搜索",
+   "type": 3,
+   "api": "csp_MiSou",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
    "key": "索尼-闪电",
    "name": "索尼-闪电",
    "type": 4,
@@ -941,6 +1278,13 @@
    "quickSearch": 1
   },
   {
+   "key": "ubestkid_open",
+   "name": "贝乐虎[cat]",
+   "type": 3,
+   "api": "./cat/ubestkid_open.js",
+   "searchable": true
+  },
+  {
    "key": "360资源ZZ",
    "name": "资源ZZ",
    "type": 1,
@@ -1015,6 +1359,13 @@
    "quickSearch": 1
   },
   {
+   "key": "金牌影院",
+   "name": "金牌┃APP",
+   "type": 3,
+   "api": "csp_AppMuou",
+   "searchable": 1
+  },
+  {
    "key": "金鹰资源",
    "name": "金鹰┃资源",
    "type": 1,
@@ -1064,6 +1415,14 @@
    "searchable": true
   },
   {
+   "key": "csp_Leijing",
+   "name": "雷鲸┃网盘",
+   "type": 3,
+   "api": "csp_Leijing",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
    "key": "feifanapi",
    "name": "非凡API",
    "type": 1,
@@ -1107,6 +1466,31 @@
    "quickSearch": 1
   },
   {
+   "key": "音海",
+   "name": "音海丨网盘搜索",
+   "type": 3,
+   "api": "csp_JuheSo",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
+   "key": "飞娱",
+   "name": "飞鱼丨免扫",
+   "type": 3,
+   "api": "csp_Feiyu",
+   "searchable": true
+  },
+  {
+   "key": "鬼鬼",
+   "name": "鬼鬼｜网盘搜索",
+   "type": 3,
+   "api": "csp_GuiGui",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0
+  },
+  {
    "key": "魔都资源",
    "name": "魔都┃影视",
    "type": 1,
@@ -1140,5 +1524,6 @@
    "searchable": 1,
    "quickSearch": 1
   }
- ]
+ ],
+ "spider": "https://gitee.com/fuleishu/fulei/raw/master/json/t3.jar"
 }
