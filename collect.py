@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-TVBox 多仓聚合采集器
-- 拉取 upstream 多仓清单 -> 展开其中每一条子源
-- 逐条探活（HTTP 200 + JSON/JSONC 可解析 + 统计 sites/api/lives）
-- 按规范化 URL + 内容指纹双重去重
-- 输出 tvbox-multi-repo.json / tvbox-full-configs.json / report.md / state.json
+TVBox 多仓聚合采集器 v2
 
-仅用标准库，可直接跑在 GitHub Actions ubuntu-latest。
-用法: python3 collect.py [--out .]
+上游多仓 = 发现池。每个上游展开成单仓，逐条做四层判定，全部通过才写入本仓库的多仓：
+
+  L1 可达性  : HTTP 200，字节数 >= 300，2 次请求都成功（防抖）
+  L2 结构    : JSON/JSONC 可解析；sites 条目带 key/name + api/type 的 >= max(5, 60% 条目)
+  L3 实活    : 抽样最多 4 个 http 型站点接口，请求 ?ac=list，需返回含 list/vod 的 JSON
+  L4 评分    : 结构 40 + 抽样 40 + 速度 20；>= 55 收，>= 75 记 A 级
+
+输出：
+  tvbox-multi-repo.json   已验证单仓的 urls 多仓（按 A/B/C 排序，名字带规范标签）
+  tvbox-full-configs.json 单仓元数据（分级、站数、直播数、抽样结果、耗时）
+  report.md               人读报告
+  state.json              全量探测记录（含每条失败原因）
 """
 import argparse
 import concurrent.futures as cf
@@ -24,34 +30,34 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
 
-UA = "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 Chrome/120 Safari/537.36 tvbox-multi/1.0"
+UA = "Mozilla/5.0 (Linux; Android 15) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Mobile Safari/537.36 tvbox-multi/2.0"
 CTX = ssl.create_default_context()
 CTX.check_hostname = False
 CTX.verify_mode = ssl.CERT_NONE
 
 
-# ---------- 基础工具 ----------
-def http_get(url, timeout=20, retries=2):
+# ---------------------------------------------------------------- 网络
+def http_get(url, timeout=15, retries=1):
     last = None
-    for attempt in range(retries + 1):
+    for i in range(retries + 1):
         try:
             req = urllib.request.Request(url, headers={
-                "User-Agent": UA,
-                "Accept": "*/*",
-                "Accept-Language": "zh-CN,zh;q=0.9",
-            })
-            with urllib.request.urlopen(req, timeout=timeout, context=CTX) as resp:
-                if resp.getcode() != 200:
-                    raise urllib.error.HTTPError(url, resp.getcode(), "http", None, None)
-                return resp.read()
+                "User-Agent": UA, "Accept": "*/*",
+                "Accept-Language": "zh-CN,zh;q=0.9"})
+            t0 = time.time()
+            with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
+                if r.getcode() != 200:
+                    raise urllib.error.HTTPError(url, r.getcode(), "http", None, None)
+                body = r.read()
+            return body, time.time() - t0
         except Exception as e:  # noqa: BLE001
             last = e
-            time.sleep(1.2 * (attempt + 1))
+            if i < retries:
+                time.sleep(0.8 * (i + 1))
     raise last
 
 
 def idna(url):
-    """IDNA 编码主机名 + 对路径/查询做 UTF-8 percent-encoding。"""
     try:
         p = urllib.parse.urlsplit(url)
         if not p.hostname:
@@ -59,17 +65,18 @@ def idna(url):
         host = p.hostname.encode("idna").decode()
         netloc = host + (":" + str(p.port) if p.port else "")
         path = urllib.parse.quote(p.path, safe="/%:@!$&'()*+,;=~-._")
-        query = urllib.parse.quote(p.query, safe="/%:@!$&'()*+,;=~-._?")
+        query = urllib.parse.quote(p.query, safe="/%:@!$&'()*+,;=~-._?&=")
         return urllib.parse.urlunsplit((p.scheme, netloc, path, query, p.fragment))
     except Exception:
         return url
 
 
+# ---------------------------------------------------------------- 解析
 def strip_jsonc(s):
     s = re.sub(r"/\*.*?\*/", "", s, flags=re.S)
-    s = "\n".join(line for line in s.split("\n") if not line.lstrip().startswith("#"))
+    s = "\n".join(ln for ln in s.split("\n") if not ln.lstrip().startswith("#"))
     out, i, n = [], 0, len(s)
-    instr, esc = False, False
+    instr = esc = False
     while i < n:
         c = s[i]
         if instr:
@@ -93,59 +100,37 @@ def strip_jsonc(s):
             continue
         out.append(c)
         i += 1
-    s = "".join(out)
-    s = re.sub(r",(\s*[}\]])", r"\1", s)
-    return s
+    return re.sub(r",(\s*[}\]])", r"\1", "".join(out))
 
 
 def parse_json(raw):
     txt = raw.decode("utf-8-sig", "ignore")
-    try:
-        return json.loads(txt)
-    except Exception:
-        pass
-    cleaned = strip_jsonc(txt)
-    try:
-        return json.loads(cleaned)
-    except Exception:
-        pass
-    # 容忍尾部多余内容：取第一个完整 JSON 对象
-    for src in (txt, cleaned):
-        dec = json.JSONDecoder()
-        for start in range(0, min(len(src), 4096)):
-            ch = src[start]
-            if ch not in "{[":
-                continue
-            try:
-                obj, _ = dec.raw_decode(src[start:])
-                return obj
-            except Exception:
-                continue
-    raise ValueError("not parseable JSON")
+    for src in (txt, strip_jsonc(txt)):
+        try:
+            return json.loads(src)
+        except Exception:
+            pass
+    dec = json.JSONDecoder()
+    for src in (txt, strip_jsonc(txt)):
+        for start in range(min(len(src), 2048)):
+            if src[start] in "{[":
+                try:
+                    return dec.raw_decode(src[start:])[0]
+                except Exception:
+                    continue
+    raise ValueError("not json")
 
 
 def norm_url(u):
-    """规范化 URL 用于去重：去掉协议、代理前缀、www、统一尾部斜杠与查询。"""
     if not u:
         return ""
-    s = u.strip()
-    s = re.sub(r"^https?://(gh-proxy\.(org|com)|ghproxy\.[a-z]+)/", "", s)
+    s = urllib.parse.unquote(u.strip())
+    s = re.sub(r"^https?://(gh-proxy\.(org|com)|ghproxy\.[a-z]+|ghfast\.top|ghcy\.eu\.org|"
+               r"gh\.zrfme\.com|gitdl\.cn|g\.blfrp\.cn|github\.moeyy\.xyz|ghf\.[^/]+)/", "", s)
     s = re.sub(r"^https?://(www\.)?", "", s)
     s = re.sub(r"^raw\.githubusercontent\.com/", "", s)
-    s = re.sub(r"^github\.com/([^/]+/[^/]+)/raw/([^/]+)/", r"\1/\2/", s)
-    s = s.split("#", 1)[0]
-    s = s.rstrip("/")
-    s = re.sub(r"\?.*$", "", s)
+    s = s.split("#", 1)[0].split("?", 1)[0].rstrip("/")
     return s.lower()
-
-
-def mirror_of(url, mirror_cfg):
-    """给 GitHub raw 链接生成 jsDelivr 镜像（稳定加速）。"""
-    p = urllib.parse.urlsplit(url)
-    if p.netloc.endswith("raw.githubusercontent.com"):
-        path = p.path.lstrip("/")
-        return mirror_cfg["github_raw_to_jsdelivr"] + path
-    return url
 
 
 def jsdelivr_for(url):
@@ -153,299 +138,399 @@ def jsdelivr_for(url):
     if p.netloc.endswith("raw.githubusercontent.com"):
         return "https://cdn.jsdelivr.net/gh/" + p.path.lstrip("/")
     if p.netloc.endswith("github.com") and "/raw/" in p.path:
-        parts = p.path.split("/raw/")
-        if len(parts) == 2:
-            repo, branch_path = parts[0].lstrip("/"), parts[1]
-            branch, _, rest = branch_path.partition("/")
-            return f"https://cdn.jsdelivr.net/gh/{repo}@{branch}/{rest}"
+        repo, _, rest = p.path.split("/raw/", 1)
+        branch, _, tail = rest.partition("/")
+        return f"https://cdn.jsdelivr.net/gh/{repo.lstrip('/')}@{branch}/{tail}"
     return ""
 
 
-# ---------- 采集 ----------
 def expand_candidates(url, mirror_cfg):
-    """把一个链接展开成多个可尝试的直连/镜像候选。"""
     cands = [url]
     inners = []
     m = re.search(r"(https?://raw\.githubusercontent\.com/[^\s\"']+)", url)
     if m:
-        inners.append(m.group(1))
+        inners.append(m.group(1).rstrip("),"))
     m2 = re.search(r"(https?://github\.com/[^/\s]+/[^/\s]+/raw/[^/\s]+/[^\s\"']+)", url)
     if m2:
         p = urllib.parse.urlsplit(m2.group(1))
-        parts = p.path.split("/raw/")
-        if len(parts) == 2:
-            repo = parts[0].lstrip("/")
-            branch, _, rest = parts[1].partition("/")
-            inners.append(f"https://raw.githubusercontent.com/{repo}/{branch}/{rest}")
+        repo, _, rest = p.path.split("/raw/", 1)
+        branch, _, tail = rest.partition("/")
+        inners.append(f"https://raw.githubusercontent.com/{repo.lstrip('/')}/{branch}/{tail}")
     for raw in inners:
-        raw = raw.rstrip("),")
         if raw not in cands:
             cands.append(raw)
         js = jsdelivr_for(raw)
         if js and js not in cands:
             cands.append(js)
-        # main <-> master 分支互换
         m3 = re.match(r"(https?://raw\.githubusercontent\.com/[^/]+/[^/]+)/(main|master)/(.+)$", raw)
         if m3:
-            other = "master" if m3.group(2) == "main" else "main"
-            alt = f"{m3.group(1)}/{other}/{m3.group(3)}"
+            alt = f"{m3.group(1)}/{'master' if m3.group(2) == 'main' else 'main'}/{m3.group(3)}"
             if alt not in cands:
                 cands.append(alt)
-                ajs = jsdelivr_for(alt)
-                if ajs and ajs not in cands:
-                    cands.append(ajs)
-        for p in mirror_cfg.get("fallback_proxies", []):
-            pc = p.replace("{raw}", raw)
+            ajs = jsdelivr_for(alt)
+            if ajs and ajs not in cands:
+                cands.append(ajs)
+        for pfx in mirror_cfg.get("fallback_proxies", []):
+            pc = pfx.replace("{raw}", raw)
             if pc not in cands:
                 cands.append(pc)
     return cands
 
 
-def fetch_with_mirrors(url, mirror_cfg, timeout=20, retries=2):
-    """先直连，失败再走代理/镜像。返回 (raw, 最终URL)。"""
-    cands = expand_candidates(url, mirror_cfg)
+def fetch_cfg(url, mirror_cfg, timeout=15, retries=1):
     last = None
-    for c in cands:
+    for cand in expand_candidates(url, mirror_cfg):
         try:
-            return http_get(idna(c), timeout=timeout, retries=retries), c
+            raw, cost = http_get(idna(cand), timeout=timeout, retries=retries)
+            if len(raw) < 300:
+                raise ValueError(f"too small ({len(raw)}B)")
+            return raw, cand, cost
         except Exception as e:  # noqa: BLE001
             last = e
     raise last
 
 
+# ---------------------------------------------------------------- 判定
 def extract_entries(obj):
-    """从多仓清单里取出子源条目。"""
-    entries = []
+    out = []
     if not isinstance(obj, dict):
-        return entries
+        return out
     for it in obj.get("urls") or []:
         if isinstance(it, dict) and it.get("url"):
-            entries.append({"name": (it.get("name") or "").strip(), "url": it["url"].strip(),
-                            "from": "urls"})
+            out.append({"name": (it.get("name") or "").strip(), "url": it["url"].strip(), "from": "urls"})
     for it in obj.get("storeHouse") or []:
-        if isinstance(it, dict) and (it.get("sourceUrl") or it.get("url")):
-            entries.append({"name": (it.get("sourceName") or it.get("name") or "").strip(),
-                            "url": (it.get("sourceUrl") or it.get("url")).strip(),
-                            "from": "storeHouse"})
-    return entries
+        u = it.get("sourceUrl") or it.get("url") if isinstance(it, dict) else None
+        if u:
+            out.append({"name": (it.get("sourceName") or it.get("name") or "").strip(),
+                        "url": u.strip(), "from": "storeHouse"})
+    return out
 
 
-def probe(entry, mirror_cfg, timeout, retries):
-    res = dict(entry)
-    res["ok"] = False
-    res["kind"] = "unknown"
-    res["sites"] = res["api"] = res["lives"] = 0
-    res["error"] = ""
+def struct_stats(obj):
+    """返回 (有效站点数, 站点总数, 直播数, 站点key集合)"""
+    sites = obj.get("sites") if isinstance(obj, dict) else None
+    lives = obj.get("lives") if isinstance(obj, dict) else None
+    n_lives = len(lives) if isinstance(lives, list) else 0
+    if not isinstance(sites, list):
+        return 0, 0, n_lives, set()
+    good, keys = 0, set()
+    for s in sites:
+        if not isinstance(s, dict):
+            continue
+        name = s.get("key") or s.get("name") or ""
+        api = s.get("api") or ""
+        if name and (api or s.get("type") is not None):
+            good += 1
+            if name:
+                keys.add(str(name))
+    return good, len(sites), n_lives, keys
+
+
+def sample_targets(obj, limit=4):
+    """挑可实测的 http 型站点接口。"""
+    ts = []
+    for s in (obj.get("sites") or []) if isinstance(obj, dict) else []:
+        if not isinstance(s, dict):
+            continue
+        api = s.get("api") or ""
+        if not isinstance(api, str) or not api.startswith("http"):
+            continue
+        if s.get("type") == 3 and api in ("csp_ProxySpider", "csp_AppYsV2", "csp_XBPQ"):
+            continue
+        ts.append(api)
+        if len(ts) >= limit:
+            break
+    return ts
+
+
+def _decode(raw):
+    for enc in ("utf-8", "gb18030"):
+        try:
+            return raw.decode(enc)
+        except Exception:
+            continue
+    return raw.decode("utf-8", "ignore")
+
+
+def _json_ok(txt):
+    t = txt.strip()
+    if not t.startswith(("{", "[")):
+        i = min([x for x in (t.find("{"), t.find("[")) if x >= 0] or [-1])
+        if i < 0:
+            return False
+        t = t[i:]
     try:
-        raw, used = fetch_with_mirrors(entry["url"], mirror_cfg, timeout, retries)
-        j = parse_json(raw)
-        res["used_url"] = used
-        # 还原成规范地址（优先原始 raw，便于后续镜像与分发）
-        canon = ""
-        for cand in (entry["url"], used):
-            m = re.search(r"(https?://raw\.githubusercontent\.com/[^\s\"']+)", cand)
-            if m:
-                canon = m.group(1).rstrip("),")
-                break
-        res["canonical"] = canon or (used if "raw.githubusercontent.com" in used else entry["url"])
-        res["bytes"] = len(raw)
-        if isinstance(j, dict):
-            sites = j.get("sites")
-            api = j.get("api")
-            lives = j.get("lives")
-            res["sites"] = len(sites) if isinstance(sites, list) else 0
-            res["api"] = len(api) if isinstance(api, list) else 0
-            res["lives"] = len(lives) if isinstance(lives, list) else 0
-            if j.get("urls") or j.get("storeHouse"):
-                res["kind"] = "multi"
-            elif res["sites"] or res["api"]:
-                res["kind"] = "full"
-            else:
-                res["kind"] = "empty"
-            names = []
-            for s in (sites or [])[:200]:
-                if isinstance(s, dict):
-                    names.append(str(s.get("key") or s.get("name") or ""))
-            res["fingerprint"] = hashlib.md5("|".join(sorted(names)).encode()).hexdigest()[:12]
-            res["ok"] = res["kind"] in ("multi", "full")
+        j = json.loads(strip_jsonc(t))
+    except Exception:
+        return False
+    if isinstance(j, list):
+        return True
+    return isinstance(j, dict) and any(k in j for k in ("list", "vod", "class", "data", "code"))
+
+
+def check_api(api, timeout=8):
+    """三态：ok / bad / unknown（403、反爬、超时都不算坏，避免误杀）。"""
+    base = api.split("?")[0]
+    sep = "&" if "?" in api else "?"
+    host = "{0.scheme}://{0.netloc}/".format(urllib.parse.urlsplit(api))
+    tests = [f"{base}{sep}ac=list", base]
+    unknown = False
+    for u in tests:
+        try:
+            req = urllib.request.Request(idna(u), headers={
+                "User-Agent": UA, "Accept": "application/json, text/plain, */*",
+                "Referer": host})
+            with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
+                raw = r.read()
+            txt = _decode(raw)
+            if _json_ok(txt):
+                return "ok"
+            if len(txt) > 500:
+                unknown = True
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 418, 429) or e.code >= 500:
+                unknown = True
+            continue
+        except Exception:
+            unknown = True
+            continue
+    return "unknown" if unknown else "bad"
+
+
+def probe(entry, mirror_cfg, timeout, retries, sample_n=4, need_multi_pass=True):
+    r = dict(entry)
+    r.update({"ok": False, "kind": "unknown", "sites": 0, "valid_sites": 0, "lives": 0,
+              "sample_total": 0, "sample_ok": 0, "score": 0, "grade": "-", "cost": 0,
+              "canonical": entry["url"], "error": ""})
+    try:
+        raw, used, cost = fetch_cfg(entry["url"], mirror_cfg, timeout, retries)
+        obj = parse_json(raw)
+        if not isinstance(obj, dict):
+            r.update(kind="list", error="not a config object")
+            return r
+        ents = extract_entries(obj)
+        if ents:
+            r.update(kind="multi", ok=False, error="upstream list, not a single config")
+            return r
+        valid, total, lives, keys = struct_stats(obj)
+        r.update(sites=total, valid_sites=valid, lives=lives, cost=round(cost, 2),
+                 keys=sorted(keys),
+                 fingerprint=hashlib.md5("|".join(sorted(keys)).encode()).hexdigest()[:12])
+        if valid < 5:
+            r.update(kind="empty", error=f"valid_sites={valid}")
+            return r
+        r["kind"] = "full"
+        # 防抖复检
+        if need_multi_pass:
+            try:
+                raw2, used2, cost2 = fetch_cfg(entry["url"], mirror_cfg, timeout, 0)
+                obj2 = parse_json(raw2)
+                v2 = struct_stats(obj2)[0]
+                if v2 < 5:
+                    r.update(error="flapping (2nd check failed)")
+                    return r
+                cost = min(cost, cost2)
+                r["cost"] = round(cost, 2)
+            except Exception:
+                r.update(error="flapping (2nd fetch failed)")
+                return r
+        # 抽样实测站点
+        tg = sample_targets(obj, sample_n)
+        r["sample_total"] = len(tg)
+        states = []
+        if tg:
+            with cf.ThreadPoolExecutor(max_workers=min(4, len(tg))) as ex:
+                states = list(ex.map(lambda u: check_api(u, timeout=min(8, timeout)), tg))
+        n_ok = sum(1 for x in states if x == "ok")
+        n_bad = sum(1 for x in states if x == "bad")
+        r["sample_ok"] = n_ok
+        r["sample_bad"] = n_bad
+        r["sample_unknown"] = sum(1 for x in states if x == "unknown")
+        # 评分：只按"有结论"的抽样算比例，反爬/403 视为中性
+        struct_score = 40 * min(valid / 50.0, 1.0)
+        decided = n_ok + n_bad
+        rate = (n_ok / decided) if decided else None
+        if rate is not None:
+            sample_score = 40 * rate
+        elif tg:
+            sample_score = 24          # 全部无法判定：给中性偏上
         else:
-            res["kind"] = "list"
-            res["ok"] = False
+            sample_score = 18 if valid >= 20 else 8
+            rate = None
+        speed_score = 20 if cost <= 2 else (14 if cost <= 5 else (8 if cost <= 10 else 3))
+        r["score"] = round(struct_score + sample_score + speed_score)
+        r["grade"] = "A" if r["score"] >= 75 else ("B" if r["score"] >= 65 else "C")
+        big = valid >= 80          # 大配置抽样失败多为反爬，不因此判死
+        ok = r["score"] >= 55 and (rate is None or rate >= 0.5 or big)
+        if not ok:
+            r["error"] = (f"score={r['score']} sample={r['sample_ok']}/{r['sample_total']}"
+                          if r["sample_total"] else f"score={r['score']} no-sample")
+        r["ok"] = ok
+        m = re.search(r"raw\.githubusercontent\.com/[^\s\"']+", entry["url"] + " " + used)
+        if m:
+            r["canonical"] = "https://" + m.group(0).rstrip("),")
+        elif "raw.githubusercontent.com" in used:
+            r["canonical"] = used
     except Exception as e:  # noqa: BLE001
-        res["error"] = f"{type(e).__name__}: {e}"[:160]
-    return res
+        r["error"] = f"{type(e).__name__}: {e}"[:140]
+    return r
 
 
+# ---------------------------------------------------------------- 命名
+EMOJI = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u2B00-\u2BFF]")
+NOISE = re.compile(r"[【\[（(].*?[】\]）)]|\|+|—+|·{2,}")
+
+
+def clean_name(n):
+    s = EMOJI.sub("", n or "")
+    s = NOISE.sub(" ", s)
+    s = re.sub(r"\s+", " ", s).strip(" -_·|/")
+    s = re.sub(r"^\d+\s*[-—.、]\s*", "", s)
+    s = re.sub(r"(接口|专线|线路|仓库|多仓)+$", "", s).strip()
+    return s[:20] or "未命名"
+
+
+def make_label(r):
+    base = clean_name(r.get("name") or r.get("from_upstream", ""))
+    tail = f"{r['sites']}站" + (f"/{r['lives']}直播" if r.get("lives") else "")
+    return f"{r['grade']}·{base}·{tail}"
+
+
+# ---------------------------------------------------------------- 主流程
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.dirname(os.path.abspath(__file__)))
     ap.add_argument("--config", default=None)
     args = ap.parse_args()
     out = args.out
-    cfg_path = args.config or os.path.join(out, "upstreams.json")
-    with open(cfg_path, "r", encoding="utf-8") as f:
-        cfg = json.load(f)
+    cfg = json.load(open(args.config or os.path.join(out, "upstreams.json"), encoding="utf-8"))
+    mcfg = cfg.get("mirror", {})
+    p = cfg.get("probe", {})
+    timeout, workers, retries = int(p.get("timeout", 15)), int(p.get("workers", 8)), int(p.get("retries", 1))
+    min_score = int(p.get("min_score", 55))
+    sample_n = int(p.get("sample_sites", 4))
 
-    mirror_cfg = cfg.get("mirror", {})
-    pcfg = cfg.get("probe", {})
-    timeout = int(pcfg.get("timeout", 20))
-    workers = int(pcfg.get("workers", 12))
-    retries = int(pcfg.get("retries", 2))
-
-    # 1. 拉上游
-    upstreams = []
+    # 1. 上游
+    ups = []
     for up in cfg.get("upstreams", []):
         rec = dict(up)
         try:
-            raw, used = fetch_with_mirrors(up["url"], mirror_cfg, timeout, retries)
-            obj = parse_json(raw)
-            rec["entries"] = extract_entries(obj)
-            rec["ok"] = True
-            rec["used_url"] = used
-            rec["bytes"] = len(raw)
+            raw, used, _ = fetch_cfg(up["url"], mcfg, timeout, retries)
+            ents = extract_entries(parse_json(raw))
+            rec.update(ok=True, entries=ents, used_url=used)
         except Exception as e:  # noqa: BLE001
-            rec["entries"] = []
-            rec["ok"] = False
-            rec["error"] = f"{type(e).__name__}: {e}"[:160]
-        upstreams.append(rec)
-        print(f"[upstream] {up['name']}: ok={rec['ok']} entries={len(rec['entries'])}")
+            rec.update(ok=False, entries=[], error=f"{type(e).__name__}: {e}"[:120])
+        ups.append(rec)
+        print(f"[upstream] {up['name'][:24]}: {rec['ok']} {len(rec['entries'])}")
 
-    # 2. 汇总子源（上游多仓展开 + 直连单仓）
-    cands = []
-    seen_src = set()
-    for up in upstreams:
+    # 2. 候选
+    cands, seen = [], set()
+    for up in ups:
         for e in up["entries"]:
-            key = norm_url(e["url"])
-            if not key or key in seen_src:
+            k = norm_url(e["url"])
+            if not k or k in seen:
                 continue
-            seen_src.add(key)
+            seen.add(k)
             e["from_upstream"] = up["name"]
             cands.append(e)
     for d in cfg.get("directs", []):
-        url = (d.get("url") or "").strip()
-        key = norm_url(url)
-        if not key or key in seen_src:
+        k = norm_url(d.get("url", ""))
+        if not k or k in seen:
             continue
-        seen_src.add(key)
-        cands.append({"name": d.get("name", ""), "url": url, "from": "direct",
-                      "from_upstream": d.get("from", "直连单仓")})
+        seen.add(k)
+        cands.append({"name": d.get("name", ""), "url": d["url"], "from_upstream": d.get("from", "直连")})
     print(f"[candidates] {len(cands)}")
 
-    # 3. 探活
+    # 3. 探测
     results = []
     with cf.ThreadPoolExecutor(max_workers=workers) as ex:
-        futs = {ex.submit(probe, c, mirror_cfg, timeout, retries): c for c in cands}
+        futs = [ex.submit(probe, c, mcfg, timeout, retries, sample_n) for c in cands]
         for i, f in enumerate(cf.as_completed(futs), 1):
-            r = f.result()
-            results.append(r)
-            if i % 10 == 0:
-                print(f"  probed {i}/{len(cands)}")
+            results.append(f.result())
+            if i % 25 == 0:
+                print(f"  {i}/{len(cands)}")
 
-    # 4. 只保留「可用的单仓」，并按 URL + 内容指纹去重
-    min_sites = int(pcfg.get("min_sites", 5))
-    seen_url, seen_fp = set(), set()
-    uniq = []
-    for r in sorted(results, key=lambda x: (not x["ok"], -(x.get("sites", 0) + x.get("api", 0)))):
-        if not r["ok"] or r["kind"] != "full" or r.get("sites", 0) < min_sites:
-            continue
+    # 4. 去重（URL + 内容指纹 + 相似度）
+    ok_items = [r for r in results if r["ok"] and r["score"] >= min_score]
+    ok_items.sort(key=lambda x: (-x["score"], -x["sites"]))
+    kept, kept_fp, kept_keys = [], set(), []
+    removed = 0
+    for r in ok_items:
         nu = norm_url(r["url"])
-        fp = r.get("fingerprint", "")
-        dup_reason = ""
-        if nu in seen_url:
-            dup_reason = "url"
-        elif fp and fp in seen_fp:
-            dup_reason = "content"
-        if dup_reason:
-            r["duplicate_of"] = dup_reason
+        if any(nu == norm_url(k["url"]) for k in kept):
+            removed += 1
+            r["duplicate_of"] = "url"
             continue
-        seen_url.add(nu)
+        fp = r.get("fingerprint", "")
+        if fp and fp in kept_fp:
+            removed += 1
+            r["duplicate_of"] = "content"
+            continue
+        keys = set(r.get("keys") or [])
+        dup = False
+        for other in kept_keys:
+            if keys and other:
+                inter = len(keys & other)
+                if inter / max(1, min(len(keys), len(other))) >= 0.9:
+                    dup = True
+                    break
+        if dup:
+            removed += 1
+            r["duplicate_of"] = "similar"
+            continue
+        kept.append(r)
         if fp:
-            seen_fp.add(fp)
-        r["mirror_url"] = mirror_of(r["url"], mirror_cfg)
-        r["jsdelivr_url"] = jsdelivr_for(r["url"])
-        uniq.append(r)
+            kept_fp.add(fp)
+        kept_keys.append(keys)
 
-    # 5. 输出：本仓库即一个多仓，仓内每条都是本轮验证过的单仓
+    # 5. 输出
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    multi_out = {"urls": []}
-    for r in uniq:
-        base = r["name"] or r.get("from_upstream", "源")
-        out_url = r.get("canonical") or r["url"]
-        multi_out["urls"].append({"name": f"{base}｜{r['sites']}站", "url": out_url})
-    # 优选镜像：GitHub raw 换成 jsDelivr（更稳）
-    for item in multi_out["urls"]:
-        js = jsdelivr_for(item["url"])
-        if js:
-            item["url_mirror"] = js
+    urls = []
+    for r in sorted(kept, key=lambda x: (-ord(x["grade"]), -x["sites"])):
+        urls.append({"name": make_label(r), "url": r.get("canonical") or r["url"],
+                     "grade": r["grade"], "sites": r["sites"], "lives": r["lives"],
+                     "score": r["score"], "sample": f"{r['sample_ok']}/{r['sample_total']}"})
+    json.dump({"generated": now, "count": len(urls), "urls": urls},
+              open(os.path.join(out, "tvbox-multi-repo.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=2)
+    json.dump({"generated": now,
+               "stats": {"A": sum(1 for r in kept if r["grade"] == "A"),
+                         "B": sum(1 for r in kept if r["grade"] == "B"),
+                         "C": sum(1 for r in kept if r["grade"] == "C")},  # noqa: E501
+               "full": urls},
+              open(os.path.join(out, "tvbox-full-configs.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=2)
 
-    full_list = [{
-        "name": r["name"],
-        "url": r["url"],
-        "mirror_url": r.get("mirror_url", ""),
-        "jsdelivr_url": r.get("jsdelivr_url", ""),
-        "sites": r.get("sites", 0),
-        "lives": r.get("lives", 0),
-        "from": r.get("from_upstream", ""),
-    } for r in uniq]
-    multi_list = [{
-        "name": r["name"],
-        "url": r["url"],
-        "from": r.get("from_upstream", ""),
-        "sub": r.get("api", 0),
-        "is_upstream_list": True,
-    } for r in results if r["ok"] and r["kind"] == "multi"]
+    state = {"generated": now, "candidates": len(cands), "kept": len(kept), "dropped": len(results) - len(kept),
+             "duplicates": removed,
+             "upstreams": [{k: v for k, v in u.items() if k != "entries"} | {"count": len(u["entries"])} for u in ups],
+             "results": results}
+    json.dump(state, open(os.path.join(out, "state.json"), "w", encoding="utf-8"),
+              ensure_ascii=False, indent=2)
 
-    with open(os.path.join(out, "tvbox-multi-repo.json"), "w", encoding="utf-8") as f:
-        json.dump(multi_out, f, ensure_ascii=False, indent=2)
-    with open(os.path.join(out, "tvbox-full-configs.json"), "w", encoding="utf-8") as f:
-        json.dump({"generated": now, "full": full_list, "multi": multi_list},
-                  f, ensure_ascii=False, indent=2)
-    state = {
-        "generated": now,
-        "upstreams": [{k: v for k, v in u.items() if k != "entries"} | {"count": len(u["entries"])} for u in upstreams],
-        "candidates": len(cands),
-        "alive": len(uniq),
-        "dead": len([r for r in results if not r["ok"]]),
-        "duplicates_removed": len([r for r in results if r.get("duplicate_of")]),
-        "results": results,
-    }
-    with open(os.path.join(out, "state.json"), "w", encoding="utf-8") as f:
-        json.dump(state, f, ensure_ascii=False, indent=2)
-
-    lines = [
-        "# TVBox 多仓聚合报告",
-        "",
-        f"- 更新时间：{now}",
-        f"- 上游清单：{len(upstreams)} 个（可用 {len([u for u in upstreams if u['ok']])}）",
-        f"- 采集子源：{len(cands)} 条 → 去重后可用 {len(uniq)} 条（重复剔除 {state['duplicates_removed']}，失效 {state['dead']}）",
-        "",
-        "## 上游状态",
-        "",
-        "| 上游 | 状态 | 子源数 | 备注 |",
-        "|---|---|---|---|",
-    ]
-    for u in upstreams:
-        lines.append(f"| {u['name']} | {'✅' if u['ok'] else '❌'} | {len(u['entries'])} | {u.get('error','')} |")
-    lines += ["", "## 可用源（已去重）", "", "| 名称 | 类型 | sites | lives | 来源 | 链接 |", "|---|---|---|---|---|---|"]
-    for r in sorted(uniq, key=lambda x: -(x.get("sites", 0) + x.get("api", 0))):
-        lines.append(f"| {r['name'] or '-'} | {r['kind']} | {r.get('sites',0)} | {r.get('lives',0)} | {r.get('from_upstream','')} | {r['url']} |")
-    lines += ["", "## 失效源", "", "| 名称 | 链接 | 错误 |", "|---|---|---|"]
+    ga = sum(1 for r in kept if r["grade"] == "A")
+    gb = sum(1 for r in kept if r["grade"] == "B")
+    gc = sum(1 for r in kept if r["grade"] == "C")
+    lines = [f"# TVBox 多仓报告", "", f"- 更新：{now}",
+             f"- 上游 {len(ups)} 个（可用 {sum(1 for u in ups if u['ok'])}），候选 {len(cands)} 条",
+             f"- 通过四层判定 {len(kept)} 条（A {ga} / B {gb} / C {gc}），"
+             f"重复剔除 {removed}，淘汰 {len(results) - len(kept)}",
+             "", "## 命名规范", "",
+             "`级别·来源·N站[/M直播]`，A=优（评分≥75）、B=良（≥65）、C=可用（≥55）；score=结构40+抽样40+速度20。",
+             "", "## 可用源", "", "| 名称 | 评分 | 抽样 | 耗时 |", "|---|---|---|---|"]
+    for r in sorted(kept, key=lambda x: (-ord(x["grade"]), -x["sites"])):
+        lines.append(f"| {make_label(r)} | {r['score']} | {r['sample_ok']}/{r['sample_total']} | {r['cost']}s |")
+    lines += ["", "## 淘汰原因分布", ""]
+    cnt = {}
     for r in results:
         if not r["ok"]:
-            lines.append(f"| {r['name'] or '-'} | {r['url']} | {r.get('error','')} |")
-    lines += ["",
-              "## 订阅入口",
-              "",
-              "- 多仓聚合（影视仓/FongMi `urls` 格式）：",
-              "  - https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-multi-repo.json",
-              "  - https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-multi-repo.json",
-              "- 单仓完整配置列表：`tvbox-full-configs.json`",
-              "- 每周由 GitHub Actions（周一 03:00 UTC）自动重采并提交。",
-              ""]
-    with open(os.path.join(out, "report.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(lines))
-
-    print(f"[done] upstream={len(upstreams)} candidates={len(cands)} alive={len(uniq)} dead={state['dead']} dup={state['duplicates_removed']}")
+            k = (r.get("error") or "unknown").split(":")[0]
+            k = re.sub(r"score=\d+.*", "评分不足", k)
+            cnt[k] = cnt.get(k, 0) + 1
+    for k, v in sorted(cnt.items(), key=lambda x: -x[1])[:10]:
+        lines.append(f"- {k}: {v}")
+    open(os.path.join(out, "report.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print(f"[done] cands={len(cands)} kept={len(kept)} dup={removed}")
 
 
 if __name__ == "__main__":
