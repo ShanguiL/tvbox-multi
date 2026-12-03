@@ -390,8 +390,15 @@ def clean_name(n):
     return s[:20] or "未命名"
 
 
+GENERIC = {"自用", "直播", "电视", "接口", "仓", "仓库", "多仓", "在线", "影视", "分享"}
+
+
 def make_label(r):
     base = clean_name(r.get("name") or r.get("from_upstream", ""))
+    if len(base) <= 3 or base in GENERIC:
+        src = clean_name(r.get("from_upstream", ""))
+        if src and src != base:
+            base = f"{src}/{base}"
     tail = f"{r['sites']}站" + (f"/{r['lives']}直播" if r.get("lives") else "")
     return f"{r['grade']}·{base}·{tail}"
 
@@ -486,7 +493,7 @@ def main():
     # 5. 输出
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     urls = []
-    for r in sorted(kept, key=lambda x: (-ord(x["grade"]), -x["sites"])):
+    for r in sorted(kept, key=lambda x: ("ABC".index(x["grade"]), -x["sites"])):
         urls.append({"name": make_label(r), "url": r.get("canonical") or r["url"],
                      "grade": r["grade"], "sites": r["sites"], "lives": r["lives"],
                      "score": r["score"], "sample": f"{r['sample_ok']}/{r['sample_total']}"})
@@ -518,7 +525,7 @@ def main():
              "", "## 命名规范", "",
              "`级别·来源·N站[/M直播]`，A=优（评分≥75）、B=良（≥65）、C=可用（≥55）；score=结构40+抽样40+速度20。",
              "", "## 可用源", "", "| 名称 | 评分 | 抽样 | 耗时 |", "|---|---|---|---|"]
-    for r in sorted(kept, key=lambda x: (-ord(x["grade"]), -x["sites"])):
+    for r in sorted(kept, key=lambda x: ("ABC".index(x["grade"]), -x["sites"])):
         lines.append(f"| {make_label(r)} | {r['score']} | {r['sample_ok']}/{r['sample_total']} | {r['cost']}s |")
     lines += ["", "## 淘汰原因分布", ""]
     cnt = {}
