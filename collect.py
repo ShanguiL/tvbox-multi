@@ -184,6 +184,16 @@ def expand_candidates(url, mirror_cfg):
         js = jsdelivr_for(raw)
         if js and js not in cands:
             cands.append(js)
+        # main <-> master 分支互换
+        m3 = re.match(r"(https?://raw\.githubusercontent\.com/[^/]+/[^/]+)/(main|master)/(.+)$", raw)
+        if m3:
+            other = "master" if m3.group(2) == "main" else "main"
+            alt = f"{m3.group(1)}/{other}/{m3.group(3)}"
+            if alt not in cands:
+                cands.append(alt)
+                ajs = jsdelivr_for(alt)
+                if ajs and ajs not in cands:
+                    cands.append(ajs)
         for p in mirror_cfg.get("fallback_proxies", []):
             pc = p.replace("{raw}", raw)
             if pc not in cands:
@@ -230,6 +240,14 @@ def probe(entry, mirror_cfg, timeout, retries):
         raw, used = fetch_with_mirrors(entry["url"], mirror_cfg, timeout, retries)
         j = parse_json(raw)
         res["used_url"] = used
+        # 还原成规范地址（优先原始 raw，便于后续镜像与分发）
+        canon = ""
+        for cand in (entry["url"], used):
+            m = re.search(r"(https?://raw\.githubusercontent\.com/[^\s\"']+)", cand)
+            if m:
+                canon = m.group(1).rstrip("),")
+                break
+        res["canonical"] = canon or (used if "raw.githubusercontent.com" in used else entry["url"])
         res["bytes"] = len(raw)
         if isinstance(j, dict):
             sites = j.get("sites")
@@ -292,7 +310,7 @@ def main():
         upstreams.append(rec)
         print(f"[upstream] {up['name']}: ok={rec['ok']} entries={len(rec['entries'])}")
 
-    # 2. 汇总子源
+    # 2. 汇总子源（上游多仓展开 + 直连单仓）
     cands = []
     seen_src = set()
     for up in upstreams:
@@ -303,6 +321,14 @@ def main():
             seen_src.add(key)
             e["from_upstream"] = up["name"]
             cands.append(e)
+    for d in cfg.get("directs", []):
+        url = (d.get("url") or "").strip()
+        key = norm_url(url)
+        if not key or key in seen_src:
+            continue
+        seen_src.add(key)
+        cands.append({"name": d.get("name", ""), "url": url, "from": "direct",
+                      "from_upstream": d.get("from", "直连单仓")})
     print(f"[candidates] {len(cands)}")
 
     # 3. 探活
@@ -315,35 +341,37 @@ def main():
             if i % 10 == 0:
                 print(f"  probed {i}/{len(cands)}")
 
-    # 4. 去重（URL 规范化 + 内容指纹）
+    # 4. 只保留「可用的单仓」，并按 URL + 内容指纹去重
+    min_sites = int(pcfg.get("min_sites", 5))
     seen_url, seen_fp = set(), set()
     uniq = []
     for r in sorted(results, key=lambda x: (not x["ok"], -(x.get("sites", 0) + x.get("api", 0)))):
-        if not r["ok"]:
+        if not r["ok"] or r["kind"] != "full" or r.get("sites", 0) < min_sites:
             continue
         nu = norm_url(r["url"])
         fp = r.get("fingerprint", "")
         dup_reason = ""
         if nu in seen_url:
             dup_reason = "url"
-        elif fp and r["kind"] == "full" and fp in seen_fp:
+        elif fp and fp in seen_fp:
             dup_reason = "content"
         if dup_reason:
             r["duplicate_of"] = dup_reason
             continue
         seen_url.add(nu)
-        if fp and r["kind"] == "full":
+        if fp:
             seen_fp.add(fp)
         r["mirror_url"] = mirror_of(r["url"], mirror_cfg)
         r["jsdelivr_url"] = jsdelivr_for(r["url"])
         uniq.append(r)
 
-    # 5. 输出
+    # 5. 输出：本仓库即一个多仓，仓内每条都是本轮验证过的单仓
     now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     multi_out = {"urls": []}
     for r in uniq:
-        name = r["name"] or f"{r['from_upstream']}-{r['kind']}"
-        multi_out["urls"].append({"name": name, "url": r["url"]})
+        base = r["name"] or r.get("from_upstream", "源")
+        out_url = r.get("canonical") or r["url"]
+        multi_out["urls"].append({"name": f"{base}｜{r['sites']}站", "url": out_url})
     # 优选镜像：GitHub raw 换成 jsDelivr（更稳）
     for item in multi_out["urls"]:
         js = jsdelivr_for(item["url"])
@@ -358,13 +386,14 @@ def main():
         "sites": r.get("sites", 0),
         "lives": r.get("lives", 0),
         "from": r.get("from_upstream", ""),
-    } for r in uniq if r["kind"] == "full"]
+    } for r in uniq]
     multi_list = [{
         "name": r["name"],
         "url": r["url"],
         "from": r.get("from_upstream", ""),
         "sub": r.get("api", 0),
-    } for r in uniq if r["kind"] == "multi"]
+        "is_upstream_list": True,
+    } for r in results if r["ok"] and r["kind"] == "multi"]
 
     with open(os.path.join(out, "tvbox-multi-repo.json"), "w", encoding="utf-8") as f:
         json.dump(multi_out, f, ensure_ascii=False, indent=2)
