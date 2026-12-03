@@ -260,7 +260,7 @@ def check_live(url, timeout=8):
     if len(names) < 20:
         return False, []
     tv = sum(1 for n in names if re.search(r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰", n, re.I))
-    return (tv >= 8), names
+    return (tv >= 30), names
 
 
 def check_live(url, timeout=8):
@@ -532,7 +532,7 @@ def main():
                 if jaccard(SITE_INFO[a], SITE_INFO[other]) >= 0.6:
                     dup_name += 1
                     continue
-            nm = nm + "2"
+            nm = (nm if len(nm) > 2 else "站点") + hashlib.md5(a.encode()).hexdigest()[:4]
             seen_name[nm.lower()] = a
             sites[a] = dict(sites[a]); sites[a]["name"] = nm
         else:
@@ -540,7 +540,7 @@ def main():
                 seen_name[keyname] = a
         sig = SITE_INFO.get(a)
         if sig:
-            if any(jaccard(sig, x) >= 0.7 for x in seen_sig):
+            if any(jaccard(sig, x) >= 0.85 for x in seen_sig):
                 dup_content += 1
                 continue
             seen_sig.append(sig)
@@ -566,6 +566,7 @@ def main():
                     ent["_n"] = names
                     cands.append(ent)
     cands.sort(key=lambda x: -len(x.get("_n") or []))
+    cands = cands[:15]
     kept_sig = []
     for ent in cands:
         if any(jaccard(ent["_n"], s) >= 0.8 for s in kept_sig):
@@ -628,7 +629,7 @@ def main():
         data.update(body)
         with open(os.path.join(outdir, f"tvbox-{bucket}.json"), "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
-        counts[bucket] = (len(bucket_list), len(live_extra))
+        counts[bucket] = (len(site_out), len(live_extra))
         bucket_data[bucket] = data
 
     # 4b) 合成「一个订阅全都有」：单文件全量仓 + 多仓入口
