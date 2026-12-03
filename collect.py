@@ -329,6 +329,28 @@ def clean_live_fields(e):
     return out
 
 
+def load_prev(outdir):
+    """读取上轮产物作为保留池（站点按 api、直播源按 url 去重）。"""
+    ps, pl = {}, {}
+    for fn in ("tvbox-video.json", "tvbox-live.json", "tvbox-all.json"):
+        p = os.path.join(outdir, fn)
+        if not os.path.exists(p):
+            continue
+        try:
+            d = json.load(open(p, encoding="utf-8"))
+        except Exception:
+            continue
+        for s in d.get("sites", []) or []:
+            api = normalize_url(str(s.get("api") or ""))
+            if api:
+                ps[api] = dict(s)
+        for l in d.get("lives", []) or []:
+            u = normalize_url(str(l.get("url") or ""))
+            if u:
+                pl[u] = dict(l)
+    return ps, pl
+
+
 SITE_INFO = {}
 
 
@@ -477,6 +499,21 @@ def main():
     if args.limit:
         sites = dict(list(sites.items())[:args.limit])
     print(f"[collect] unique sites={len(sites)} lives={len(lives)}", flush=True)
+
+    prev_sites, prev_lives = {}, {}
+    # ---- 1b) 并入上轮保留源（旧源也要重测，失效自动剔除）----
+    try:
+        prev_sites, prev_lives = load_prev(args.out)
+        merged_new = merged_old = 0
+        for _a, _st in prev_sites.items():
+            if _a not in sites:
+                sites[_a] = _st; merged_old += 1
+        for _u, _e in prev_lives.items():
+            if _u not in lives:
+                lives[_u] = _e; merged_old += 1
+        print(f"[collect] 并入上轮保留：站点+{len(prev_sites)} 直播源+{len(prev_lives)}（本轮全量重测）", flush=True)
+    except Exception as _e:
+        print(f"[collect] 无上轮快照（首次运行或读取失败 {_e}）", flush=True)
 
     # ---- 2) 站点级探测 ----
     api_list = list(sites.keys())
@@ -663,6 +700,8 @@ def main():
     # ---- 5) 报告 + 状态 ----
     with open(os.path.join(outdir, "report.md"), "w", encoding="utf-8") as f:
         f.write("# tvbox-multi 报告\n\n")
+        if prev_sites or prev_lives:
+            f.write(f"- 上轮保留：站点 {len(prev_sites)} / 直播源 {len(prev_lives)}（本轮全量重测，失效自动剔除）\n")
         f.write(f"- 入口：{len(entries)} 个（多仓清单 + 直连单仓）\n")
         f.write(f"- 展开去重后站点：{len(sites)}；直播源：{len(lives)}\n")
         f.write(f"- 站点探测存活：{len(alive)}；失效：{len(api_list)-len(alive)}\n")
