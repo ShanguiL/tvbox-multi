@@ -688,7 +688,7 @@ def main():
     with open(os.path.join(outdir, "tvbox-all.json"), "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)
 
-    base = "https://cdn.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/"
+    base = "https://fastly.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/"
     multi = {"urls": [
         {"name": f"{t}·{counts[b][0]}站" + (f"/{counts[b][1]}直播源" if counts[b][1] else ""),
          "url": base + f"tvbox-{b}.json"}
