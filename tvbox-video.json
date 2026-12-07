@@ -1,5 +1,5 @@
 {
- "name": "影视仓·159站",
+ "name": "影视仓·155站",
  "sites": [
   {
    "key": "csp_xml_ckzy",
@@ -11,10 +11,18 @@
    "filterable": 1
   },
   {
-   "key": "csp_xml_ikun",
-   "name": "ikun资源",
+   "key": "ikun",
+   "name": "ikun",
    "type": 1,
-   "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+   "api": "https://ikunzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": true
+  },
+  {
+   "key": "souav",
+   "name": "souav",
+   "type": 1,
+   "api": "https://api.souavzy.vip/api.php/provide/vod/?ac=list",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
@@ -74,15 +82,6 @@
    "quickSearch": true
   },
   {
-   "key": "如意资源",
-   "name": "分享如意",
-   "type": 1,
-   "api": "https://cj.rycjapi.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "最大资源",
    "name": "分享最大",
    "type": 1,
@@ -119,14 +118,6 @@
    "filterable": 0
   },
   {
-   "key": "无水印采集",
-   "name": "分享纯净",
-   "type": 1,
-   "api": "https://api.wsyzy.net/api.php/provide/vod/?ac=list",
-   "searchable": true,
-   "quickSearch": true
-  },
-  {
    "key": "迷你",
    "name": "分享迷你",
    "type": 1,
@@ -135,18 +126,18 @@
    "quickSearch": true
   },
   {
-   "key": "大众影视",
-   "name": "大众影视",
+   "key": "金鹰资源",
+   "name": "分享金鹰",
    "type": 1,
-   "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
+   "api": "https://jyzyapi.com/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },
   {
-   "key": "影剧资源网",
-   "name": "影剧资源网",
+   "key": "大众影视",
+   "name": "大众影视",
    "type": 1,
-   "api": "https://caiji.maotaizy.cc/api.php/provide/vod/at/josn",
+   "api": "https://cdn.dzzyapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -160,20 +151,20 @@
    "filterable": 1
   },
   {
+   "key": "极速资源",
+   "name": "影视|极速[直连]",
+   "type": 1,
+   "api": "https://jszyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": true
+  },
+  {
    "key": "率率",
    "name": "影视|率率[直连]",
    "type": 1,
    "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
    "searchable": 1,
    "quickSearch": 1
-  },
-  {
-   "key": "非凡",
-   "name": "影视|非凡[直连]",
-   "type": 1,
-   "api": "https://ffzy.tv/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": true
   },
   {
    "key": "csp_xml_无尽",
@@ -220,6 +211,14 @@
    "filterable": 0
   },
   {
+   "key": "索尼",
+   "name": "站点0a7e",
+   "type": 1,
+   "api": "https://suoniapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1
+  },
+  {
    "key": "大奶子",
    "name": "站点0d15",
    "type": 1,
@@ -232,14 +231,6 @@
    "name": "站点2a9a",
    "type": 1,
    "api": "https://jkunzyapi.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "金鹰",
-   "name": "站点2ad9",
-   "type": 1,
-   "api": "https://jyzyapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },
@@ -413,12 +404,13 @@
    "quickSearch": 1
   },
   {
-   "key": "索尼资源",
-   "name": "索尼┃资源",
+   "key": "csp_xml_红牛",
+   "name": "红牛资源",
    "type": 1,
-   "api": "https://suoniapi.com/api.php/provide/vod/from/snm3u8",
+   "api": "https://www.hongniuzy2.com/api.php/provide/vod",
    "searchable": 1,
-   "quickSearch": 1
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "茅台影视",
@@ -438,23 +430,15 @@
    "quickSearch": 1
   },
   {
-   "key": "360资源ZZ",
-   "name": "资源ZZ",
+   "key": "量子资源",
+   "name": "量子资源2",
    "type": 1,
-   "api": "https://360zyzz.com/api.php/provide/vod",
+   "api": "https://cj.lziapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1
   },
   {
-   "key": "csp_xml_量子资源",
-   "name": "量子资源",
-   "type": 1,
-   "api": "https://cj.lziapi.com/api.php/provide/vod/?ac=list",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
-   "key": "金鹰资源",
+   "key": "金鹰资源x",
    "name": "金鹰┃资源",
    "type": 1,
    "api": "https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json",
@@ -478,23 +462,6 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
-  },
-  {
-   "key": "modudongman",
-   "name": "魔都动漫",
-   "type": 1,
-   "api": "https://caiji.moduapi.cc/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
-   "key": "魔都资源",
-   "name": "魔都资源",
-   "type": 1,
-   "api": "https://www.mdzyapi.com/api.php/provide/vod/?ac=list",
-   "searchable": 1,
-   "quickSearch": 1
   }
  ]
 }
