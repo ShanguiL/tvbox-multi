@@ -1,16 +1,16 @@
 # tvbox-multi 报告
 
-- 上轮保留：站点 54 / 直播源 11（本轮全量重测，失效自动剔除）
+- 上轮保留：站点 53 / 直播源 11（本轮全量重测，失效自动剔除）
 - 入口：138 个（多仓清单 + 直连单仓）
-- 展开去重后站点：1500；直播源：249
-- 站点探测存活：107；失效：1393
+- 展开去重后站点：1568；直播源：249
+- 站点探测存活：162；失效：1406
 - 直播源存活：11/249（需含≥8个电视类频道）
-- 收录站点：影视 53 / 直播 0（+直播源 11）
-- 站点去重：名称重复 8 / 内容重复 72；直播源频道集合重复 4
-- 失效原因分布：{'jar-local': 465, 'URLError': 100, 'http403': 24, 'bad-json': 281, 'http401': 4, 'jar-dead': 409, 'TimeoutError': 8, 'http410': 1, 'http567': 6, 'http500': 1, 'http502': 4, 'RemoteDisconnected': 1, 'http523': 3, 'not-http': 6}
+- 收录站点：影视 58 / 直播 0（+直播源 11）
+- 站点去重：名称重复 7 / 内容重复 70；直播源频道集合重复 4
+- 失效原因分布：{'jar-local': 465, 'URLError': 94, 'bad-json': 289, 'http403': 24, 'http401': 5, 'jar-dead': 421, 'http410': 1, 'http567': 6, 'http502': 3, 'http500': 2, 'TimeoutError': 8, 'RemoteDisconnected': 1, 'http523': 3, 'not-http': 5, 'http423': 2}
 - 说明：jar-local = csp 站点使用相对路径本地 jar，无法独立验证，故不收录；jar-dead = jar 引擎地址不可达；not-http = 无可用 api。
 
-## 影视仓收录站点（104）
+## 影视仓收录站点（159）
 
 - 分享天堂 → https://banyeomni.780420.xyz:17777/api/tvbox/source/2097848347502055424?token=banye666
 - 站点a56a → https://www.heiliaozyapi.com/api.php/provide/vod
@@ -18,95 +18,84 @@
 - 站点a32d → https://naixxzy.com/api.php/provide/vod
 - 站点7f9b → https://91md.me/api.php/provide/vod
 - 分享猫眼 → https://api.maoyanapi.top/api.php/provide/vod/at/json
-- 新浪资源 → https://api.xinlangapi.com/xinlangapi.php/provide//vod
-- ckzy → https://ckzy.me/api.php/provide/vod/?ac=list
-- 闪电资源 → https://sdzyapi.com/api.php/provide/vod/?ac=list
-- 优质资源 → https://api.1080zyku.com/inc/api_mac10.php?ac=list
-- 无尽资源 → https://api.wujinapi.me/api.php/provide/vod/?ac=list
 - 光速资源 → https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8
-- 暴风资源 → https://bfzyapi.com/api.php/provide/vod/?ac=list
-- 站点0a7e → https://suoniapi.com/api.php/provide/vod
-- ikun资源 → https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json
+- 无尽资源 → https://api.wujinapi.me/api.php/provide/vod/?ac=list
+- 闪电资源 → https://sdzyapi.com/api.php/provide/vod/?ac=list
+- ckzy → https://ckzy.me/api.php/provide/vod/?ac=list
 - 站点2ad9 → https://jyzyapi.com/api.php/provide/vod
-- 量子资源2 → https://cj.lziapi.com/api.php/provide/vod
-- 非凡资源 → https://cj.ffzyapi.com/api.php/provide/vod
+- ikun资源 → https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json
+- 暴风资源 → https://bfzyapi.com/api.php/provide/vod/?ac=list
 - 站点8984 → https://m3u8.apiyhzy.com/api.php/provide/vod
 - 站点a758 → https://caiji.dyttzyapi.com/api.php/provide/vod
-- ikun → https://ikunzyapi.com/api.php/provide/vod
-- 站点de4c → https://ys.cxkjg.cn/api/provide/vod
-- 影视|极速[直连] → https://jszyapi.com/api.php/provide/vod/?ac=list
+- 优质资源 → https://api.1080zyku.com/inc/api_mac10.php?ac=list
+- 非凡资源 → https://cj.ffzyapi.com/api.php/provide/vod
 - 影视|天涯 → https://tyyszy.com/api.php/provide/vod
+- 影视|率率[直连] → https://suoniapi.com/api.php/provide/vod/?ac=list
+- 站点681a → https://360zy.com/api.php/provide/vod
 - 站点32b7 → https://www.lovedan.net/api.php/provide/vod
+- 影视|非凡[直连] → https://ffzy.tv/api.php/provide/vod
+- 站点de4c → https://ys.cxkjg.cn/api/provide/vod
 - 站点6588 → https://www.huyaapi.com/api.php/provide/vod/from/hym3u8
 - 分享爬虫 → https://dy.7772888.xyz/api.php/tvbox
 - 分享纯净 → https://api.wsyzy.net/api.php/provide/vod/?ac=list
-- 分享U|酷 → https://api.ukuapi88.com/api.php/provide/vod
 - 分享迷你 → https://qp.69mini.com/api.php/provide/vod
+- 分享最大 → https://api.zuidapi.com/api.php/provide/vod/?ac=list
+- 分享U|酷 → https://api.ukuapi88.com/api.php/provide/vod
+- 分享如意 → https://cj.rycjapi.com/api.php/provide/vod
 - ┃巨量┃资源 → https://api.juliang.live/api/provide/vod
-- 站点68e8 → https://360zy.com/api.php/provide/vod?
+- 茅台影视 → https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/json
 - 站点9b50 → https://360zy.com/api.php/provide/vod/at/json
 - 影剧资源网 → https://caiji.maotaizy.cc/api.php/provide/vod/at/josn
 - 乐播资源 → https://lbapi9.com/api.php/provide/vod
 - 番号资源 → https://fhapi9.com/api.php/provide/vod
+- 索尼┃资源 → https://suoniapi.com/api.php/provide/vod/from/snm3u8
+- 资源ZZ → https://360zyzz.com/api.php/provide/vod
 - 爱奇艺资源 → https://iqiyizyapi.com/api.php/provide/vod
-- 最大资源 → https://api.zuidapi.com/api.php/provide/vod
-- 站点0d15 → https://apidanaizi.com/api.php/provide/vod
+- 魔都资源 → https://www.mdzyapi.com/api.php/provide/vod/?ac=list
+- 量子资源 → https://cj.lziapi.com/api.php/provide/vod/?ac=list
+- 金鹰┃资源 → https://jyzyapi.com/provide/vod/from/jinyingm3u8/at/json
 - 站点4860 → https://www.jingpinx.com/api.php/provide/vod
-- 站点7c06 → https://shayuapi.com/api.php/provide/vod
+- 站点e9e7 → https://155api.com/api.php/provide/vod
 - 站点2a9a → https://jkunzyapi.com/api.php/provide/vod
 - 站点6cb7 → https://api.ddapi.cc/api.php/provide/vod
-- 站点9fe1 → https://slapibf.com/api.php/provide/vod
-- 站点e9e7 → https://155api.com/api.php/provide/vod
 - 站点c146 → https://api.huosuapi.cc/api.php/provide/vod
+- 站点9fe1 → https://slapibf.com/api.php/provide/vod
+- 站点0d15 → https://apidanaizi.com/api.php/provide/vod
 - 站点b9e3 → https://api.heiapi.cc/api.php/provide/vod
 - 站点744a → https://apilj.com/api.php/provide/vod
+- 站点7c06 → https://shayuapi.com/api.php/provide/vod
 - 大众影视 → https://cdn.dzzyapi.com/api.php/provide/vod
 - 西瓜资源 → https://xiguazy.tv/api.php/provide/vod
+- 魔都动漫 → https://caiji.moduapi.cc/api.php/provide/vod
 - 步步高资源 → https://api.yparse.com/api/json
 - 分享热播 → https://banyeomni.780420.xyz:17777/api/tvbox/source/2097848346373787648?token=banye666
 - 站点ccf2 → https://apiyutu.com/api.php/provide/vod
+- 优汐(网盘搜索) → csp_UuSs
+- Bookan[cat] → ./cat/MyCatBookan.js
 - 童趣[cat] → ./cat/boosj_open.js
 - 贝乐虎[cat] → ./cat/ubestkid_open.js
-- 优汐(网盘搜索) → csp_UuSs
-- ┃至臻┃4K → csp_PanCms
-- Bookan[cat] → ./cat/MyCatBookan.js
-- ┃简搜┃4K → csp_JianSou
-- ┃花卷┃4K → csp_HjZhenCai
-- ┃厂长┃秒播 → csp_Cz4k
-- ┃剧透┃4K → csp_Star2
-- ┃影侠┃影视 → csp_DyXia
-- ┃金牌┃秒播 → csp_JinPai
-- ┃杜北┃秒播 → csp_Dubk
-- ┃玩偶┃4K → csp_WoggSite
 - 兔小贝[cat] → ./cat/tuxiaobei_open.js
-- 大马猴丨弹幕 → csp_AppMH
-- 河马｜短剧合集 → csp_HemaDJ
-- 轮回｜DJ音乐 → csp_Djlh
-- 世界｜听书资源 → csp_TingShijie
+- 移动｜4K弹幕 → csp_PanWebSharePT
 - 兄弟｜网盘搜索 → csp_XiongdiPan
 - 米搜｜网盘搜索 → csp_MiSou
 - 鬼鬼｜网盘搜索 → csp_GuiGui
 - 音海丨网盘搜索 → csp_JuheSo
 - 天翼｜网盘搜索 → csp_TianYiSo
 - 光鸭｜社区搜索 → ./py/光鸭社区.py
-- 双子星丨动漫秒播 → csp_lzxwApp
-- 围观｜短剧合集 → csp_WeiguanDJ
-- 人人｜4K弹幕 → csp_RenRen
-- 山楂丨免扫 → csp_PianKu8
-- 好看｜短剧合集 → csp_HKDJ
-- 移动｜4K弹幕 → csp_PanWebSharePT
-- 甜圈｜短剧合集 → ./py/甜圈短剧.py
-- 飞鱼丨免扫 → csp_Feiyu
 - 漫国丨动漫资源 → csp_AppSy
+- 人人｜4K弹幕 → csp_RenRen
+- 甜圈｜短剧合集 → ./py/甜圈短剧.py
+- 轮回｜DJ音乐 → csp_Djlh
+- 河马｜短剧合集 → csp_HemaDJ
+- 围观｜短剧合集 → csp_WeiguanDJ
+- 双子星丨动漫秒播 → csp_lzxwApp
+- 好看｜短剧合集 → csp_HKDJ
+- 世界｜听书资源 → csp_TingShijie
 - Webhome丨玩偶聚合 → csp_Nostr
-- 大师兄(XPF) → csp_XPathFilter
-- 影视|荐片[js] → ./ext/drpy2.min.js
 - 站点6446 → csp_Duanjuw
+- 影视|荐片[js] → ./ext/drpy2.min.js
+- 大师兄(XPF) → csp_XPathFilter
 - 公众号┃宝盒资源 → csp_TgDouban
-- 我的┃网盘 → csp_PanShare
-- PG┃豆瓣 → csp_PgDouban
-- 盘Ta┃YD → csp_Panta91
-- 彼心┃网盘 → csp_BixBiy
 - K┃Fox → csp_Wofox
 - K┃指南 → csp_Xxzn
 - 雷鲸┃网盘 → csp_Leijing
@@ -115,31 +104,89 @@
 - 短剧┃AI → csp_DuanJuCen
 - 金牌┃APP → csp_AppMuou
 - 森林┃App → csp_Hmys
+- 我的┃网盘 → csp_PanShare
+- 盘Ta┃YD → csp_Panta91
+- 彼心┃网盘 → csp_BixBiy
+- PG┃豆瓣 → csp_PgDouban
 - 摔跤┃体育 → csp_ShuaiJiao
+- 初忆┃河豚4K → csp_Hetun
+- 初忆┃影探4K → csp_Yingtan
+- 初忆┃天堂4K → csp_Tiantang
+- 初忆┃半月4K → csp_BanYue4K
+- 初忆┃秒看4K → csp_MiaoKan4K
+- 初忆┃木偶4K → csp_MuOu4K
+- 初忆┃4K聚合 → csp_Kishuto
+- 初忆┃官方聚合 → csp_WuPingTai
+- 初忆┃BD影视 → csp_BDYS
+- 初忆┃嘀嗒影视 → csp_Didahd
+- 初忆┃网飞猫 → csp_Ncat
+- 初忆┃华数 → csp_Huasu
+- 初忆┃新6V → csp_Xin6v
+- 初忆┃极速追剧 → csp_JiSuZhuiJu
+- 初忆┃毒舌电影 → csp_DuShe
+- 初忆┃ZIP0 → csp_Zip0
+- 初忆┃4KMP → csp_FourKMP
+- 初忆┃枫叶4K → csp_Fengqi4K
+- 初忆┃关于 → csp_About
+- 初忆┃4K影视 → csp_SiKv4K
+- 初忆┃魔方4K → csp_Mofang4K
+- 初忆┃片帝4K → csp_Piandi
+- 初忆┃鱼塘影视 → csp_Yutang
+- 初忆┃农民影视 → csp_NongMin
+- 初忆┃红果短剧2 → csp_HongGuoBak
+- 初忆┃华谊影视 → csp_HuaYi
+- 初忆┃洛雪TV → csp_LuoXueTV
+- 初忆┃新视讯 → csp_XinShiXun
+- 初忆┃MiFun动漫 → csp_MiFun
+- 初忆┃电影猎手 → csp_MovieHunter
+- 初忆┃GiriGiri爱动漫 → csp_Girigiri
+- 初忆┃奈飞工厂 → csp_Nfgc
+- 初忆┃袋鼠影视 → csp_DaiShu
+- 初忆┃追剧达人 → csp_Zjdr
+- 初忆┃特狗影视 → csp_Tegou
+- 初忆┃热剧TV → csp_ReJuTV
+- 初忆┃看看鸭 → csp_KanKanYa
+- 初忆┃云播 → csp_YunBo
+- 初忆┃小鸡看看 → csp_Xiaoji
+- 初忆┃动漫巴士 → csp_DongManBaShi
+- 初忆┃映像星球 → csp_YingXiang
+- 初忆┃网飞TV → csp_WfTV
+- 初忆┃稀饭动漫 → csp_Xifan
+- 初忆┃歪比巴卜 → csp_WaBiBaBu
+- 初忆┃高清点播 → csp_HQDianBo
+- 初忆┃看剧AI → csp_KanjuAI
+- 初忆┃独播库 → csp_Dbku
+- 初忆┃瓜子影视 → csp_GZ
+- MUSIC音乐┃刺桐 → csp_Music
+- 初忆┃云帧享 → csp_YunZhenXiang
+- 初忆┃小苹果 → csp_Xpg
+- 初忆┃金牌影视 → csp_JBD
+- 初忆┃七味 → csp_QiWei
+- 初忆┃K1影院 → csp_Hellosht
+- 初忆┃多多影视 → csp_DuoDuo
+- 初忆┃布布 → csp_BuBu
+- 初忆┃4K动漫 → csp_AgeKKK
+- 初忆┃Y5影院 → csp_Y5
+- 初忆┃大师兄影视 → csp_DsxApp
+- 初忆┃大米星球 → csp_Dmxq
+- 初忆┃囧次元 → csp_JiongCiYuan
+- 初忆┃橘汁影视 → csp_JuZhi
 
 ## 直播仓收录站点（3）
 
 - 央视[cat] → ./cat/cntv_open.js
-- ｜体育直播 → csp_919TY
 - 咖啡丨体育直播 → csp_KafeiTY
+- ｜体育直播 → csp_919TY
 
 
-## 写入前丢弃的非 http 站点（54）
+## 写入前丢弃的非 http 站点（104）
 
 - ./cat/MyCatBookan.js
 - csp_Wofox
 - csp_Xxzn
+- csp_Music
 - csp_PgDouban
 - csp_Nostr
-- csp_Star2
-- csp_Cz4k
-- csp_DyXia
-- csp_Dubk
-- csp_WoggSite
-- csp_JianSou
-- csp_PanCms
-- csp_HjZhenCai
-- csp_JinPai
 - csp_TingShijie
 - csp_RenRen
 - csp_UuSs
@@ -147,32 +194,40 @@
 - ./py/光鸭社区.py
 - ./cat/tuxiaobei_open.js
 - csp_TgDouban
-- csp_lzxwApp
-- csp_WeiguanDJ
-- csp_XPathFilter
-- csp_AppMH
-- csp_TianYiSo
-- csp_HKDJ
-- csp_PianKu8
-- ./ext/drpy2.min.js
-- csp_BixBiy
-- csp_PanShare
-- csp_ShuaiJiao
-- csp_Hmys
-- csp_YHDM
-- csp_HemaDJ
-- csp_AppSy
-- ./py/甜圈短剧.py
-- csp_Panta91
-- csp_DuanJuCen
-- csp_DuanJu
-- csp_PanWebSharePT
-- csp_Duanjuw
-- ./cat/boosj_open.js
-- csp_MiSou
-- ./cat/ubestkid_open.js
-- csp_Djlh
-- csp_AppMuou
-- csp_Leijing
-- csp_JuheSo
-- csp_Feiyu
+- csp_FourKMP
+- csp_AgeKKK
+- csp_SiKv4K
+- csp_Kishuto
+- csp_BDYS
+- csp_Girigiri
+- csp_Hellosht
+- csp_MiFun
+- csp_Y5
+- csp_Zip0
+- csp_QiWei
+- csp_YunZhenXiang
+- csp_YunBo
+- csp_About
+- csp_NongMin
+- csp_DongManBaShi
+- csp_BanYue4K
+- csp_Huasu
+- csp_HuaYi
+- csp_Didahd
+- csp_JiongCiYuan
+- csp_DuoDuo
+- csp_DsxApp
+- csp_Dmxq
+- csp_Tiantang
+- csp_Nfgc
+- csp_WuPingTai
+- csp_Xpg
+- csp_Xiaoji
+- csp_BuBu
+- csp_Yingtan
+- csp_Xin6v
+- csp_XinShiXun
+- csp_YingXiang
+- csp_MuOu4K
+- csp_JiSuZhuiJu
+- csp_Fengqi4K
