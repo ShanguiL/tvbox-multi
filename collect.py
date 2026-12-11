@@ -362,22 +362,34 @@ def load_cn_reachable(outdir):
         return {}
 
 
-def cn_ok(api, cn_reachable):
-    """api 的主机若在清单里且标记为不可达，则剔除（用户不开 VPN 时点不开的源）。"""
+def cn_state(api, cn_reachable):
+    """返回该 api 主机在国内的连通状态：
+    "direct" = 国内直连可用；"vpn" = 国内不通但海外可用（需翻墙）；None = 未知/全球失效。
+    只有全球都打不通的才剔除，海外活着的全部保留（仅标注）。"""
     if not cn_reachable:
-        return True
+        return None
     try:
         host = urllib.parse.urlsplit(api).netloc.lower()
     except Exception:
-        return True
+        return None
     for u, v in cn_reachable.items():
         try:
             h = urllib.parse.urlsplit(u).netloc.lower()
         except Exception:
             continue
-        if h == host and not (v.get("code") == 200):
-            return False
-    return True
+        if h == host:
+            return "direct" if v.get("code") == 200 else "vpn"
+    return None
+
+
+def cn_tag(api, cn_reachable):
+    """写进产物的中文可达性标签。"""
+    st = cn_state(api, cn_reachable)
+    if st == "direct":
+        return "直连"
+    if st == "vpn":
+        return "需翻墙"
+    return ""
 
 
 SITE_INFO = {}
@@ -500,8 +512,6 @@ def main():
                     jar = str(sub.get("spider") or "") if isinstance(sub, dict) else ""
                     for s in extract_sites(sub):
                         api = normalize_url(str(s.get("api") or ""))
-                        if api and not cn_ok(api, cn_reachable):
-                            continue
                         if api and api not in sites:
                             s = dict(s)
                             if not s.get("key"):
@@ -521,8 +531,6 @@ def main():
                 jar = str(cfg.get("spider") or "") if isinstance(cfg, dict) else ""
                 for s in extract_sites(cfg):
                     api = normalize_url(str(s.get("api") or ""))
-                    if api and not cn_ok(api, cn_reachable):
-                        continue
                     if api and api not in sites:
                         s = dict(s)
                         if not s.get("key"):
@@ -662,6 +670,9 @@ def main():
         nm = clean_name(str(s.get("name") or s.get("key") or "站"))
         if len(nm) <= 3 or nm in GENERIC:
             nm = "站点" + hashlib.md5(api.encode()).hexdigest()[:4]
+        tag = cn_tag(api, cn_reachable)
+        if tag:
+            nm = nm + "（" + tag + "）"
         st["name"] = nm
         buckets[classify(st, live=False)].append(st)
 
@@ -675,6 +686,11 @@ def main():
         live_extra = []
         if bucket == "live":
             live_extra = sorted(live_alive, key=lambda l: str(l.get("name") or ""))
+            for l in live_extra:
+                t3 = cn_tag(str(l.get("url") or ""), cn_reachable)
+                if t3:
+                    l["cn"] = t3
+                    l["name"] = (str(l.get("name") or "") + "（" + t3 + "）")
         data = {"name": f"{title}·{len(bucket_list)}站" + (f"/{len(live_extra)}直播源" if live_extra else "")}
         site_out = []
         jars = Counter()
@@ -685,6 +701,9 @@ def main():
                 continue
             item = {k: st[k] for k in BK if k in st}
             item["api"] = api
+            t2 = cn_tag(api, cn_reachable)
+            if t2:
+                item["cn"] = t2
             item.setdefault("searchable", True)
             item.setdefault("quickSearch", True)
             nm = clean_name(str(item.get("name") or "")) or "站点"
