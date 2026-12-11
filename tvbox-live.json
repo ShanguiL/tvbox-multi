@@ -1,93 +1,72 @@
 {
  "name": "直播仓·2站/11直播源",
+ "sites": [],
  "lives": [
   {
    "name": "mlzlzj（直连）",
    "url": "https://raw.githubusercontent.com/mlzlzj/TV/main/output/result.m3u",
    "type": 0,
-   "epg": "",
-   "tv": 421,
-   "ch": 0
+   "epg": ""
   },
   {
    "name": "Guovin（直连）",
    "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
    "type": 0,
-   "epg": "",
-   "tv": 313,
-   "ch": 0
+   "epg": ""
   },
   {
    "name": "自动聚合直播",
    "url": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/live.m3u",
    "type": 0,
-   "epg": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/epg.xml",
-   "tv": 306,
-   "ch": 0
+   "epg": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/epg.xml"
   },
   {
    "name": "suxuang（直连）",
    "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
    "type": 0,
-   "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
-   "tv": 220,
-   "ch": 0
+   "epg": "https://epg.112114.xyz/?ch={name}&date={date}"
   },
   {
    "name": "live（直连）",
    "url": "https://urlzf.zone.id/iptv-api/output/user_result.m3u",
    "type": 0,
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-   "tv": 166,
-   "ch": 0
+   "epg": "http://epg.112114.xyz/?ch={name}&date={date}"
   },
   {
    "name": "cntv",
    "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u",
    "type": 0,
-   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
-   "tv": 145,
-   "ch": 0
+   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
   },
   {
    "name": "zbds",
    "url": "https://live.zbds.top/tv/iptv4.m3u",
    "type": 0,
-   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
-   "tv": 139,
-   "ch": 0
+   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
   },
   {
    "name": "江苏移动",
    "url": "https://gitee.com/fuleishu/fulei/raw/master/zhiboceshi/ceshi1.txt",
    "type": 0,
-   "epg": "https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz",
-   "tv": 96,
-   "ch": 0
+   "epg": "https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz"
   },
   {
    "name": "②备用·国内加速镜像（直连）",
    "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
    "type": 0,
-   "epg": "",
-   "tv": 69,
-   "ch": 0
+   "epg": ""
   },
   {
    "name": "范明明•ipv6",
    "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
    "type": 0,
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
-   "tv": 65,
-   "ch": 0
+   "epg": "http://epg.112114.xyz/?ch={name}&date={date}"
   },
   {
    "name": "LIVE_fan（直连）",
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/main/tv.m3u",
    "type": 0,
-   "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
-   "tv": 58,
-   "ch": 0
+   "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}"
   }
  ]
 }
