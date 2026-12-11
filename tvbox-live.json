@@ -1,11 +1,20 @@
 {
- "name": "直播仓·1站/11直播源",
+ "name": "直播仓·2站/12直播源",
  "sites": [],
  "lives": [
   {
    "name": "Guovin（直连）",
    "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
    "type": 0,
+   "cn": "直连"
+  },
+  {
+   "name": "LIVE_fan（直连）",
+   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/main/tv.m3u",
+   "type": 0,
+   "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
+   "logo": "https://live.fanmingming.com/tv/{name}.png",
+   "playerType": 1,
    "cn": "直连"
   },
   {
@@ -59,20 +68,16 @@
    "cn": "直连"
   },
   {
-   "name": "zbds",
-   "url": "https://live.zbds.top/tv/iptv4.m3u",
-   "type": 0,
-   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
-   "logo": "https://logo.wyfc.qzz.io/{name}.png",
-   "ua": "okhttp/3.8.1",
-   "timeout": 20,
-   "playerType": 1
-  },
-  {
    "name": "②备用·国内加速镜像（直连）",
    "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
    "type": 0,
    "playerType": 1,
+   "cn": "直连"
+  },
+  {
+   "name": "直播M3U（直连）",
+   "url": "https://live.hacks.tools/tv/iptv4.m3u",
+   "type": 0,
    "cn": "直连"
   },
   {
