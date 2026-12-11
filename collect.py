@@ -727,7 +727,9 @@ def main():
             if st.get("__jar"):
                 jars[st["__jar"]] += 1
             site_out.append(item)
-        body = {"sites": site_out}
+        body = {}
+        if site_out:
+            body["sites"] = site_out
         if jars:
             body["spider"] = jars.most_common(1)[0][0]
         if live_extra:
