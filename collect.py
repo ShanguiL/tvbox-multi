@@ -747,8 +747,6 @@ def main():
             r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰|TV", n, re.I))
     cands.sort(key=lambda x: -x.get("_tv", 0))
     cands = cands[:15]
-    for ent in cands:
-        ent.pop("_tv", None)
     kept_sig = []
     for ent in cands:
         if any(jaccard(ent["_n"], s) >= 0.8 for s in kept_sig):
@@ -786,7 +784,8 @@ def main():
         live_groups = []
         if bucket == "live":
             # TaoBox 的 lives 结构：[{"group": "组名", "channels": [{name, urls:[...], epg, logo, ...}]}]
-            for ent in sorted(live_alive, key=lambda l: str(l.get("name") or "")):
+            # App 只取 lives[0]，所以第一条必须是电视频道最多的源
+            for ent in sorted(live_alive, key=lambda l: (-l.get("_tv", 0), str(l.get("name") or ""))):
                 gname = strip_cn_mark(str(ent.get("name") or "直播源"))
                 t3 = cn_tag(str(ent.get("url") or ""), cn_reachable)
                 if t3:
