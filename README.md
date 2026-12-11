@@ -19,14 +19,20 @@
 ### 原始直链（短链失效时的兜底，内容与短链一致）
 
 ```
-多仓入口  https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-multi-repo.json
-影视仓    https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-video.json
-直播仓    https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-live.json
-全量      https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-all.json
+多仓入口  https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-multi-repo.json
+影视仓    https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-video.json
+直播仓    https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-live.json
+全量      https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-all.json
+```
+
+直连备选（不走加速）：
+```
+https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/<同名文件>
 ```
 
 > 短链指向 `@main` 分支的内容，**每周更新后短链自动就是新内容，无需重建**。
-> 订阅地址本身（raw.githubusercontent）在国内无需 VPN 即可访问（实测 0.36~0.53s，永远是最新内容），
+> 订阅地址走 `v6.gh-proxy.org` 加速（国内实测 0.64~3.0s，内容与源一致且是最新），
+> 直连 raw 也可（0.36~0.53s），
 > 打不开的是**源站**，所以下面才要标「直连 / 需翻墙」。
 
 ---
@@ -120,11 +126,12 @@
 
 1. **沙箱绝对不要跑全量 `collect.py`** —— 内存不够，跑 30 分钟会被 OOM kill（`signal 9`）。
    采集一律交给 Actions；本地只跑 `--entries-limit` 小样本验证。
-2. **分发地址用 `raw.githubusercontent.com`，不要用 jsDelivr**。
-   jsDelivr 对 `@main` 分支的缓存**不认 query 参数**，`purge` 还有频控（返回 `throttled:true`，重置要 ~54 分钟），
-   导致订阅端长期读到旧内容。raw 国内实测 0.36~0.53s 且永远是最新。
+2. **分发地址用 `v6.gh-proxy.org` 加速**（当前设置），直连备选用 `raw.githubusercontent.com`。
+   **不要用 jsDelivr** —— 它对 `@main` 分支的缓存**不认 query 参数**，`purge` 还有频控
+   （返回 `throttled:true`，重置要 ~54 分钟），导致订阅端长期读到旧内容。
+   实测：v6 加速 0.64~3.0s / raw 直连 0.36~0.53s / fastly.jsdelivr 0.78s 但会读旧缓存。
 3. **短链指向 `@main` 分支的原始地址** —— 仓库更新后短链自动指向新内容，不用重建。
-   换分发地址（如 jsDelivr → raw）时**必须重新生成短链**，否则指向的还是旧地址。
+   换分发地址（如 jsDelivr → raw → v6 加速）时**必须重新生成短链**，否则指向的还是旧地址。
 4. **EdgeOne 每个 project 只能有一个部署** —— 跨项目部署前必须确认 `ProjectId` 归属。
    （曾把短链项目误部署到 danmu 项目导致 danmu 404，用 `git clone ShanguiL/danmu_api` 重新部署才恢复。）
 5. **短链服务要选返回 301→JSON 的**（tinyurl / is.gd 可用）。
