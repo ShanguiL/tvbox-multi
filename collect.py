@@ -840,8 +840,9 @@ def main():
                 jars[st["__jar"]] += 1
             site_out.append(item)
         body = {}
-        if site_out:
-            body["sites"] = site_out
+        # 保留 sites 键（即使是空数组）：缺失时 App 会把直播仓误判为多仓清单，
+        # 导致跟随点播源时取不到 lives（7:26 能播版本就是带空 sites 的）
+        body["sites"] = site_out
         if jars:
             body["spider"] = jars.most_common(1)[0][0]
         if live_extra:
