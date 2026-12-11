@@ -351,6 +351,35 @@ def load_prev(outdir):
     return ps, pl
 
 
+def load_cn_reachable(outdir):
+    """读取国内直连可达性清单（手机无 VPN 实测产出）。缺失则不过滤。"""
+    p = os.path.join(outdir, "cn-reachable.json")
+    try:
+        with open(p, encoding="utf-8") as f:
+            d = json.load(f)
+        return d.get("results", {}) or {}
+    except Exception:
+        return {}
+
+
+def cn_ok(api, cn_reachable):
+    """api 的主机若在清单里且标记为不可达，则剔除（用户不开 VPN 时点不开的源）。"""
+    if not cn_reachable:
+        return True
+    try:
+        host = urllib.parse.urlsplit(api).netloc.lower()
+    except Exception:
+        return True
+    for u, v in cn_reachable.items():
+        try:
+            h = urllib.parse.urlsplit(u).netloc.lower()
+        except Exception:
+            continue
+        if h == host and not (v.get("code") == 200):
+            return False
+    return True
+
+
 SITE_INFO = {}
 
 
@@ -421,6 +450,7 @@ def main():
 
     with open(args.config, encoding="utf-8") as f:
         cfg_all = json.load(f)
+    cn_reachable = load_cn_reachable(args.out)
     entries = []
     for it in cfg_all.get("upstreams", []) + cfg_all.get("directs", []):
         entries.append((clean_name(str(it.get("name") or "源")), normalize_url(it["url"])))
@@ -470,6 +500,8 @@ def main():
                     jar = str(sub.get("spider") or "") if isinstance(sub, dict) else ""
                     for s in extract_sites(sub):
                         api = normalize_url(str(s.get("api") or ""))
+                        if api and not cn_ok(api, cn_reachable):
+                            continue
                         if api and api not in sites:
                             s = dict(s)
                             if not s.get("key"):
@@ -489,6 +521,8 @@ def main():
                 jar = str(cfg.get("spider") or "") if isinstance(cfg, dict) else ""
                 for s in extract_sites(cfg):
                     api = normalize_url(str(s.get("api") or ""))
+                    if api and not cn_ok(api, cn_reachable):
+                        continue
                     if api and api not in sites:
                         s = dict(s)
                         if not s.get("key"):
