@@ -803,7 +803,8 @@ def main():
                     # App 走本地代理 127.0.0.1:9978/proxy?do=live&type=txt&ext=<base64> 拉取并解析。
                     # group/channels 内嵌结构只在 loadLives() 路径用，直播配置不读它。
                     live_extra.append({"name": gname, "url": ent.get("url") or "",
-                                       "type": 0, "epg": ent.get("epg") or ""})
+                                       "type": 0, "epg": ent.get("epg") or "",
+                                       "tv": ent.get("_tv", 0), "ch": len(ent.get("_n") or [])})
                     live_groups.append({"group": gname, "channels": chans})
         data = {"name": f"{title}·{len(bucket_list)}站" + (f"/{len(live_extra)}直播源" if live_extra else "")}
         site_out = []
