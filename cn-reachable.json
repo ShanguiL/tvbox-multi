@@ -213,7 +213,47 @@
   "https://sdzyapi.com/api.php/provide/vod/?ac=list": {
    "code": 200,
    "t": 0.92
+  },
+  "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u": {
+   "code": 200,
+   "t": 1.45
+  },
+  "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/refs/heads/main/tv.m3u": {
+   "code": 200,
+   "t": 0.76
+  },
+  "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u": {
+   "code": 200,
+   "t": 1.07
+  },
+  "https://epg.pw/test_channels.m3u": {
+   "code": 200,
+   "t": 4.55
+  },
+  "https://urlzf.zone.id/iptv-api/output/user_result.m3u": {
+   "code": 200,
+   "t": 2.88
+  },
+  "https://raw.githubusercontent.com/mlzlzj/TV/main/output/result.m3u": {
+   "code": 200,
+   "t": 1.52
+  },
+  "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u": {
+   "code": 200,
+   "t": 1.32
+  },
+  "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u": {
+   "code": 200,
+   "t": 0.68
+  },
+  "https://live.hacks.tools/tv/iptv4.m3u": {
+   "code": 200,
+   "t": 1.35
+  },
+  "https://z.szyyds.cn/iptv": {
+   "code": 0,
+   "t": 0.22
   }
  },
- "note": "code!=200 的源已从产物中剔除；其中 api.zuidapi.com / slapibf.com / apiyutu.com 为仅国内不通(海外可访问)，其余为源站全球失效"
+ "note": "code!=200 视为国内不可直连；若该源海外可访问则标注\"需翻墙\"并保留，只有全球都失效才剔除。实测于手机关闭 VPN 的国内移动网络。"
 }
