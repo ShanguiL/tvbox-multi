@@ -213,7 +213,8 @@ def check_site(api, timeout=8):
     return False, "bad-json", []
 
 
-TV_CH = re.compile(r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰|TV", re.I)
+# 电视类频道识别：与线上复核脚本保持一致（不含裸 TV，避免英文名误命中）
+TV_CH = re.compile(r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰", re.I)
 
 
 def parse_m3u_channels(body, limit=400):
@@ -743,8 +744,7 @@ def main():
                     ent["_channels"] = channels
                     cands.append(ent)
     for ent in cands:
-        ent["_tv"] = sum(1 for n in ent.get("_n") or [] if re.search(
-            r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰|TV", n, re.I))
+        ent["_tv"] = sum(1 for n in ent.get("_n") or [] if TV_CH.search(n))
     cands.sort(key=lambda x: -x.get("_tv", 0))
     cands = cands[:15]
     kept_sig = []
