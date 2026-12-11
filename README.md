@@ -11,10 +11,10 @@
 
 | 用途 | 短链 | 说明 |
 |---|---|---|
-| **多仓入口** | https://tinyurl.com/2daqxyct | 一个订阅 = 影视仓 + 直播仓，自动展开 |
-| 影视仓 | https://tinyurl.com/28p52m3q | 影视站点配置 |
-| 直播仓 | https://tinyurl.com/24shwehb | 直播源（`lives`，导入即出现在直播页） |
-| 全量单文件 | https://tinyurl.com/2czw7c73 | 影视 + 直播源合并在一个文件 |
+| **多仓入口** | https://tinyurl.com/2aoa276w | 一个订阅 = 影视仓 + 直播仓，自动展开 |
+| 影视仓 | https://tinyurl.com/2atere3q | 影视站点配置 |
+| 直播仓 | https://tinyurl.com/29rnuhxh | 直播源（`lives`，导入即出现在直播页） |
+| 全量单文件 | https://tinyurl.com/27ywfetp | 影视 + 直播源合并在一个文件 |
 
 ### 原始直链（短链失效时的兜底，内容与短链一致）
 
