@@ -756,10 +756,15 @@ def main():
     # 备选：raw.githubusercontent（0.36~0.53s，永不缓存）、
     #       fastly.jsdelivr.net（0.78s，但对 @main 分支缓存不认 query、purge 有频控，会读到旧内容）。
     base = "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/"
+    # 多仓入口：第一个条目就是「全量仓」(含 sites + lives)，
+    # 这样填一条订阅 = 影视站点 + 直播源 一次到位；
+    # 后面再附影视仓/直播仓两个单仓，方便分开订阅。
     multi = {"urls": [
-        {"name": f"{t}·{counts[b][0]}站" + (f"/{counts[b][1]}直播源" if counts[b][1] else ""),
-         "url": base + f"tvbox-{b}.json"}
-        for b, t in (("video", "影视仓"), ("live", "直播仓"))]}
+        {"name": f"全量仓·{counts['video'][0]}站/{counts['live'][1]}直播源",
+         "url": base + "tvbox-all.json"},
+        {"name": f"影视仓·{counts['video'][0]}站", "url": base + "tvbox-video.json"},
+        {"name": f"直播仓·{counts['live'][1]}直播源", "url": base + "tvbox-live.json"},
+    ]}
     with open(os.path.join(outdir, "tvbox-multi-repo.json"), "w", encoding="utf-8") as f:
         json.dump(multi, f, ensure_ascii=False, indent=1)
     print(f"[collect] wrote video={counts['video'][0]} live={counts['live']}", flush=True)
