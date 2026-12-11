@@ -3,70 +3,80 @@
  "sites": [],
  "lives": [
   {
-   "name": "Guovin",
+   "name": "Guovin（直连）",
    "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
-   "type": 0
+   "type": 0,
+   "cn": "直连"
   },
   {
-   "name": "LIVE",
+   "name": "LIVE（直连）",
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/refs/heads/main/tv.m3u",
    "type": 0,
    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
    "logo": "https://live.fanmingming.com/tv/{name}.png",
-   "playerType": 1
+   "playerType": 1,
+   "cn": "直连"
   },
   {
-   "name": "gambiarras",
+   "name": "gambiarras（直连）",
    "url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u",
-   "type": 0
+   "type": 0,
+   "cn": "直连"
   },
   {
-   "name": "live",
+   "name": "live（直连）",
    "url": "https://epg.pw/test_channels.m3u",
    "type": 0,
    "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
    "logo": "https://logo.wyfc.qzz.io/{name}.png",
    "ua": "okhttp/3.8.1",
    "timeout": 20,
-   "playerType": 1
+   "playerType": 1,
+   "cn": "直连"
   },
   {
-   "name": "live",
+   "name": "live（直连）",
    "url": "https://urlzf.zone.id/iptv-api/output/user_result.m3u",
    "type": 0,
    "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
    "logo": "https://live.fanmingming.com/tv/{name}.png",
-   "playerType": 2
+   "playerType": 2,
+   "cn": "直连"
   },
   {
-   "name": "mlzlzj",
+   "name": "mlzlzj（直连）",
    "url": "https://raw.githubusercontent.com/mlzlzj/TV/main/output/result.m3u",
-   "type": 0
+   "type": 0,
+   "cn": "直连"
   },
   {
-   "name": "suxuang",
+   "name": "suxuang（直连）",
    "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
    "type": 0,
    "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
+   "logo": "https://epg.112114.xyz/logo/{name}.png",
+   "cn": "直连"
   },
   {
-   "name": "①家里电视·移动内网极速",
-   "url": "https://anbola.github.io/tvbox/lives/main.m3u",
+   "name": "②备用·国内加速镜像（直连）",
+   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
    "type": 0,
-   "playerType": 1
+   "playerType": 1,
+   "cn": "直连"
   },
   {
-   "name": "直播M3U",
+   "name": "直播M3U（直连）",
    "url": "https://live.hacks.tools/tv/iptv4.m3u",
-   "type": 0
+   "type": 0,
+   "cn": "直连"
   },
   {
-   "name": "自动更新",
+   "name": "自动更新（需翻墙）",
    "url": "https://z.szyyds.cn/iptv",
    "type": 0,
    "timeout": 10,
-   "playerType": 2
+   "playerType": 2,
+   "cn": "需翻墙"
   },
   {
    "name": "自动聚合直播",

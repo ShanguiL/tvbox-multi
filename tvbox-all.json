@@ -1,5 +1,5 @@
 {
- "name": "全量仓·72站/11直播源",
+ "name": "全量仓·82站/11直播源",
  "sites": [
   {
    "key": "155zy.com",
@@ -58,14 +58,22 @@
    "cn": "直连"
   },
   {
-   "key": "csp_xml_ikun",
-   "name": "ikun资源（需翻墙）",
+   "key": "ikun",
+   "name": "ikun（需翻墙）",
    "type": 1,
-   "api": "https://ikunzyapi.com/api.php/provide/vod/from/ikm3u8/at/json",
+   "api": "https://ikunzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "cn": "需翻墙",
+   "quickSearch": true
+  },
+  {
+   "key": "s001",
+   "name": "zyzz资源新",
+   "type": 1,
+   "api": "https://360zyzz.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1,
-   "filterable": 1,
-   "cn": "需翻墙"
+   "filterable": 1
   },
   {
    "key": "Inliang-036",
@@ -115,6 +123,15 @@
    "quickSearch": 1,
    "filterable": 1,
    "cn": "直连"
+  },
+  {
+   "key": "TVBoxORG-003",
+   "name": "【TVBoxORG】┃天堂┃资源·1号VIP源",
+   "type": 1,
+   "api": "https://api.dyttcj.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "TVBoxORG-004",
@@ -174,6 +191,16 @@
    "cn": "需翻墙"
   },
   {
+   "key": "cms_bfe3ee93",
+   "name": "光速资源6dc1（直连）",
+   "type": 1,
+   "api": "https://api.guangsuapi.com/api.php/provide/vod/?ac=detail",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "cn": "直连"
+  },
+  {
    "key": "csp_xml_光速",
    "name": "光速资源（直连）",
    "type": 1,
@@ -202,6 +229,15 @@
    "filterable": 0,
    "cn": "直连",
    "quickSearch": true
+  },
+  {
+   "key": "如意资源",
+   "name": "分享如意",
+   "type": 1,
+   "api": "https://cj.rycjapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "spider_2097848346373787648",
@@ -299,6 +335,15 @@
    "quickSearch": true
   },
   {
+   "key": "率率",
+   "name": "影视|率率[直连]（需翻墙）",
+   "type": 1,
+   "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "cn": "需翻墙"
+  },
+  {
    "key": "xkyk_4k_pan",
    "name": "影视•星光4K[直连]",
    "type": 1,
@@ -306,14 +351,6 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
-  },
-  {
-   "key": "tim_xlzy",
-   "name": "新浪秒播[557ms]",
-   "type": 1,
-   "api": "https://api.xinlangapi.com/xinlangapi.php/provide/vod/from/xlm3u8",
-   "searchable": 1,
-   "quickSearch": 1
   },
   {
    "key": "csp_xml_新浪",
@@ -335,6 +372,25 @@
    "cn": "直连"
   },
   {
+   "key": "live043",
+   "name": "无广1线(非凡)",
+   "type": 1,
+   "api": "https://yonghu.ffzyapi8.com/api.php/provide/vod/from/ffm3u8/at/json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "电影天堂-4",
+   "name": "无广┃[采集]（需翻墙）",
+   "type": 1,
+   "api": "https://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/json/?ac=list",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 0,
+   "cn": "需翻墙"
+  },
+  {
    "key": "暴风影视",
    "name": "暴风影视",
    "type": 1,
@@ -354,15 +410,6 @@
    "cn": "需翻墙"
   },
   {
-   "key": "live062",
-   "name": "木吉资源",
-   "type": 1,
-   "api": "https://mujiziyuan00.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "jpwwCMS",
    "name": "极品资源",
    "type": 1,
@@ -380,6 +427,16 @@
    "filterable": 1
   },
   {
+   "key": "s056",
+   "name": "极速资源·m3u8备路（需翻墙）",
+   "type": 1,
+   "api": "https://jszyapi.com/api.php/provide/vod/from/jsm3u8",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "cn": "需翻墙"
+  },
+  {
    "key": "bubugao",
    "name": "步步高资源（直连）",
    "type": 1,
@@ -388,6 +445,15 @@
    "quickSearch": 1,
    "filterable": 1,
    "cn": "直连"
+  },
+  {
+   "key": "muji",
+   "name": "母鸡资源",
+   "type": 1,
+   "api": "https://mujiziyuan07.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "huosuapi",
@@ -466,16 +532,6 @@
    "cn": "需翻墙"
   },
   {
-   "key": "极速",
-   "name": "站点13cf（需翻墙）",
-   "type": 1,
-   "api": "https://jszyapi.com/api.php/provide/vod/at/json",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "cn": "需翻墙"
-  },
-  {
    "key": "金鹰",
    "name": "站点2ad9（直连）",
    "type": 1,
@@ -494,6 +550,15 @@
    "cn": "直连"
   },
   {
+   "key": "site_1787075954622",
+   "name": "站点3936",
+   "type": 1,
+   "api": "https://subocj.com/api.php/provide/vod/from/subyun/at/json",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "奶香",
    "name": "站点5ce5（需翻墙）",
    "type": 1,
@@ -502,6 +567,15 @@
    "quickSearch": 1,
    "filterable": 1,
    "cn": "需翻墙"
+  },
+  {
+   "key": "MD",
+   "name": "站点602e",
+   "type": 1,
+   "api": "https://www.mdzyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "虎牙",
@@ -529,6 +603,16 @@
    "searchable": 1,
    "cn": "需翻墙",
    "quickSearch": true
+  },
+  {
+   "key": "电影天堂",
+   "name": "站点7e25（需翻墙）",
+   "type": 1,
+   "api": "https://caiji.dyttzyapi.com/api.php/provide/vod/from/dyttm3u8/at/m3u8",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "cn": "需翻墙"
   },
   {
    "key": "91md",
@@ -568,7 +652,7 @@
    "cn": "需翻墙"
   },
   {
-   "key": "电影天堂",
+   "key": "电影天堂x",
    "name": "站点a758（需翻墙）",
    "type": 1,
    "api": "https://caiji.dyttzyapi.com/api.php/provide/vod",
@@ -576,14 +660,6 @@
    "quickSearch": 0,
    "filterable": 0,
    "cn": "需翻墙"
-  },
-  {
-   "key": "无尽",
-   "name": "站点af40",
-   "type": 1,
-   "api": "https://api.wujinapi.net/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1
   },
   {
    "key": "速播",
@@ -604,6 +680,16 @@
    "cn": "直连"
   },
   {
+   "key": "155",
+   "name": "站点e9e7（直连）",
+   "type": 1,
+   "api": "https://155api.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "cn": "直连"
+  },
+  {
    "key": "n11b",
    "name": "站点f158",
    "type": 1,
@@ -612,13 +698,23 @@
    "quickSearch": true
   },
   {
-   "key": "s076",
-   "name": "索尼资源2",
+   "key": "cms_diyi",
+   "name": "第一资源",
    "type": 1,
-   "api": "https://suonizy.cc/api.php/provide/vod",
+   "api": "https://caiji.diyizy.net/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "suonizy",
+   "name": "索尼资源43c6（直连）",
+   "type": 1,
+   "api": "https://www.hongniuzy2.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "cn": "直连"
   },
   {
    "key": "csp_xml_红牛",
@@ -640,6 +736,15 @@
    "quickSearch": true
   },
   {
+   "key": "量子资源",
+   "name": "量子资源2（需翻墙）",
+   "type": 1,
+   "api": "https://cj.lziapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "cn": "需翻墙"
+  },
+  {
    "key": "csp_xml_闪电资源",
    "name": "闪电资源（直连）",
    "type": 1,
@@ -659,15 +764,6 @@
    "filterable": 1
   },
   {
-   "key": "cms_77791ef6",
-   "name": "魔都资源",
-   "type": 1,
-   "api": "https://www.mdzyapi.com/api.php/provide/vod/?ac=detail",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
-  },
-  {
    "key": "live048",
    "name": "麒麟┃影音",
    "type": 1,
@@ -679,70 +775,80 @@
  ],
  "lives": [
   {
-   "name": "Guovin",
+   "name": "Guovin（直连）",
    "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
-   "type": 0
+   "type": 0,
+   "cn": "直连"
   },
   {
-   "name": "LIVE",
+   "name": "LIVE（直连）",
    "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/refs/heads/main/tv.m3u",
    "type": 0,
    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}",
    "logo": "https://live.fanmingming.com/tv/{name}.png",
-   "playerType": 1
+   "playerType": 1,
+   "cn": "直连"
   },
   {
-   "name": "gambiarras",
+   "name": "gambiarras（直连）",
    "url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u",
-   "type": 0
+   "type": 0,
+   "cn": "直连"
   },
   {
-   "name": "live",
+   "name": "live（直连）",
    "url": "https://epg.pw/test_channels.m3u",
    "type": 0,
    "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}",
    "logo": "https://logo.wyfc.qzz.io/{name}.png",
    "ua": "okhttp/3.8.1",
    "timeout": 20,
-   "playerType": 1
+   "playerType": 1,
+   "cn": "直连"
   },
   {
-   "name": "live",
+   "name": "live（直连）",
    "url": "https://urlzf.zone.id/iptv-api/output/user_result.m3u",
    "type": 0,
    "epg": "http://epg.112114.xyz/?ch={name}&date={date}",
    "logo": "https://live.fanmingming.com/tv/{name}.png",
-   "playerType": 2
+   "playerType": 2,
+   "cn": "直连"
   },
   {
-   "name": "mlzlzj",
+   "name": "mlzlzj（直连）",
    "url": "https://raw.githubusercontent.com/mlzlzj/TV/main/output/result.m3u",
-   "type": 0
+   "type": 0,
+   "cn": "直连"
   },
   {
-   "name": "suxuang",
+   "name": "suxuang（直连）",
    "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
    "type": 0,
    "epg": "https://epg.112114.xyz/?ch={name}&date={date}",
-   "logo": "https://epg.112114.xyz/logo/{name}.png"
+   "logo": "https://epg.112114.xyz/logo/{name}.png",
+   "cn": "直连"
   },
   {
-   "name": "①家里电视·移动内网极速",
-   "url": "https://anbola.github.io/tvbox/lives/main.m3u",
+   "name": "②备用·国内加速镜像（直连）",
+   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
    "type": 0,
-   "playerType": 1
+   "playerType": 1,
+   "cn": "直连"
   },
   {
-   "name": "直播M3U",
+   "name": "直播M3U（直连）",
    "url": "https://live.hacks.tools/tv/iptv4.m3u",
-   "type": 0
+   "type": 0,
+   "cn": "直连"
   },
   {
-   "name": "自动更新",
+   "name": "自动更新（需翻墙）",
    "url": "https://z.szyyds.cn/iptv",
    "type": 0,
    "timeout": 10,
-   "playerType": 2
+   "playerType": 2,
+   "cn": "需翻墙"
   },
   {
    "name": "自动聚合直播",
