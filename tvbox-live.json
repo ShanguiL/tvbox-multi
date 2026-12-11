@@ -63,8 +63,8 @@
    "epg": "http://epg.112114.xyz/?ch={name}&date={date}"
   },
   {
-   "name": "LIVE_fan（直连）",
-   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/main/tv.m3u",
+   "name": "LIVE（直连）",
+   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/refs/heads/main/tv.m3u",
    "type": 0,
    "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}"
   }

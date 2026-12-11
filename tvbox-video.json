@@ -1,5 +1,5 @@
 {
- "name": "影视仓·110站",
+ "name": "影视仓·113站",
  "sites": [
   {
    "key": "OK影视",
@@ -38,15 +38,6 @@
    "cn": "直连"
   },
   {
-   "key": "cmsqlys",
-   "name": "cms_qlys",
-   "type": 1,
-   "api": "https://qlys.cc/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 0
-  },
-  {
    "key": "csp_xml_ikun",
    "name": "ikun资源（需翻墙）",
    "type": 1,
@@ -66,13 +57,14 @@
    "quickSearch": 0
   },
   {
-   "key": "iqiyi",
-   "name": "iqiyi资源",
+   "key": "souav",
+   "name": "souav（需翻墙）",
    "type": 1,
-   "api": "https://www.iqiyizyapi.com/api.php/provide/vod",
+   "api": "https://api.souavzy.vip/api.php/provide/vod/?ac=list",
    "searchable": 1,
    "quickSearch": 1,
-   "filterable": 1
+   "filterable": 1,
+   "cn": "需翻墙"
   },
   {
    "key": "Inliang-010",
@@ -114,16 +106,6 @@
    "cn": "需翻墙"
   },
   {
-   "key": "csp_xml_光速",
-   "name": "光速资源（直连）",
-   "type": 1,
-   "api": "https://api.guangsuapi.com/api.php/provide/vod/from/gsm3u8",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "cn": "直连"
-  },
-  {
    "key": "全民视界",
    "name": "全民┃影视",
    "type": 1,
@@ -159,6 +141,16 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
+  },
+  {
+   "key": "最大资源",
+   "name": "分享最大（需翻墙）",
+   "type": 1,
+   "api": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1,
+   "cn": "需翻墙"
   },
   {
    "key": "spider_2097848346373787648",
@@ -248,6 +240,15 @@
    "filterable": 1
   },
   {
+   "key": "cms_qlys",
+   "name": "宝盒|麒麟┃影音",
+   "type": 1,
+   "api": "https://www.qlys.cc/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "天涯采集",
    "name": "影视|天涯（直连）",
    "type": 1,
@@ -258,13 +259,13 @@
    "cn": "直连"
   },
   {
-   "key": "率率",
-   "name": "影视|率率[直连]（需翻墙）",
+   "key": "极速资源",
+   "name": "影视|极速[直连]（需翻墙）",
    "type": 1,
-   "api": "https://suoniapi.com/api.php/provide/vod/?ac=list",
+   "api": "https://jszyapi.com/api.php/provide/vod/?ac=list",
    "searchable": 1,
-   "quickSearch": 1,
-   "cn": "需翻墙"
+   "cn": "需翻墙",
+   "quickSearch": 0
   },
   {
    "key": "juliang",
@@ -295,6 +296,15 @@
    "filterable": 1
   },
   {
+   "key": "csp_xml_新浪",
+   "name": "新浪资源",
+   "type": 1,
+   "api": "https://api.xinlangapi.com/xinlangapi.php/provide//vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "csp_xml_无尽",
    "name": "无尽资源（直连）",
    "type": 1,
@@ -313,6 +323,15 @@
    "quickSearch": 1,
    "filterable": 1,
    "cn": "需翻墙"
+  },
+  {
+   "key": "木吉资源",
+   "name": "木吉资源",
+   "type": 1,
+   "api": "https://mujiziyuan00.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 0
   },
   {
    "key": "agg_19",
@@ -341,15 +360,6 @@
    "quickSearch": 1,
    "filterable": 1,
    "cn": "直连"
-  },
-  {
-   "key": "muji",
-   "name": "母鸡资源",
-   "type": 1,
-   "api": "https://mujiziyuan07.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
   },
   {
    "key": "huosuapi",
@@ -388,15 +398,6 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 0
-  },
-  {
-   "key": "wsycj",
-   "name": "站点04db",
-   "type": 1,
-   "api": "https://api.wsyzy.net/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
   },
   {
    "key": "索尼",
@@ -471,6 +472,15 @@
    "cn": "直连"
   },
   {
+   "key": "火狐",
+   "name": "站点6643",
+   "type": 1,
+   "api": "https://hhzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 0,
+   "filterable": 1
+  },
+  {
    "key": "360",
    "name": "站点681a（直连）",
    "type": 1,
@@ -518,14 +528,6 @@
    "cn": "需翻墙"
   },
   {
-   "key": "ffy2",
-   "name": "站点9540",
-   "type": 1,
-   "api": "https://ld.69mzf.cn/api.php/provide/vod/?ac=list",
-   "searchable": 0,
-   "quickSearch": 0
-  },
-  {
    "key": "森林专场",
    "name": "站点9fe1（需翻墙）",
    "type": 1,
@@ -534,16 +536,6 @@
    "quickSearch": 1,
    "filterable": 1,
    "cn": "需翻墙"
-  },
-  {
-   "key": "hsys",
-   "name": "站点a56a（直连）",
-   "type": 1,
-   "api": "https://www.heiliaozyapi.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 0,
-   "cn": "直连"
   },
   {
    "key": "电影天堂",
@@ -565,14 +557,6 @@
    "filterable": 0
   },
   {
-   "key": "无尽",
-   "name": "站点af40",
-   "type": 1,
-   "api": "https://api.wujinapi.net/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1
-  },
-  {
    "key": "heihei",
    "name": "站点b9e3（直连）",
    "type": 1,
@@ -581,6 +565,14 @@
    "quickSearch": 1,
    "filterable": 0,
    "cn": "直连"
+  },
+  {
+   "key": "速播",
+   "name": "站点ba84",
+   "type": 1,
+   "api": "https://subocaiji.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "155资源站",
@@ -626,6 +618,15 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1,
+   "cn": "需翻墙"
+  },
+  {
+   "key": "茅台资源",
+   "name": "茅台资源┃刺桐（需翻墙）",
+   "type": 1,
+   "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/josn",
+   "searchable": 1,
+   "quickSearch": 1,
    "cn": "需翻墙"
   },
   {
@@ -681,6 +682,15 @@
    "name": "非凡资源",
    "type": 1,
    "api": "https://cj.ffzyapi.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
+   "key": "agg_44",
+   "name": "黑料资源站",
+   "type": 1,
+   "api": "https://heiliaozyapi.com/api.php/provide/vod",
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
