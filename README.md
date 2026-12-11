@@ -11,10 +11,10 @@
 
 | 用途 | 短链 | 说明 |
 |---|---|---|
-| **多仓入口** | https://tinyurl.com/26zxzywg | 一个订阅 = 影视仓 + 直播仓，自动展开 |
-| 影视仓 | https://tinyurl.com/24424cv2 | 影视站点配置 |
-| 直播仓 | https://tinyurl.com/296z64wg | 直播源（`lives`，导入即出现在直播页） |
-| 全量单文件 | https://tinyurl.com/2xt9lcaa | 影视 + 直播源合并在一个文件 |
+| **多仓入口** | https://tinyurl.com/2daqxyct | 一个订阅 = 影视仓 + 直播仓，自动展开 |
+| 影视仓 | https://tinyurl.com/28p52m3q | 影视站点配置 |
+| 直播仓 | https://tinyurl.com/24shwehb | 直播源（`lives`，导入即出现在直播页） |
+| 全量单文件 | https://tinyurl.com/2czw7c73 | 影视 + 直播源合并在一个文件 |
 
 ### 原始直链（短链失效时的兜底，内容与短链一致）
 
@@ -101,3 +101,57 @@
 - **某个源时好时坏**：源站自己会挂，周更自动剔除；国内不通的会标「需翻墙」
 - **直播源没出现**：确认订阅的是「直播仓」或「全量」（带 `lives` 字段），影视仓不带直播源
 - **想加源**：在 `upstreams.json` 的 `upstreams`（多仓）或 `directs`（单仓直链）里加一行，下轮自动纳入并验证
+
+---
+
+## 八、运行流程与踩坑记录（维护必读）
+
+### 每周自动跑的三个环节
+
+| 环节 | 执行位置 | 说明 |
+|---|---|---|
+| ① 采集 + 探活 + 去重 + 标注 | **GitHub Actions**（`weekly.yml`，周一 03:00 UTC） | 展开到站点级逐条验证 `api?ac=list`，去重三层，标注直连/需翻墙 |
+| ② 国内可达性检测 | **真机**（`check_cn.sh`） | 只有真实国内网络能测出直连/需翻墙；产出 `cn-reachable.json` |
+| ③ 调度 + 缓存刷新 | 手机定时任务「TVBox多仓周更(调度)」周一 10:00 | 只 dispatch + 轮询 + 刷 CDN，**不在沙箱跑采集** |
+
+另有定时任务「TVBox多仓周更汇报」周一 12:00 汇报本周统计。
+
+### 关键坑（都踩过，别再踩）
+
+1. **沙箱绝对不要跑全量 `collect.py`** —— 内存不够，跑 30 分钟会被 OOM kill（`signal 9`）。
+   采集一律交给 Actions；本地只跑 `--entries-limit` 小样本验证。
+2. **分发地址用 `raw.githubusercontent.com`，不要用 jsDelivr**。
+   jsDelivr 对 `@main` 分支的缓存**不认 query 参数**，`purge` 还有频控（返回 `throttled:true`，重置要 ~54 分钟），
+   导致订阅端长期读到旧内容。raw 国内实测 0.36~0.53s 且永远是最新。
+3. **短链指向 `@main` 分支的原始地址** —— 仓库更新后短链自动指向新内容，不用重建。
+   换分发地址（如 jsDelivr → raw）时**必须重新生成短链**，否则指向的还是旧地址。
+4. **EdgeOne 每个 project 只能有一个部署** —— 跨项目部署前必须确认 `ProjectId` 归属。
+   （曾把短链项目误部署到 danmu 项目导致 danmu 404，用 `git clone ShanguiL/danmu_api` 重新部署才恢复。）
+5. **短链服务要选返回 301→JSON 的**（tinyurl / is.gd 可用）。
+   `z.l6j.cn` 之类直接返回 **HTTP 444 空响应**，任何 App 都读不出来。
+6. **采集在海外节点跑，判不出国内是否可达** —— 必须用真机（关 VPN 的国内网络）单独测一遍，
+   结果写进 `cn-reachable.json`，采集时只做标注、**不因国内不通而剔除海外可用的源**。
+7. **MCP 推大文件会 `Argument list too long`** —— 用 `push_one.py` 逐文件 `create_or_update_file`（先取 sha）。
+8. **Pages API 只认 Bearer token**，TC3 签名直连会被 WAF 拦（HTTP 567）；Makers API 的路径是
+   `POST https://pages-api.edgeone.ai/v1` + `{"Action": "...", ...}`。
+
+### 手动触发一次全量更新
+
+```bash
+# 1) 触发 Actions（国内机器也能跑）
+curl -s -X POST -H "Authorization: Bearer $TOKEN" \
+  -H "Accept: application/vnd.github+json" \
+  https://api.github.com/repos/ShanguiL/tvbox-multi/actions/workflows/weekly.yml/dispatches \
+  -d '{"ref":"main"}'
+
+# 2) 或直接跑本地兜底脚本（只调度+刷缓存，安全）
+sh /var/minis/shared/scripts/tvbox-multi-update.sh
+```
+
+### 修改订阅地址时的完整清单
+
+1. 改 `collect.py` 里的 `base`（分发地址）
+2. 重新生成短链（指向新的 base + 文件名）
+3. 更新 `README.md` 的短链表与原始地址表
+4. 更新 GitHub 仓库描述与 homepage（PATCH `/repos/ShanguiL/tvbox-multi`）
+5. 触发一次 Actions 让产物里的 url 指向新地址
