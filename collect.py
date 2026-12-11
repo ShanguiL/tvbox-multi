@@ -370,7 +370,7 @@ def clean_live_fields(e):
     if not url.startswith(("http://", "https://")):
         return None
     nm = clean_name(str(e.get("name") or ""))
-    out = {"name": nm or "直播源", "url": url, "type": 0}
+    out = {"name": nm or "直播源", "url": url, "type": 0}  # type 必须是数字
     for k in ("epg", "logo", "pic", "ua", "timeout", "playerType"):
         v = str(e.get(k) or "")
         if not v:
@@ -435,6 +435,41 @@ def cn_state(api, cn_reachable):
         if h == host:
             return "direct" if v.get("code") == 200 else "vpn"
     return None
+
+
+def to_int_flag(v, default=0):
+    """布尔/数字标志统一成 int（App 期望数字，字符串会警告并回落）。"""
+    if isinstance(v, bool):
+        return 1 if v else 0
+    if isinstance(v, (int, float)):
+        return 1 if int(v) else 0
+    s = str(v or "").strip().lower()
+    if s in ("1", "true", "yes", "on"):
+        return 1
+    if s in ("0", "false", "no", "off", ""):
+        return 0
+    return default
+
+
+def normalize_site_type(t):
+    """把 type 规整成数字：TVBox 约定 0=csp/jar, 1=JSON 接口, 3=直播, 4=本地jar。
+    源站里出现 "cms"/"json" 等字符串时一律按 1 处理（App 会 toInt，字符串直接抛异常）。"""
+    if isinstance(t, bool):
+        return 1
+    if isinstance(t, (int, float)):
+        try:
+            v = int(t)
+            return v if v in (0, 1, 2, 3, 4) else 1
+        except Exception:
+            return 1
+    s = str(t or "").strip().lower()
+    if s in ("0", "csp", "jar", "spider"):
+        return 0
+    if s in ("3", "live"):
+        return 3
+    if s in ("4",):
+        return 4
+    return 1
 
 
 def strip_cn_mark(name):
@@ -775,13 +810,18 @@ def main():
                 continue
             item = {k: st[k] for k in BK if k in st}
             item["api"] = api
+            # type 必须是数字：App 用 toInt() 解析，字符串(如 "cms")会抛
+            # NumberFormatException 导致整份配置解析失败。非数字一律按 1(JSON 接口) 处理。
+            item["type"] = normalize_site_type(item.get("type"))
             item["name"] = strip_cn_mark(str(item.get("name") or ""))
             t2 = cn_tag(api, cn_reachable)
             if t2:
                 item["cn"] = t2
                 item["name"] = item["name"] + "（" + t2 + "）"
-            item.setdefault("searchable", True)
-            item.setdefault("quickSearch", True)
+            item["searchable"] = to_int_flag(item.get("searchable"), 1)
+            item["quickSearch"] = to_int_flag(item.get("quickSearch"), 1)
+            if "filterable" in item:
+                item["filterable"] = to_int_flag(item.get("filterable"), 0)
             nm = clean_name(str(item.get("name") or "")) or "站点"
             item["name"] = nm
             key = str(item.get("key") or "") or hashlib.md5(api.encode("utf-8")).hexdigest()[:10]
