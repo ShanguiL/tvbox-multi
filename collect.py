@@ -786,8 +786,10 @@ def main():
         live_groups = []
         if bucket == "live":
             # TaoBox 的 lives 结构：[{"group": "组名", "channels": [{name, urls:[...], epg, logo, ...}]}]
-            # App 只取 lives[0]，所以第一条必须是电视频道最多的源
-            for ent in sorted(live_alive, key=lambda l: (-l.get("_tv", 0), str(l.get("name") or ""))):
+            # App 只取 lives[0]（loadLiveApi 取第一项），所以第一条必须是「电视频道最多」的源，
+            # 其余按电视频道数降序。_tv 缺失时按 0 排（保持稳定，不让顺序随机漂移）。
+            ordered_lives = sorted(live_alive, key=lambda l: (-int(l.get("_tv") or 0), str(l.get("name") or "")))
+            for ent in ordered_lives:
                 gname = strip_cn_mark(str(ent.get("name") or "直播源"))
                 t3 = cn_tag(str(ent.get("url") or ""), cn_reachable)
                 if t3:
