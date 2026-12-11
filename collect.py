@@ -296,7 +296,7 @@ def check_live(url, timeout=8):
     names = []
     channels = []
     if "#EXTINF" in body:
-        channels = parse_m3u_channels(body)
+        channels = parse_m3u_channels(body, limit=100000)
         names = [c["name"] for c in channels]
     else:
         obj = None
@@ -338,7 +338,7 @@ def check_live(url, timeout=8):
     names = []
     channels = []
     if "#EXTINF" in body:
-        channels = parse_m3u_channels(body)
+        channels = parse_m3u_channels(body, limit=100000)
         names = [c["name"] for c in channels]
     else:
         obj = None
@@ -744,6 +744,7 @@ def main():
                     ent["_channels"] = channels
                     cands.append(ent)
     for ent in cands:
+        # 电视频道数：以解析出的频道名做关键词匹配（CCTV/央视/卫视/地方台…）
         ent["_tv"] = sum(1 for n in ent.get("_n") or [] if TV_CH.search(n))
     cands.sort(key=lambda x: -x.get("_tv", 0))
     cands = cands[:15]
