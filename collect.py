@@ -849,7 +849,6 @@ def main():
         with open(os.path.join(outdir, f"tvbox-{bucket}.json"), "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
         counts[bucket] = (len(site_out), len(live_extra))
-        live_channel_total = sum(len(g.get("channels") or []) for g in live_extra)
         bucket_data[bucket] = data
 
     # 内嵌分组版（group/channels），供支持 loadLives 的场景使用
