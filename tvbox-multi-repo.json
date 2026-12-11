@@ -1,15 +1,15 @@
 {
  "urls": [
   {
-   "name": "全量仓·71站/2067直播频道",
+   "name": "全量仓·74站/11直播源",
    "url": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-all.json"
   },
   {
-   "name": "影视仓·71站",
+   "name": "影视仓·74站",
    "url": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-video.json"
   },
   {
-   "name": "直播仓·2067直播频道",
+   "name": "直播仓·11直播源",
    "url": "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-live.json"
   }
  ]
