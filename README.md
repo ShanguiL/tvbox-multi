@@ -11,23 +11,23 @@
 
 | 用途 | 短链 | 说明 |
 |---|---|---|
-| **多仓入口** | https://tinyurl.com/2aoa276w | 一个订阅 = 影视仓 + 直播仓，自动展开 |
-| 影视仓 | https://tinyurl.com/2atere3q | 影视站点配置 |
-| 直播仓 | https://tinyurl.com/29rnuhxh | 直播源（`lives`，导入即出现在直播页） |
-| 全量单文件 | https://tinyurl.com/27ywfetp | 影视 + 直播源合并在一个文件 |
+| **多仓入口** | https://tinyurl.com/28nwvtq6 | 一个订阅 = 影视仓 + 直播仓，自动展开 |
+| 影视仓 | https://tinyurl.com/2b5jjrvb | 影视站点配置 |
+| 直播仓 | https://tinyurl.com/2dbk9pjq | 直播源（`lives`，导入即出现在直播页） |
+| 全量单文件 | https://tinyurl.com/2aoxjucs | 影视 + 直播源合并在一个文件 |
 
 ### 原始直链（短链失效时的兜底，内容与短链一致）
 
 ```
-多仓入口  https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-multi-repo.json
-影视仓    https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-video.json
-直播仓    https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-live.json
-全量      https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-all.json
+多仓入口  https://testingcf.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-multi-repo.json
+影视仓    https://testingcf.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-video.json
+直播仓    https://testingcf.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-live.json
+全量      https://testingcf.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-all.json
 ```
 
 直连备选（不走加速）：
 ```
-https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/<同名文件>
+https://testingcf.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/<同名文件>
 ```
 
 > 短链指向 `@main` 分支的内容，**每周更新后短链自动就是新内容，无需重建**。
