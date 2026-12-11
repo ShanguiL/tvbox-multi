@@ -143,10 +143,16 @@ https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/<同名文件>
    `POST https://pages-api.edgeone.ai/v1` + `{"Action": "...", ...}`。
 
 ### 直播格式（踩坑，最容易错的地方）
-TaoBox 解析直播走 `ApiConfig.parseLiveJson` → `loadLives`：
-- `lives` 是**分组数组**，每组必须有 `group` 和 `channels`
-- 每个 channel 必须有 `name` 和 **非空 `urls` 数组**（单个 `url` 字段无效）
-- 直播是**独立配置**，不随影视订阅一起生效；多仓入口里必须把直播仓也列进去，或直接用全量仓
+TaoBox 直播走 `ApiConfig.parseLiveJson` → `loadLiveApi`：
+- `lives` 是**平铺数组** `[{name, url, type}]`，`url` 是 **m3u/txt 地址**
+- 走 group/channels 内嵌结构 → App 读不到（我踩过，一开始改错了）
+- 直播是**独立配置**，不随点播订阅生效，必须在「配置管理 → 直播」单独添加
+
+### 配置字段类型（另一个致命坑）
+App 用 `toInt()` 解析站点 `type`、用数字解析 `searchable`/`quickSearch`。
+上游源里出现 `"type": "cms"` 这类字符串时，App 直接抛 `NumberFormatException`，
+**整份配置解析失败**（提示「多仓解析失败」）。采集器已统一规整成数字：
+`type` → 0/1/3/4，`searchable`/`quickSearch`/`filterable` → 0/1。
 
 ### 手动触发一次全量更新
 
@@ -167,4 +173,23 @@ sh /var/minis/shared/scripts/tvbox-multi-update.sh
 2. 重新生成短链（指向新的 base + 文件名）
 3. 更新 `README.md` 的短链表与原始地址表
 4. 更新 GitHub 仓库描述与 homepage（PATCH `/repos/ShanguiL/tvbox-multi`）
-5. 触发一次 Actions 让产物里的 url 指向新地址
+5. 触发一次 Actions 让产物里的 url 指向新地址### 直播源格式（TaoBox 的 lives 格式）
+
+**App 的直播是独立配置，不随点播订阅生效**，必须在「配置管理 → 直播」里单独添加。
+
+格式是**平铺的 `{name, url}`**（不是 group/channels）：
+
+```json
+"lives": [
+  { "name": "央视直播", "url": "https://example.com/result.m3u", "type": 0, "epg": "" }
+]
+```
+
+- App 取 `lives[0]` 的 `url` 当作 m3u/txt 地址，通过本地代理
+  `http://127.0.0.1:9978/proxy?do=live&type=txt&ext=<base64>` 拉取并解析
+- 所以 `url` **必须是能直接下载的 m3u/txt 地址**，不能是 JSON 配置
+- `type`：0 = txt 直播源，3 = jar 蜘蛛源
+- 「跟随点播源」模式会把**当前点播源**当作直播源；若点播源不含 `lives`，就显示「暂无直播频道」
+- 采集器另外产出 `tvbox-live-groups.json`（group/channels 内嵌版），仅供支持 `loadLives` 的场景
+
+
