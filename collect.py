@@ -213,35 +213,71 @@ def check_site(api, timeout=8):
     return False, "bad-json", []
 
 
+TV_CH = re.compile(r"CCTV|央视|卫视|新闻|综合|地方台|频道|湖南|浙江|江苏|东方|北京|广东|深圳|凤凰|TV", re.I)
+
+
+def parse_m3u_channels(body, limit=400):
+    """解析 m3u → TaoBox 直播 channels 数组。
+    每个 channel: {name, urls:[播放地址], epg, logo, tvg-id, tvg-name, format, ua}
+    """
+    out = []
+    cur = {}
+    for line in body.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith("#EXTINF"):
+            m = re.search(r'tvg-name="([^"]*)"', line)
+            title = line.split(",")[-1].strip()
+            name = (m.group(1).strip() if m and m.group(1).strip() else title)
+            cur = {"name": name}
+            tvg = re.search(r'tvg-id="([^"]*)"', line)
+            if tvg and tvg.group(1):
+                cur["tvg-id"] = tvg.group(1)
+            logo = re.search(r'tvg-logo="([^"]*)"', line)
+            if logo and logo.group(1):
+                cur["logo"] = logo.group(1)
+            fmt = re.search(r'\bformat=(\w+)', line, re.I)
+            if fmt:
+                cur["format"] = fmt.group(1)
+        elif not line.startswith("#") and cur:
+            url = line
+            if not url.startswith("http"):
+                cur = {}
+                continue
+            ch = {"name": cur.get("name") or url, "urls": [url]}
+            for k in ("tvg-id", "logo", "format"):
+                if cur.get(k):
+                    ch[k] = cur[k]
+            out.append(ch)
+            cur = {}
+            if len(out) >= limit:
+                break
+    return out
+
+
 def check_live(url, timeout=8):
     """直播源探测：必须返回频道列表（m3u #EXTINF 或频道数组）且频道 >= 20，
     且包含 >= 8 个「电视类」频道（CCTV/央视/卫视/新闻/综合/地方台/频道）。
     返回 (ok, names)。"""
     if not url.startswith(("http://", "https://")):
-        return False, []
+        return False, [], []
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
             if r.status != 200:
-                return False, []
+                return False, [], []
             raw = r.read(2_000_000)
     except Exception:
-        return False, []
+        return False, [], []
     body = raw.decode("utf-8", "ignore")
     if b"404" in raw[:200] or b"Not Found" in raw[:200]:
-        return False, []
+        return False, [], []
     names = []
+    channels = []
     if "#EXTINF" in body:
-        for line in body.splitlines():
-            if not line.startswith("#EXTINF"):
-                continue
-            seg = line.split(",")
-            nm = seg[-1].strip() if len(seg) > 1 else ""
-            m = re.search(r'tvg-name="([^"]+)"', line)
-            if m and m.group(1):
-                nm = m.group(1)
-            if nm:
-                names.append(nm)
+        channels = parse_m3u_channels(body)
+        names = [c["name"] for c in channels]
     else:
         obj = None
         try:
@@ -267,30 +303,23 @@ def check_live(url, timeout=8):
     """直播源探测：必须返回频道列表（m3u #EXTINF 或频道数组）且频道 >= 20。
     返回 (ok, names)。"""
     if not url.startswith(("http://", "https://")):
-        return False, []
+        return False, [], []
     try:
         req = urllib.request.Request(url, headers={"User-Agent": UA})
         with urllib.request.urlopen(req, timeout=timeout, context=SSL_CTX) as r:
             if r.status != 200:
-                return False, []
+                return False, [], []
             raw = r.read(2_000_000)
     except Exception:
-        return False, []
+        return False, [], []
     body = raw.decode("utf-8", "ignore")
     if b"404" in raw[:200] or b"Not Found" in raw[:200]:
-        return False, []
+        return False, [], []
     names = []
+    channels = []
     if "#EXTINF" in body:
-        for line in body.splitlines():
-            if not line.startswith("#EXTINF"):
-                continue
-            seg = line.split(",")
-            nm = seg[-1].strip() if len(seg) > 1 else ""
-            m = re.search(r'tvg-name="([^"]+)"', line)
-            if m and m.group(1):
-                nm = m.group(1)
-            if nm:
-                names.append(nm)
+        channels = parse_m3u_channels(body)
+        names = [c["name"] for c in channels]
     else:
         obj = None
         try:
@@ -306,7 +335,14 @@ def check_live(url, timeout=8):
                     nm = str(it.get("name") or it.get("title") or "").strip()
                     if nm:
                         names.append(nm)
-    return (len(names) >= 20), names
+                        u = str(it.get("url") or "")
+                        if u.startswith("http"):
+                            ch = {"name": nm, "urls": [u]}
+                            for k in ("epg", "logo", "tvg-id", "tvg-name", "format", "ua"):
+                                if it.get(k):
+                                    ch[k] = it[k]
+                            channels.append(ch)
+    return (len(names) >= 20), names, channels
 
 
 def clean_live_fields(e):
@@ -643,13 +679,14 @@ def main():
         for fut in cf.as_completed(futs):
             u = futs[fut]
             try:
-                ok, names = fut.result()
+                ok, names, channels = fut.result()
             except Exception:
-                ok, names = False, []
-            if ok:
+                ok, names, channels = False, [], []
+            if ok and channels:
                 ent = clean_live_fields(lives[u])
                 if ent:
                     ent["_n"] = names
+                    ent["_channels"] = channels
                     cands.append(ent)
     for ent in cands:
         ent["_tv"] = sum(1 for n in ent.get("_n") or [] if re.search(
@@ -693,13 +730,22 @@ def main():
         bucket_list = sorted(buckets[bucket], key=lambda x: str(x.get("name") or ""))
         live_extra = []
         if bucket == "live":
-            live_extra = sorted(live_alive, key=lambda l: str(l.get("name") or ""))
-            for l in live_extra:
-                l["name"] = strip_cn_mark(str(l.get("name") or ""))
-                t3 = cn_tag(str(l.get("url") or ""), cn_reachable)
+            # TaoBox 的 lives 结构：[{"group": "组名", "channels": [{name, urls:[...], epg, logo, ...}]}]
+            for ent in sorted(live_alive, key=lambda l: str(l.get("name") or "")):
+                gname = strip_cn_mark(str(ent.get("name") or "直播源"))
+                t3 = cn_tag(str(ent.get("url") or ""), cn_reachable)
                 if t3:
-                    l["cn"] = t3
-                    l["name"] = l["name"] + "（" + t3 + "）"
+                    gname = gname + "（" + t3 + "）"
+                chans = []
+                for c in ent.get("_channels") or []:
+                    ch = {"name": c.get("name") or "", "urls": list(c.get("urls") or [])}
+                    for k in ("epg", "logo", "tvg-id", "tvg-name", "format", "ua"):
+                        if c.get(k):
+                            ch[k] = c[k]
+                    if ch["name"] and ch["urls"]:
+                        chans.append(ch)
+                if chans:
+                    live_extra.append({"group": gname, "channels": chans})
         data = {"name": f"{title}·{len(bucket_list)}站" + (f"/{len(live_extra)}直播源" if live_extra else "")}
         site_out = []
         jars = Counter()
@@ -738,6 +784,7 @@ def main():
         with open(os.path.join(outdir, f"tvbox-{bucket}.json"), "w", encoding="utf-8") as f:
             json.dump(data, f, ensure_ascii=False, indent=1)
         counts[bucket] = (len(site_out), len(live_extra))
+        live_channel_total = sum(len(g.get("channels") or []) for g in live_extra)
         bucket_data[bucket] = data
 
     # 4b) 合成「一个订阅全都有」：单文件全量仓 + 多仓入口
@@ -745,12 +792,15 @@ def main():
     for b in ("video", "live"):
         all_sites.extend(bucket_data[b].get("sites", []))
     all_lives = bucket_data["live"].get("lives", [])
-    merged = {"name": f"全量仓·{len(all_sites)}站/{len(all_lives)}直播源",
+    ch_total = sum(len(g.get("channels") or []) for g in all_lives)
+    merged = {"name": f"全量仓·{len(all_sites)}站/{ch_total}直播频道",
               "sites": all_sites}
     if all_lives:
         merged["lives"] = all_lives
     if bucket_data["live"].get("spider"):
         merged["spider"] = bucket_data["live"]["spider"]
+    if bucket_data["live"].get("lives"):
+        merged["lives"] = bucket_data["live"]["lives"]
     with open(os.path.join(outdir, "tvbox-all.json"), "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)
 
@@ -762,10 +812,10 @@ def main():
     # 这样填一条订阅 = 影视站点 + 直播源 一次到位；
     # 后面再附影视仓/直播仓两个单仓，方便分开订阅。
     multi = {"urls": [
-        {"name": f"全量仓·{counts['video'][0]}站/{counts['live'][1]}直播源",
+        {"name": f"全量仓·{counts['video'][0]}站/{live_channel_total}直播频道",
          "url": base + "tvbox-all.json"},
         {"name": f"影视仓·{counts['video'][0]}站", "url": base + "tvbox-video.json"},
-        {"name": f"直播仓·{counts['live'][1]}直播源", "url": base + "tvbox-live.json"},
+        {"name": f"直播仓·{live_channel_total}直播频道", "url": base + "tvbox-live.json"},
     ]}
     with open(os.path.join(outdir, "tvbox-multi-repo.json"), "w", encoding="utf-8") as f:
         json.dump(multi, f, ensure_ascii=False, indent=1)
