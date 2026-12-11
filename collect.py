@@ -783,6 +783,7 @@ def main():
     for bucket, title in (("video", "影视仓"), ("live", "直播仓")):
         bucket_list = sorted(buckets[bucket], key=lambda x: str(x.get("name") or ""))
         live_extra = []
+        live_groups = []
         if bucket == "live":
             # TaoBox 的 lives 结构：[{"group": "组名", "channels": [{name, urls:[...], epg, logo, ...}]}]
             for ent in sorted(live_alive, key=lambda l: str(l.get("name") or "")):
@@ -799,7 +800,12 @@ def main():
                     if ch["name"] and ch["urls"]:
                         chans.append(ch)
                 if chans:
-                    live_extra.append({"group": gname, "channels": chans})
+                    # App 的直播源格式：{name, url} —— url 是 m3u/txt 地址，
+                    # App 走本地代理 127.0.0.1:9978/proxy?do=live&type=txt&ext=<base64> 拉取并解析。
+                    # group/channels 内嵌结构只在 loadLives() 路径用，直播配置不读它。
+                    live_extra.append({"name": gname, "url": ent.get("url") or "",
+                                       "type": 0, "epg": ent.get("epg") or ""})
+                    live_groups.append({"group": gname, "channels": chans})
         data = {"name": f"{title}·{len(bucket_list)}站" + (f"/{len(live_extra)}直播源" if live_extra else "")}
         site_out = []
         jars = Counter()
@@ -846,13 +852,18 @@ def main():
         live_channel_total = sum(len(g.get("channels") or []) for g in live_extra)
         bucket_data[bucket] = data
 
+    # 内嵌分组版（group/channels），供支持 loadLives 的场景使用
+    with open(os.path.join(outdir, "tvbox-live-groups.json"), "w", encoding="utf-8") as f:
+        json.dump({"name": f"直播分组·{len(live_groups)}组",
+                   "lives": live_groups}, f, ensure_ascii=False, indent=1)
+
     # 4b) 合成「一个订阅全都有」：单文件全量仓 + 多仓入口
     all_sites = []
     for b in ("video", "live"):
         all_sites.extend(bucket_data[b].get("sites", []))
     all_lives = bucket_data["live"].get("lives", [])
-    ch_total = sum(len(g.get("channels") or []) for g in all_lives)
-    merged = {"name": f"全量仓·{len(all_sites)}站/{ch_total}直播频道",
+    ch_total = sum(len(g.get("channels") or []) for g in live_groups)
+    merged = {"name": f"全量仓·{len(all_sites)}站/{len(all_lives)}直播源",
               "sites": all_sites}
     if all_lives:
         merged["lives"] = all_lives
@@ -871,10 +882,10 @@ def main():
     # 这样填一条订阅 = 影视站点 + 直播源 一次到位；
     # 后面再附影视仓/直播仓两个单仓，方便分开订阅。
     multi = {"urls": [
-        {"name": f"全量仓·{counts['video'][0]}站/{live_channel_total}直播频道",
+        {"name": f"全量仓·{counts['video'][0]}站/{len(live_extra)}直播源",
          "url": base + "tvbox-all.json"},
         {"name": f"影视仓·{counts['video'][0]}站", "url": base + "tvbox-video.json"},
-        {"name": f"直播仓·{live_channel_total}直播频道", "url": base + "tvbox-live.json"},
+        {"name": f"直播仓·{len(live_extra)}直播源", "url": base + "tvbox-live.json"},
     ]}
     with open(os.path.join(outdir, "tvbox-multi-repo.json"), "w", encoding="utf-8") as f:
         json.dump(multi, f, ensure_ascii=False, indent=1)
