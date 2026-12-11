@@ -876,8 +876,8 @@ def main():
     with open(os.path.join(outdir, "tvbox-all.json"), "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)
 
-    # 分发地址：jsDelivr 加速的 GitHub 内容（国内可用，0.78s）
-    base = "https://fastly.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/"
+    # 分发地址：jsDelivr 加速的 GitHub 内容（国内可用）
+    base = "https://testingcf.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/"
     # 多仓入口：第一个条目就是「全量仓」(含 sites + lives)，
     # 这样填一条订阅 = 影视站点 + 直播源 一次到位；
     # 后面再附影视仓/直播仓两个单仓，方便分开订阅。
