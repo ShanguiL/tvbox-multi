@@ -19,14 +19,14 @@
 ### 原始直链（短链失效时的兜底，内容与短链一致）
 
 ```
-多仓入口  https://fastly.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-multi-repo.json
-影视仓    https://fastly.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-video.json
-直播仓    https://fastly.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-live.json
-全量      https://fastly.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-all.json
+多仓入口  https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-multi-repo.json
+影视仓    https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-video.json
+直播仓    https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-live.json
+全量      https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-all.json
 ```
 
 > 短链指向 `@main` 分支的内容，**每周更新后短链自动就是新内容，无需重建**。
-> 订阅地址本身（jsDelivr / raw.githubusercontent）在国内无需 VPN 即可访问（实测 0.8s），
+> 订阅地址本身（raw.githubusercontent）在国内无需 VPN 即可访问（实测 0.36~0.53s，永远是最新内容），
 > 打不开的是**源站**，所以下面才要标「直连 / 需翻墙」。
 
 ---
