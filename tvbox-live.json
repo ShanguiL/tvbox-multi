@@ -1,12 +1,16 @@
 {
- "name": "直播仓·2站/11直播源",
- "lives": [
+ "name": "直播仓·3站/10直播源",
+ "sites": [
   {
-   "name": "gambiarras（直连）",
-   "url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u",
-   "type": 0,
-   "epg": ""
-  },
+   "key": "csp_xml_非凡资源-2",
+   "name": "[367ms|直播]非凡资源",
+   "type": 1,
+   "api": "https://cj.ffzyapi.com/api.php/provide/vod/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1
+  }
+ ],
+ "lives": [
   {
    "name": "自动聚合直播",
    "url": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/live.m3u",
@@ -22,12 +26,6 @@
   {
    "name": "zbds",
    "url": "https://live.zbds.top/tv/iptv4.m3u",
-   "type": 0,
-   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
-  },
-  {
-   "name": "中文",
-   "url": "https://iptv-org.github.io/iptv/languages/zho.m3u",
    "type": 0,
    "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
   },
@@ -50,8 +48,8 @@
    "epg": ""
   },
   {
-   "name": "②备用·国内加速镜像（直连）",
-   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
+   "name": "①家里电视·移动内网极速",
+   "url": "https://anbola.github.io/tvbox/lives/main.m3u",
    "type": 0,
    "epg": ""
   },
@@ -62,10 +60,16 @@
    "epg": "http://epg.112114.xyz/?ch={name}&date={date}"
   },
   {
-   "name": "live（直连）",
-   "url": "https://epg.pw/test_channels.m3u",
+   "name": "LIVE_fan（直连）",
+   "url": "https://gh-proxy.com/https://raw.githubusercontent.com/wwb521/live/main/tv.m3u",
    "type": 0,
-   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
+   "epg": "http://epg.51zmt.top:8000/api/diyp/?ch={name}&date={date}"
+  },
+  {
+   "name": "自动更新（需翻墙）",
+   "url": "https://z.szyyds.cn/iptv",
+   "type": 0,
+   "epg": ""
   }
  ]
 }
