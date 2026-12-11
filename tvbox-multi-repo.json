@@ -1,12 +1,12 @@
 {
  "urls": [
   {
-   "name": "影视仓·72站",
-   "url": "https://fastly.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-video.json"
+   "name": "影视仓·68站",
+   "url": "https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-video.json"
   },
   {
    "name": "直播仓·0站/11直播源",
-   "url": "https://fastly.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-live.json"
+   "url": "https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/tvbox-live.json"
   }
  ]
 }

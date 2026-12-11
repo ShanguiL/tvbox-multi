@@ -1,5 +1,5 @@
 {
- "name": "全量仓·72站/11直播源",
+ "name": "全量仓·68站/11直播源",
  "sites": [
   {
    "key": "OK",
@@ -104,13 +104,14 @@
    "filterable": 1
   },
   {
-   "key": "Inliang-057",
-   "name": "【Inliang】闪电资源",
+   "key": "LunaTV-019",
+   "name": "【LunaTV】金鹰点播（直连）",
    "type": 1,
-   "api": "https://xsd.sdzyapi.com/api.php/provide/vod",
+   "api": "https://jyzyapi.com/provide/vod/from/jinyingyun/at/json",
    "searchable": 1,
    "quickSearch": 1,
-   "filterable": 1
+   "filterable": 1,
+   "cn": "直连"
   },
   {
    "key": "资源站-035",
@@ -171,16 +172,6 @@
    "cn": "直连"
   },
   {
-   "key": "spider_2097848347502055424",
-   "name": "分享天堂（直连）",
-   "type": 4,
-   "api": "https://banyeomni.780420.xyz:17777/api/tvbox/source/2097848347502055424?token=banye666",
-   "searchable": 1,
-   "filterable": 0,
-   "cn": "直连",
-   "quickSearch": true
-  },
-  {
    "key": "如意资源",
    "name": "分享如意",
    "type": 1,
@@ -188,16 +179,6 @@
    "searchable": 1,
    "quickSearch": 1,
    "filterable": 1
-  },
-  {
-   "key": "最大资源",
-   "name": "分享最大（需翻墙）",
-   "type": 1,
-   "api": "https://api.zuidapi.com/api.php/provide/vod/?ac=list",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "cn": "需翻墙"
   },
   {
    "key": "spider_2097848346373787648",
@@ -230,14 +211,6 @@
    "cn": "需翻墙"
   },
   {
-   "key": "无水印采集",
-   "name": "分享纯净",
-   "type": 1,
-   "api": "https://api.wsyzy.net/api.php/provide/vod/?ac=list",
-   "searchable": true,
-   "quickSearch": true
-  },
-  {
    "key": "迷你",
    "name": "分享迷你（直连）",
    "type": 1,
@@ -245,15 +218,6 @@
    "cn": "直连",
    "searchable": true,
    "quickSearch": true
-  },
-  {
-   "key": "金鹰资源",
-   "name": "分享金鹰（直连）",
-   "type": 1,
-   "api": "https://jyzyapi.com/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "cn": "直连"
   },
   {
    "key": "heiheizy",
@@ -274,6 +238,14 @@
    "quickSearch": 1,
    "filterable": 1,
    "cn": "直连"
+  },
+  {
+   "key": "天涯资源",
+   "name": "天涯资源",
+   "type": 1,
+   "api": "https://tyyszyapi.com/api.php/provide/vod/at/?ac=list",
+   "searchable": 1,
+   "quickSearch": 1
   },
   {
    "key": "xfzyCMS",
@@ -331,6 +303,15 @@
    "filterable": 1
   },
   {
+   "key": "csp_xml_新浪",
+   "name": "新浪资源",
+   "type": 1,
+   "api": "https://api.xinlangapi.com/xinlangapi.php/provide//vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
+  },
+  {
    "key": "csp_xml_无尽",
    "name": "无尽资源（直连）",
    "type": 1,
@@ -349,15 +330,6 @@
    "quickSearch": 1,
    "filterable": 1,
    "cn": "需翻墙"
-  },
-  {
-   "key": "live062",
-   "name": "木吉资源",
-   "type": 1,
-   "api": "https://mujiziyuan00.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1
   },
   {
    "key": "jpwwCMS",
@@ -385,6 +357,15 @@
    "quickSearch": 1,
    "filterable": 1,
    "cn": "直连"
+  },
+  {
+   "key": "muji",
+   "name": "母鸡资源",
+   "type": 1,
+   "api": "https://mujiziyuan07.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "huosuapi",
@@ -415,6 +396,15 @@
    "quickSearch": 0,
    "filterable": 0,
    "cn": "直连"
+  },
+  {
+   "key": "live052",
+   "name": "稀饭影视",
+   "type": 1,
+   "api": "https://xifanys.com/api.php/provide/vod",
+   "searchable": 1,
+   "quickSearch": 1,
+   "filterable": 1
   },
   {
    "key": "62秒播",
@@ -583,16 +573,6 @@
    "filterable": 1
   },
   {
-   "key": "csp_xml_红牛",
-   "name": "红牛资源（直连）",
-   "type": 1,
-   "api": "https://www.hongniuzy2.com/api.php/provide/vod",
-   "searchable": 1,
-   "quickSearch": 1,
-   "filterable": 1,
-   "cn": "直连"
-  },
-  {
    "key": "laosebizy.com",
    "name": "老色逼",
    "type": 1,
@@ -600,24 +580,6 @@
    "searchable": 1,
    "filterable": 1,
    "quickSearch": true
-  },
-  {
-   "key": "tim_mtzy",
-   "name": "茅台秒播[1337ms]（需翻墙）",
-   "type": 1,
-   "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8",
-   "searchable": 1,
-   "quickSearch": 1,
-   "cn": "需翻墙"
-  },
-  {
-   "key": "茅台资源",
-   "name": "茅台资源┃刺桐（需翻墙）",
-   "type": 1,
-   "api": "https://caiji.maotaizy.cc/api.php/provide/vod/from/mtm3u8/at/josn",
-   "searchable": 1,
-   "quickSearch": 1,
-   "cn": "需翻墙"
   },
   {
    "key": "live007",
@@ -745,10 +707,11 @@
    "playerType": 1
   },
   {
-   "name": "①家里电视·移动内网极速",
-   "url": "https://anbola.github.io/tvbox/lives/main.m3u",
+   "name": "②备用·国内加速镜像（直连）",
+   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
    "type": 0,
-   "playerType": 1
+   "playerType": 1,
+   "cn": "直连"
   },
   {
    "name": "自动更新（需翻墙）",
