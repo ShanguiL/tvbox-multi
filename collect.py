@@ -670,6 +670,7 @@ def main():
         nm = clean_name(str(s.get("name") or s.get("key") or "站"))
         if len(nm) <= 3 or nm in GENERIC:
             nm = "站点" + hashlib.md5(api.encode()).hexdigest()[:4]
+        nm = re.sub(r"（(直连|需翻墙)）$", "", nm)
         tag = cn_tag(api, cn_reachable)
         if tag:
             nm = nm + "（" + tag + "）"
@@ -687,10 +688,11 @@ def main():
         if bucket == "live":
             live_extra = sorted(live_alive, key=lambda l: str(l.get("name") or ""))
             for l in live_extra:
+                l["name"] = re.sub(r"（(直连|需翻墙)）$", "", str(l.get("name") or ""))
                 t3 = cn_tag(str(l.get("url") or ""), cn_reachable)
                 if t3:
                     l["cn"] = t3
-                    l["name"] = (str(l.get("name") or "") + "（" + t3 + "）")
+                    l["name"] = l["name"] + "（" + t3 + "）"
         data = {"name": f"{title}·{len(bucket_list)}站" + (f"/{len(live_extra)}直播源" if live_extra else "")}
         site_out = []
         jars = Counter()
@@ -701,9 +703,11 @@ def main():
                 continue
             item = {k: st[k] for k in BK if k in st}
             item["api"] = api
+            item["name"] = re.sub(r"（(直连|需翻墙)）$", "", str(item.get("name") or ""))
             t2 = cn_tag(api, cn_reachable)
             if t2:
                 item["cn"] = t2
+                item["name"] = item["name"] + "（" + t2 + "）"
             item.setdefault("searchable", True)
             item.setdefault("quickSearch", True)
             nm = clean_name(str(item.get("name") or "")) or "站点"
