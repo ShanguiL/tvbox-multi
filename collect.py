@@ -752,9 +752,10 @@ def main():
     with open(os.path.join(outdir, "tvbox-all.json"), "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)
 
-    # 分发主地址用 raw.githubusercontent：国内实测 0.36~0.53s 且无 CDN 缓存问题；
-    # jsDelivr 对 @main 分支缓存不认 query，purge 还有频控（throttled），会读到旧内容。
-    base = "https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/"
+    # 分发地址走 v6.gh-proxy 加速（用户指定）：国内实测 0.64~3.0s，内容与 raw 一致且是最新。
+    # 备选：raw.githubusercontent（0.36~0.53s，永不缓存）、
+    #       fastly.jsdelivr.net（0.78s，但对 @main 分支缓存不认 query、purge 有频控，会读到旧内容）。
+    base = "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/"
     multi = {"urls": [
         {"name": f"{t}·{counts[b][0]}站" + (f"/{counts[b][1]}直播源" if counts[b][1] else ""),
          "url": base + f"tvbox-{b}.json"}
