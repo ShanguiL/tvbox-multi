@@ -752,7 +752,9 @@ def main():
     with open(os.path.join(outdir, "tvbox-all.json"), "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)
 
-    base = "https://fastly.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/"
+    # 分发主地址用 raw.githubusercontent：国内实测 0.36~0.53s 且无 CDN 缓存问题；
+    # jsDelivr 对 @main 分支缓存不认 query，purge 还有频控（throttled），会读到旧内容。
+    base = "https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/"
     multi = {"urls": [
         {"name": f"{t}·{counts[b][0]}站" + (f"/{counts[b][1]}直播源" if counts[b][1] else ""),
          "url": base + f"tvbox-{b}.json"}
