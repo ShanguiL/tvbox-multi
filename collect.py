@@ -253,7 +253,26 @@ def parse_m3u_channels(body, limit=400):
             cur = {}
             if len(out) >= limit:
                 break
-    return out
+    # 同名同地址的重复频道去掉（很多 m3u 同一频道给多条备用线路，保留即可）
+    seen = set()
+    uniq = []
+    for ch in out:
+        key = (ch.get("name"), tuple(ch.get("urls") or []))
+        if key in seen:
+            continue
+        seen.add(key)
+        uniq.append(ch)
+    # 同名但地址不同 → 合并到同一频道的 urls（App 支持多线路）
+    merged = OrderedDict()
+    for ch in uniq:
+        k = ch.get("name")
+        if k in merged:
+            for u in ch.get("urls") or []:
+                if u not in merged[k]["urls"]:
+                    merged[k]["urls"].append(u)
+            continue
+        merged[k] = ch
+    return list(merged.values())
 
 
 def check_live(url, timeout=8):
