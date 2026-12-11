@@ -876,10 +876,8 @@ def main():
     with open(os.path.join(outdir, "tvbox-all.json"), "w", encoding="utf-8") as f:
         json.dump(merged, f, ensure_ascii=False, indent=1)
 
-    # 分发地址走 v6.gh-proxy 加速（用户指定）：国内实测 0.64~3.0s，内容与 raw 一致且是最新。
-    # 备选：raw.githubusercontent（0.36~0.53s，永不缓存）、
-    #       fastly.jsdelivr.net（0.78s，但对 @main 分支缓存不认 query、purge 有频控，会读到旧内容）。
-    base = "https://v6.gh-proxy.org/https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/"
+    # 分发地址：jsDelivr 加速的 GitHub 内容（国内可用，0.78s）
+    base = "https://fastly.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/"
     # 多仓入口：第一个条目就是「全量仓」(含 sites + lives)，
     # 这样填一条订阅 = 影视站点 + 直播源 一次到位；
     # 后面再附影视仓/直播仓两个单仓，方便分开订阅。
