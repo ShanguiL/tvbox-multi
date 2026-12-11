@@ -382,6 +382,13 @@ def cn_state(api, cn_reachable):
     return None
 
 
+def strip_cn_mark(name):
+    """剥离源站自带的直连/翻墙标记，避免出现 (直连)（直连）这种叠加。"""
+    s = name or ""
+    s = re.sub(r"[（(]\s*(直连|需翻墙|国内直连|需VPN|要VPN|翻墙)\s*[)）]", "", s)
+    return s.strip(" -_|/·")
+
+
 def cn_tag(api, cn_reachable):
     """写进产物的中文可达性标签。"""
     st = cn_state(api, cn_reachable)
@@ -670,7 +677,7 @@ def main():
         nm = clean_name(str(s.get("name") or s.get("key") or "站"))
         if len(nm) <= 3 or nm in GENERIC:
             nm = "站点" + hashlib.md5(api.encode()).hexdigest()[:4]
-        nm = re.sub(r"（(直连|需翻墙)）$", "", nm)
+        nm = strip_cn_mark(nm)
         tag = cn_tag(api, cn_reachable)
         if tag:
             nm = nm + "（" + tag + "）"
@@ -688,7 +695,7 @@ def main():
         if bucket == "live":
             live_extra = sorted(live_alive, key=lambda l: str(l.get("name") or ""))
             for l in live_extra:
-                l["name"] = re.sub(r"（(直连|需翻墙)）$", "", str(l.get("name") or ""))
+                l["name"] = strip_cn_mark(str(l.get("name") or ""))
                 t3 = cn_tag(str(l.get("url") or ""), cn_reachable)
                 if t3:
                     l["cn"] = t3
@@ -703,7 +710,7 @@ def main():
                 continue
             item = {k: st[k] for k in BK if k in st}
             item["api"] = api
-            item["name"] = re.sub(r"（(直连|需翻墙)）$", "", str(item.get("name") or ""))
+            item["name"] = strip_cn_mark(str(item.get("name") or ""))
             t2 = cn_tag(api, cn_reachable)
             if t2:
                 item["cn"] = t2
