@@ -2,10 +2,16 @@
  "name": "直播仓·2站/11直播源",
  "lives": [
   {
-   "name": "Guovin（直连）",
-   "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+   "name": "gambiarras（直连）",
+   "url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u",
    "type": 0,
    "epg": ""
+  },
+  {
+   "name": "自动聚合直播",
+   "url": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/live.m3u",
+   "type": 0,
+   "epg": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/epg.xml"
   },
   {
    "name": "cntv",
@@ -14,34 +20,10 @@
    "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
   },
   {
-   "name": "gambiarras（直连）",
-   "url": "https://raw.githubusercontent.com/gambiarras/legal-iptv/refs/heads/main/playlist.m3u",
-   "type": 0,
-   "epg": ""
-  },
-  {
-   "name": "live（直连）",
-   "url": "https://epg.pw/test_channels.m3u",
-   "type": 0,
-   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
-  },
-  {
-   "name": "suxuang（直连）",
-   "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
-   "type": 0,
-   "epg": "https://epg.112114.xyz/?ch={name}&date={date}"
-  },
-  {
    "name": "zbds",
    "url": "https://live.zbds.top/tv/iptv4.m3u",
    "type": 0,
    "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
-  },
-  {
-   "name": "②备用·国内加速镜像（直连）",
-   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
-   "type": 0,
-   "epg": ""
   },
   {
    "name": "中文",
@@ -56,16 +38,34 @@
    "epg": "https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz"
   },
   {
-   "name": "自动聚合直播",
-   "url": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/live.m3u",
+   "name": "suxuang（直连）",
+   "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
    "type": 0,
-   "epg": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/epg.xml"
+   "epg": "https://epg.112114.xyz/?ch={name}&date={date}"
+  },
+  {
+   "name": "Guovin（直连）",
+   "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
+   "type": 0,
+   "epg": ""
+  },
+  {
+   "name": "②备用·国内加速镜像（直连）",
+   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
+   "type": 0,
+   "epg": ""
   },
   {
    "name": "范明明•ipv6",
    "url": "https://live.fanmingming.com/tv/m3u/ipv6.m3u",
    "type": 0,
    "epg": "http://epg.112114.xyz/?ch={name}&date={date}"
+  },
+  {
+   "name": "live（直连）",
+   "url": "https://epg.pw/test_channels.m3u",
+   "type": 0,
+   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
   }
  ]
 }
