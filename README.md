@@ -142,6 +142,12 @@ https://raw.githubusercontent.com/ShanguiL/tvbox-multi/main/<同名文件>
 8. **Pages API 只认 Bearer token**，TC3 签名直连会被 WAF 拦（HTTP 567）；Makers API 的路径是
    `POST https://pages-api.edgeone.ai/v1` + `{"Action": "...", ...}`。
 
+### 直播格式（踩坑，最容易错的地方）
+TaoBox 解析直播走 `ApiConfig.parseLiveJson` → `loadLives`：
+- `lives` 是**分组数组**，每组必须有 `group` 和 `channels`
+- 每个 channel 必须有 `name` 和 **非空 `urls` 数组**（单个 `url` 字段无效）
+- 直播是**独立配置**，不随影视订阅一起生效；多仓入口里必须把直播仓也列进去，或直接用全量仓
+
 ### 手动触发一次全量更新
 
 ```bash
