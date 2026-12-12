@@ -154,7 +154,7 @@ App 用 `toInt()` 解析站点 `type`、用数字解析 `searchable`/`quickSearc
 |---|---|---|
 | ① 采集 + 探活 + 去重 + 标注 | **GitHub Actions**（`weekly.yml`，周一 03:00 UTC） | 展开到站点级逐条验证 `api?ac=list`，去重三层，标注直连/需翻墙 |
 | ② 国内可达性检测 | **真机**（`check_cn.sh`） | 只有真实国内网络能测出直连/需翻墙；产出 `cn-reachable.json` |
-| ③ 调度 + 缓存刷新 | 手机定时任务「TVBox多仓周更(调度)」周一 10:00 | 只 dispatch + 轮询 + 刷 CDN，**不在沙箱跑采集** |
+| ③ 调度 + 产物验证 | 手机定时任务「TVBox多仓周更(调度)」周一 10:00 | 只 dispatch + 轮询 + 验证产物可访问，**不在沙箱跑采集** |
 
 ### 关键坑（都踩过，别再踩）
 
@@ -169,16 +169,12 @@ App 用 `toInt()` 解析站点 `type`、用数字解析 `searchable`/`quickSearc
 5. **直播源格式是平铺 `{name, url}`**，`url` 必须是 m3u/txt 地址；**不是** group/channels 内嵌结构
    （我中途改错过一次，App 读不到）。App 只取 `lives[0]`，第一条必须是最优源。
 6. **站点 `type` 必须是数字** —— 字符串（如 `"cms"`）会让 App 抛 `NumberFormatException`，整份配置解析失败。
-7. **EdgeOne 每个 project 只能有一个部署** —— 跨项目部署前必须确认 `ProjectId` 归属
-   （曾误部署到 danmu 项目导致 404，用 `git clone ShanguiL/danmu_api` 重新部署才恢复）。
-8. **短链服务要选返回 301→JSON 的**（tinyurl / is.gd 可用）。`z.l6j.cn` 之类直接返回
+7. **短链服务要选返回 301→JSON 的**（tinyurl / is.gd 可用）。`z.l6j.cn` 之类直接返回
    **HTTP 444 空响应**，任何 App 都读不出来。
-9. **采集在海外节点跑，判不出国内是否可达** —— 必须用真机（关 VPN 的国内网络）单独测一遍，
+8. **采集在海外节点跑，判不出国内是否可达** —— 必须用真机（关 VPN 的国内网络）单独测一遍，
    结果写进 `cn-reachable.json`，采集时只做标注、**不因国内不通而剔除海外可用的源**。
-10. **MCP 推大文件会 `Argument list too long`** —— 用 `push_one.py` 逐文件 `create_or_update_file`（先取 sha）。
-11. **Pages API 只认 Bearer token**，TC3 签名直连会被 WAF 拦（HTTP 567）；Makers API 的路径是
-    `POST https://pages-api.edgeone.ai/v1` + `{"Action": "...", ...}`。
-12. **不要用 adb 清除/改动用户 App 数据** —— 那是用户的操作，`pm clear` 会清掉全部配置。
+9. **MCP 推大文件会 `Argument list too long`** —— 用 `push_one.py` 逐文件 `create_or_update_file`（先取 sha）。
+10. **不要用 adb 清除/改动用户 App 数据** —— 那是用户的操作，`pm clear` 会清掉全部配置。
 
 ### 手动触发一次全量更新
 
