@@ -7,7 +7,7 @@
 
 ## 一、订阅地址
 
-### 自建短链（推荐，自有域名永久有效，手机无 VPN 实测 200 / 1.1~1.8s）
+### 订阅短链（推荐，永久有效，手机无 VPN 实测 200 / 1.1~1.8s）
 
 | 用途 | 短链 | 内容 |
 |---|---|---|
@@ -16,7 +16,7 @@
 | 影视仓 | https://sub.siyue.dpdns.org/video | 只有影视站点 |
 | 直播仓 | https://sub.siyue.dpdns.org/live | 只有直播源（11 条，含 CCTV/卫视/地方台） |
 
-> 自建域名 302 → raw GitHub，`no-store` 不缓存，**周更后自动最新，链接永远不用换**。
+> 短链 302 → raw GitHub，`no-store` 不缓存，**周更后自动最新，链接永远不用换**。
 > 备用长链（同机制容灾）：`https://danmu.siyue.dpdns.org/sub`（多仓）、`/sub/all`、`/sub/video`、`/sub/live`。
 
 ### 直链（短链失效时用，jsDelivr 加速的 GitHub 内容）
@@ -166,15 +166,15 @@ App 用 `toInt()` 解析站点 `type`、用数字解析 `searchable`/`quickSearc
 2. **不要用 jsDelivr 的 `cdn.jsdelivr.net` / `fastly.jsdelivr.net` 作为分发地址** ——
    它们对 `@main` 分支的缓存**不认 query 参数**，`purge` 还有频控（`throttled:true`，重置要 ~54 分钟），
    订阅端长期读到旧内容。**当前用 `testingcf.jsdelivr.net`**，实测内容最新。
-3. **自建短链不用重建** —— `sub.siyue.dpdns.org` 是 EdgeOne 函数 302 → raw GitHub，
+3. **短链不用重建** —— `sub.siyue.dpdns.org` 302 → raw GitHub，
    换分发 base 只影响产物内部 url，短链本身永远指向仓库最新文件。
    另外 push 完要确认远程 commit 再 dispatch，否则 CI checkout 到旧代码（我踩过两次）。
 4. **直播仓必须带 `sites` 键**（空数组也行）—— 缺失时 App 误判为多仓清单，跟随点播源取不到 lives。
 5. **直播源格式是平铺 `{name, url}`**，`url` 必须是 m3u/txt 地址；**不是** group/channels 内嵌结构
    （我中途改错过一次，App 读不到）。App 只取 `lives[0]`，第一条必须是最优源。
 6. **站点 `type` 必须是数字** —— 字符串（如 `"cms"`）会让 App 抛 `NumberFormatException`，整份配置解析失败。
-7. **第三方短链会挂**（tinyurl 出现过 deprecated 跳转）——已改用自建域名 `sub.siyue.dpdns.org`
-   （EdgeOne 302 → raw，no-store 自动最新）。备用长链 `danmu.siyue.dpdns.org/sub*` 同机制容灾。
+7. **第三方短链会挂**（tinyurl 出现过 deprecated 跳转）——已改用 `sub.siyue.dpdns.org`
+   （302 → raw，no-store 自动最新）。备用长链 `danmu.siyue.dpdns.org/sub*` 同机制容灾。
 8. **采集在海外节点跑，判不出国内是否可达** —— 必须用真机（关 VPN 的国内网络）单独测一遍，
    结果写进 `cn-reachable.json`，采集时只做标注、**不因国内不通而剔除海外可用的源**。
 9. **MCP 推大文件会 `Argument list too long`** —— 用 `push_one.py` 逐文件 `create_or_update_file`（先取 sha）。
@@ -196,7 +196,7 @@ sh /var/minis/shared/scripts/tvbox-multi-update.sh
 ### 修改订阅地址时的完整清单
 
 1. 改 `collect.py` 里的 `base`（分发地址，影响产物内部 url）
-2. 自建短链 `sub.siyue.dpdns.org` **不用动**（302 → raw 仓库文件，自动最新）
+2. 短链 `sub.siyue.dpdns.org` **不用动**（302 → raw 仓库文件，自动最新）
 3. 更新 `README.md` 的直链表（如有变化）
 4. 更新 GitHub 仓库描述与 homepage（PATCH `/repos/ShanguiL/tvbox-multi`）
 5. 触发一次 Actions 让产物里的 url 指向新地址
