@@ -1,11 +1,11 @@
 {
  "urls": [
   {
-   "name": "全量仓·76站/11直播源",
+   "name": "全量仓·77站/11直播源",
    "url": "https://testingcf.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-all.json"
   },
   {
-   "name": "影视仓·76站",
+   "name": "影视仓·77站",
    "url": "https://testingcf.jsdelivr.net/gh/ShanguiL/tvbox-multi@main/tvbox-video.json"
   },
   {
