@@ -1,5 +1,5 @@
 {
- "name": "直播仓·2站/11直播源",
+ "name": "直播仓·1站/10直播源",
  "sites": [],
  "lives": [
   {
@@ -31,12 +31,6 @@
    "url": "https://urlzf.zone.id/iptv-api/output/user_result.m3u",
    "type": 0,
    "epg": "http://epg.112114.xyz/?ch={name}&date={date}"
-  },
-  {
-   "name": "cntv",
-   "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u",
-   "type": 0,
-   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
   },
   {
    "name": "zbds",
