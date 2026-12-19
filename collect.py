@@ -53,7 +53,7 @@ def normalize_url(u):
     if not u:
         return ""
     u = urllib.parse.unquote(u)
-    u = re.sub(r"^https?://(?:ghfast\.top|gh-proxy\.com|ghproxy\.net|ghproxy\.homeboyxu\.com"
+    u = re.sub(r"^https?://(?:ghfast\.top|gh-proxy\.com|gh-proxy\.org|ghproxy\.net|ghproxy\.homeboyxu\.com"
                r"|gh\.api\.99988866\.xyz|hub\.gitmirror\.com)/", "", u)
     u = re.sub(r"^https://raw\.gitmirror\.com/", "https://raw.githubusercontent.com/", u)
     if u.startswith("http://"):
@@ -739,6 +739,12 @@ def main():
                 ok, names, channels = False, [], []
             if ok and channels:
                 ent = clean_live_fields(lives[u])
+                # 【2026-12-20】国内可达性：订阅/直播的最终 url 禁用 raw.githubusercontent.com
+                # （国内拉不动，App 跟随后卡死）。统一镜像到 testingcf.jsdelivr.net（内容同源、国内可达）。
+                import re as _re
+                _m = _re.match(r"^https://raw\.githubusercontent\.com/([^/]+)/([^/]+)/([^/]+)/(.+)$", str(ent.get("url") or ""))
+                if _m:
+                    ent["url"] = f"https://testingcf.jsdelivr.net/gh/{_m.group(1)}/{_m.group(2)}@{_m.group(3)}/{_m.group(4)}"
                 if ent:
                     ent["_n"] = names
                     ent["_channels"] = channels
