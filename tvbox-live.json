@@ -1,72 +1,72 @@
 {
- "name": "直播仓·1站/11直播源",
- "sites": [],
- "lives": [
-  {
-   "name": "mlzlzj（直连）",
-   "url": "https://raw.githubusercontent.com/mlzlzj/TV/main/output/result.m3u",
-   "type": 0,
-   "epg": ""
-  },
-  {
-   "name": "Guovin（直连）",
-   "url": "https://raw.githubusercontent.com/Guovin/iptv-api/gd/output/result.m3u",
-   "type": 0,
-   "epg": ""
-  },
-  {
-   "name": "自动聚合直播",
-   "url": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/live.m3u",
-   "type": 0,
-   "epg": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/epg.xml"
-  },
-  {
-   "name": "suxuang（直连）",
-   "url": "https://raw.githubusercontent.com/suxuang/myIPTV/main/ipv4.m3u",
-   "type": 0,
-   "epg": "https://epg.112114.xyz/?ch={name}&date={date}"
-  },
-  {
-   "name": "live（直连）",
-   "url": "https://urlzf.zone.id/iptv-api/output/user_result.m3u",
-   "type": 0,
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}"
-  },
-  {
-   "name": "分享者直播4",
-   "url": "https://gh-proxy.org/https://raw.githubusercontent.com/cluntop/cluntop.github.io/main/lib/iptv.m3u",
-   "type": 0,
-   "epg": "http://epg.112114.xyz/?ch={name}&date={date}"
-  },
-  {
-   "name": "cntv",
-   "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u",
-   "type": 0,
-   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
-  },
-  {
-   "name": "zbds",
-   "url": "https://live.zbds.top/tv/iptv4.m3u",
-   "type": 0,
-   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
-  },
-  {
-   "name": "江苏移动",
-   "url": "https://gitee.com/fuleishu/fulei/raw/master/zhiboceshi/ceshi1.txt",
-   "type": 0,
-   "epg": "https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz"
-  },
-  {
-   "name": "自动更新（需翻墙）",
-   "url": "https://z.szyyds.cn/iptv",
-   "type": 0,
-   "epg": ""
-  },
-  {
-   "name": "②备用·国内加速镜像（直连）",
-   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
-   "type": 0,
-   "epg": ""
-  }
- ]
+  "name": "直播仓·1站/11直播源",
+  "sites": [],
+  "lives": [
+    {
+      "name": "mlzlzj（直连）",
+      "url": "https://testingcf.jsdelivr.net/gh/mlzlzj/TV@main/output/result.m3u",
+      "type": 0,
+      "epg": ""
+    },
+    {
+      "name": "Guovin（直连）",
+      "url": "https://testingcf.jsdelivr.net/gh/Guovin/iptv-api@gd/output/result.m3u",
+      "type": 0,
+      "epg": ""
+    },
+    {
+      "name": "自动聚合直播",
+      "url": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/live.m3u",
+      "type": 0,
+      "epg": "https://cdn.jsdelivr.net/gh/shuo0101/ysc-self-host@main/output/epg.xml"
+    },
+    {
+      "name": "suxuang（直连）",
+      "url": "https://testingcf.jsdelivr.net/gh/suxuang/myIPTV@main/ipv4.m3u",
+      "type": 0,
+      "epg": "https://epg.112114.xyz/?ch={name}&date={date}"
+    },
+    {
+      "name": "live（直连）",
+      "url": "https://urlzf.zone.id/iptv-api/output/user_result.m3u",
+      "type": 0,
+      "epg": "http://epg.112114.xyz/?ch={name}&date={date}"
+    },
+    {
+      "name": "分享者直播4",
+      "url": "https://testingcf.jsdelivr.net/gh/cluntop/cluntop.github.io@main/lib/iptv.m3u",
+      "type": 0,
+      "epg": "http://epg.112114.xyz/?ch={name}&date={date}"
+    },
+    {
+      "name": "cntv",
+      "url": "https://peterhchina.github.io/iptv/CNTV-V4.m3u",
+      "type": 0,
+      "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
+    },
+    {
+      "name": "zbds",
+      "url": "https://live.zbds.top/tv/iptv4.m3u",
+      "type": 0,
+      "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
+    },
+    {
+      "name": "江苏移动",
+      "url": "https://gitee.com/fuleishu/fulei/raw/master/zhiboceshi/ceshi1.txt",
+      "type": 0,
+      "epg": "https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz"
+    },
+    {
+      "name": "②备用·国内加速镜像（直连）",
+      "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
+      "type": 0,
+      "epg": ""
+    },
+    {
+      "name": "自动更新（需翻墙）",
+      "url": "https://z.szyyds.cn/iptv",
+      "type": 0,
+      "epg": ""
+    }
+  ]
 }
