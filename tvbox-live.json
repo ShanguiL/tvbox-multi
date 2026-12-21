@@ -1,5 +1,5 @@
 {
- "name": "直播仓·1站/8直播源",
+ "name": "直播仓·1站/9直播源",
  "sites": [],
  "lives": [
   {
@@ -39,14 +39,20 @@
    "epg": "http://epg.112114.xyz/?ch={name}&date={date}"
   },
   {
-   "name": "zbds",
-   "url": "https://live.zbds.top/tv/iptv4.m3u",
+   "name": "直播M3U（直连）",
+   "url": "https://live.hacks.tools/tv/iptv4.m3u",
    "type": 0,
-   "epg": "https://epg.cdn.loc.cc/?ch={name}&date={date}"
+   "epg": ""
   },
   {
-   "name": "②备用·国内加速镜像（直连）",
-   "url": "https://testingcf.jsdelivr.net/gh/anbola/tvbox@main/lives/main.m3u",
+   "name": "江苏移动",
+   "url": "https://gitee.com/fuleishu/fulei/raw/master/zhiboceshi/ceshi1.txt",
+   "type": 0,
+   "epg": "https://gitee.com/taksssss/tv/raw/main/epg/112114.xml.gz,http://epg.51zmt.top:8000/e.xml,https://gitee.com/taksssss/tv/raw/main/epg/epgpw_tw.xml.gz"
+  },
+  {
+   "name": "①家里电视·移动内网极速",
+   "url": "https://anbola.github.io/tvbox/lives/main.m3u",
    "type": 0,
    "epg": ""
   }
